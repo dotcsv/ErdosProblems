@@ -1,15 +1,41 @@
 # Problemas de Erdős · DotCSV
 
-Este repositorio reúne los avances públicos del proyecto. Cada carpeta corresponde al número del [catálogo de problemas de Erdős](https://www.erdosproblems.com/). El [índice completo](README.md) enlaza los 13 problemas y sus dictámenes.
+Imagina que escribes una lista de números y te prohíben añadir cualquier suma de términos consecutivos anteriores. ¿Podrías conservar una gran parte de los enteros? Así empieza el [problema #839](problems/839/README.es.md). Otras preguntas de este proyecto tratan de colorear redes infinitas o de encontrar patrones entre factores primos.
 
-## Por dónde empezar
+Usamos IA para desarrollar demostraciones, buscar errores y formalizar resultados en Lean. En cada ficha explicamos la pregunta, qué hemos intentado y qué queda por comprobar.
 
-- **[#1170](problems/1170/)**. Proponemos una respuesta negativa a la pregunta de consistencia simultánea. El [resumen divulgativo](problems/1170/proof/solution/RESUMEN.md) explica por qué basta excluir un solo tipo de orden. Lean verifica el contraejemplo combinatorio. El [artículo](problems/1170/proof/solution/paper.pdf) desarrolla la justificación en ZFC. Queda pendiente la revisión de especialistas.
-- **[#25](problems/25/)**. Cuatro resultados parciales con pruebas formales en Lean. La pregunta general sigue abierta en este trabajo. Uno de los textos se acompaña de una [fe de erratas](problems/25/lean/9sdnbe/erratum.md).
-- **[#839](problems/839/)**. Una construcción y varias cotas para sucesiones que evitan sumas consecutivas. Se incluye el código para reproducir los cuatro certificados finitos.
+[English](README.md) · **19 de diciembre de 2026 · 13 problemas · 27 envíos** · [1 fe de erratas](https://erdosproblemaday.com/submission/stgcnu)
 
-## Cómo interpretar las revisiones
+## Cómo leer los colores
 
-Las etiquetas de Erdős Problem a Day se refieren a la revisión por IA de cada envío. Un resultado parcial puede estar verificado aunque el problema siga abierto. Las carpetas distinguen las pruebas escritas de las comprobaciones en Lean y de los experimentos.
+Cada color resume la revisión por IA de **un envío** en [Erdős Problem a Day](https://erdosproblemaday.com/submissions). Un verde puede corresponder a un caso particular. Lean comprueba el enunciado preciso de cada archivo. La revisión científica y la prioridad se evalúan por separado.
 
-El registro conserva la [retirada de la prueba del #400](problems/400/) y las correcciones de prioridad del [#243](problems/243/) y el [#691](problems/691/). Para reproducir un resultado concreto, usa el enlace a la versión exacta del commit y sigue las instrucciones de su carpeta.
+| 🟢 4 verificados | 🟡 9 parciales | ⚪ 13 sin verificar | 🔴 1 refutado |
+|---|---|---|---|
+| Argumento comprobado | Parte comprobada | Pasos clave sin comprobar | Error en la prueba |
+
+## Avances por problema
+
+| Problema | Dictámenes | Estado actual |
+|---|---|---|
+| [#839 · Sumas consecutivas](problems/839/README.es.md) | 🟢 2 | Dos cotas verificadas. Falta saber si la densidad natural inferior o la logarítmica tienen que ser cero. |
+| [#1170 · Dos colores y órdenes infinitos](problems/1170/README.es.md) | 🟢 1 🟡 1 | Propuesta de respuesta negativa completa. Lean verifica la construcción. Falta revisión de especialistas. |
+| [#25 · Reglas que se activan al contar](problems/25/README.es.md) | ⚪ 4 | Cuatro casos restringidos comprobados en Lean. Queda el caso general. |
+| [#243 · Sumas de recíprocos](problems/243/README.es.md) | 🟢 1 🟡 1 ⚪ 1 | El resultado verificado para tasas fijas tenía un antecedente. Queda la recurrencia general. |
+| [#261 · Muchas formas de escribir un número](problems/261/README.es.md) | 🟡 1 | Se comprobó la complejidad de bloques. Falta revisar la ramificación del teorema 4. |
+| [#400 · Divisibilidad de factoriales](problems/400/README.es.md) | 🟡 1 🔴 1 | Retiramos la prueba de la cota 1,28. El trabajo con un número creciente de factores recibió una revisión parcial. |
+| [#460 · Elegir números coprimos](problems/460/README.es.md) | 🟡 1 ⚪ 2 | Se revisó la construcción de los valores posibles. Faltan estimaciones de criba y pruebas de densidad. |
+| [#461 · Factores primos pequeños](problems/461/README.es.md) | ⚪ 1 | Falta comprobar la cota de la varianza de la ecuación (2). |
+| [#691 · Cubrir enteros con múltiplos](problems/691/README.es.md) | 🟡 2 | Henriksson publicó antes una respuesta general. Retiramos la atribución de prioridad. |
+| [#1094 · Primos en coeficientes binomiales](problems/1094/README.es.md) | ⚪ 3 | Tres restricciones sobre posibles excepciones. Falta comprobar la clasificación utilizada y las estimaciones de proyección. |
+| [#1175 · Colorear sin triángulos](problems/1175/README.es.md) | 🟡 1 | Se comprobó la construcción de una etapa. Falta revisar la iteración para cualquier objetivo no numerable. |
+| [#1192 · Bases aditivas](problems/1192/README.es.md) | ⚪ 1 | La restricción propuesta afecta a una familia de construcciones algebraicas. Falta revisar la geometría de las secciones 4 a 6. |
+| [#1210 · Coprimos cerca de un objetivo](problems/1210/README.es.md) | 🟡 1 ⚪ 1 | El caso truncado recibió una revisión parcial. El resultado completo depende del lema (8) sobre intervalos cortos. |
+
+## Reproducir los resultados
+
+- **#1170** · [Resumen divulgativo](problems/1170/proof/solution/RESUMEN.md) · [Artículo](problems/1170/proof/solution/paper.pdf) · [Lean 4.32](problems/1170/proof/lean/)
+- **#25** · [Cuatro proyectos en Lean 4.37](problems/25/lean/) · [Corrección](problems/25/lean/9sdnbe/erratum.md)
+- **#839** · [Construcción](problems/839/7beev2/submission.md) · [Cotas](problems/839/u73rwx/submission.md) · [Verificador de certificados](problems/839/u73rwx/verify.py)
+
+DotCSV utilizó OpenAI Codex para investigar, redactar y comprobar los resultados. Los paquetes de formalización del #25 atribuyen el trabajo a Gemini. Si encuentras un error, abre una incidencia con el número del problema, el commit y el primer paso que no puedas justificar.

@@ -1,11 +1,17 @@
-# #1192 · Additive bases and finite tori
+# #1192 · Additive bases
 
-[Problem statement](https://www.erdosproblems.com/1192) · [Public tracker](https://erdosproblemaday.com/problem/1192)
+[All problems](../../README.md) · [Español](README.es.md) · [Original question](https://www.erdosproblems.com/1192) · [EPAD](https://erdosproblemaday.com/problem/1192)
 
-Partial results under review. The table links to the submitted arguments and the parts checked by the site.
+Choose a set of numbers so every sufficiently large integer is a sum of two members. Can the average of the squared counts of representations stay bounded? The question asks the same for every fixed number of summands, starting at two.
 
-## Public record
+## Where we stand
 
-| Manuscript | EPAD review |
-|---|---|
-| Products of unrelated varieties in finite tori and a restriction on additive bases | [UNVERIFIED · 32s2ce](https://erdosproblemaday.com/submission/32s2ce) |
+The proposed obstruction concerns a class of algebraic constructions. The geometric steps in §§4–6 need review.
+
+### Attempts and reviews
+
+| Reviewed | Submission | EPAD verdict |
+|---|---|---|
+| 2026-12-18 | Products of unrelated varieties in finite tori and a restriction on additive bases | ⚪ [UNVERIFIED · 32s2ce](https://erdosproblemaday.com/submission/32s2ce) |
+
+[Colour guide](../../README.md#how-to-read-the-colours) · Each verdict covers the linked submission.

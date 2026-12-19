@@ -1,12 +1,18 @@
-# #1210 · Limiting laws for shifted coprime sets
+# #1210 · Coprime numbers near a target
 
-[Problem statement](https://www.erdosproblems.com/1210) · [Public tracker](https://erdosproblemaday.com/problem/1210)
+[All problems](../../README.md) · [Español](README.es.md) · [Original question](https://www.erdosproblems.com/1210) · [EPAD](https://erdosproblemaday.com/problem/1210)
 
-Partial results under review. The table links to the submitted arguments and the parts checked by the site.
+Choose positive integers below n so that no two share a prime factor. A number one step below n earns 1, two steps below earns 1/2, and so on. Can the best score exceed the sum of reciprocals of primes below n by an arbitrarily large amount?
 
-## Public record
+## Where we stand
 
-| Manuscript | EPAD review |
-|---|---|
-| A limiting law and uniform periodic approximation for the full coprime optimum | [UNVERIFIED · h9kzg4](https://erdosproblemaday.com/submission/h9kzg4) |
-| Bounded variance and a limiting law for shifted coprime sets | [PARTIAL · 5y8ej9](https://erdosproblemaday.com/submission/5y8ej9) |
+The truncated case received a partial review. The full result hinges on the short-interval lemma (8).
+
+### Attempts and reviews
+
+| Reviewed | Submission | EPAD verdict |
+|---|---|---|
+| 2026-12-18 | A limiting law and uniform periodic approximation for the full coprime optimum | ⚪ [UNVERIFIED · h9kzg4](https://erdosproblemaday.com/submission/h9kzg4) |
+| 2026-12-18 | Bounded variance and a limiting law for shifted coprime sets | 🟡 [PARTIAL · 5y8ej9](https://erdosproblemaday.com/submission/5y8ej9) |
+
+[Colour guide](../../README.md#how-to-read-the-colours) · Each verdict covers the linked submission.

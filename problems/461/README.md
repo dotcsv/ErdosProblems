@@ -1,11 +1,17 @@
-# #461 · Smooth parts and agreement at large primes
+# #461 · Small prime factors
 
-[Problem statement](https://www.erdosproblems.com/461) · [Public tracker](https://erdosproblemaday.com/problem/461)
+[All problems](../../README.md) · [Español](README.es.md) · [Original question](https://www.erdosproblems.com/461) · [EPAD](https://erdosproblemaday.com/problem/461)
 
-Partial results under review. The table links to the submitted arguments and the parts checked by the site.
+Take ten consecutive integers and strip away every prime factor at least ten. For example, 44 becomes 4. As the length of the interval and the cutoff grow together, must the number of distinct results always reach a fixed fraction of that length?
 
-## Public record
+## Where we stand
 
-| Manuscript | EPAD review |
-|---|---|
-| Smooth parts and agreement at large primes | [UNVERIFIED · de8cad](https://erdosproblemaday.com/submission/de8cad) |
+The key variance estimate in equation (2) remains unchecked.
+
+### Attempts and reviews
+
+| Reviewed | Submission | EPAD verdict |
+|---|---|---|
+| 2026-12-18 | Smooth parts and agreement at large primes | ⚪ [UNVERIFIED · de8cad](https://erdosproblemaday.com/submission/de8cad) |
+
+[Colour guide](../../README.md#how-to-read-the-colours) · Each verdict covers the linked submission.

@@ -1,34 +1,41 @@
 # Erdős Problems · DotCSV
 
-Mathematical notes, Lean proofs and reproducible computations from an AI-assisted research project. Each numbered folder links to the original question, the submitted work and its public reviews. [Guía en español](README.es.md)
+What happens if you build a list of numbers and ban every sum of consecutive earlier entries? Can you still keep a large fraction of the integers? [Problem #839](problems/839/) starts with that simple rule. Other questions in this project involve colouring infinite graphs or finding patterns in prime factors.
 
-## Start here
+We use AI to develop proofs, test arguments and formalize selected results in Lean. Each page explains the question, what we tried and what still needs checking.
 
-| Problem | Main result | Materials |
+[Español](README.es.md) · **19 December 2026 · 13 problems · 27 submissions** · [1 erratum](https://erdosproblemaday.com/submission/stgcnu)
+
+## How to read the colours
+
+The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submissions) AI reviews of individual submissions. A green result can cover just one special case. Lean checks the precise theorems encoded in the proof files. Specialist peer review and priority are separate questions.
+
+| 🟢 4 verified | 🟡 9 partial | ⚪ 13 unverified | 🔴 1 refuted |
+|---|---|---|---|
+| Argument checked | Some steps checked | Key steps unchecked | Error found in the proof |
+
+## Progress by problem
+
+| Problem | Reviews | Current position |
 |---|---|---|
-| [#1170 · Ordinal partition relations](problems/1170/) | Proposed negative answer to the simultaneous consistency question. The combinatorial obstruction is formalized. | [Paper](problems/1170/proof/solution/paper.pdf) · [Lean 4.32](problems/1170/proof/lean/) · [Resumen](problems/1170/proof/solution/RESUMEN.md) |
-| [#25 · Delayed congruences](problems/25/) | Four restricted cases with formal proofs of their main results. | [Lean 4.37](problems/25/lean/) · [Erratum](problems/25/lean/9sdnbe/erratum.md) |
-| [#839 · Consecutive sums](problems/839/) | Almost logarithmic reciprocal growth and upper bounds on density. | [Construction](problems/839/7beev2/submission.md) · [Bounds](problems/839/u73rwx/submission.md) · [Checker](problems/839/u73rwx/verify.py) |
+| [#839 · Consecutive sums](problems/839/) | 🟢 2 | Two bounds verified. Neither settles whether lower natural density or logarithmic density must vanish. |
+| [#1170 · Two colours and infinite orders](problems/1170/) | 🟢 1 🟡 1 | Proposed full negative answer. Lean checks the colouring argument. Specialist review is pending. |
+| [#25 · Delayed congruences](problems/25/) | ⚪ 4 | Four restricted cases checked locally in Lean. The general question remains open in this work. |
+| [#243 · Reciprocal sums](problems/243/) | 🟢 1 🟡 1 ⚪ 1 | Earlier work covers the verified fixed-rate result. The general recurrence is unresolved here. |
+| [#261 · Many ways to write a number](problems/261/) | 🟡 1 | Block complexity was checked. The branching argument in Theorem 4 still needs review. |
+| [#400 · Factorial divisibility](problems/400/) | 🟡 1 🔴 1 | Proof of the 1.28 bound withdrawn. The separate growing-factor result has a partial review. |
+| [#460 · Greedy coprime choices](problems/460/) | 🟡 1 ⚪ 2 | The support construction was checked. The sieve estimates and the density arguments need further review. |
+| [#461 · Small prime factors](problems/461/) | ⚪ 1 | The key variance estimate in equation (2) remains unchecked. |
+| [#691 · Covering integers with multiples](problems/691/) | 🟡 2 | Henriksson published an earlier general answer. We withdrew the priority claim. |
+| [#1094 · Prime divisors of binomial coefficients](problems/1094/) | ⚪ 3 | Three restrictions on possible exceptions. The classification input and the projection estimates need checking. |
+| [#1175 · Colouring without triangles](problems/1175/) | 🟡 1 | The one-stage construction was checked. The iteration for arbitrary uncountable targets is pending. |
+| [#1192 · Additive bases](problems/1192/) | ⚪ 1 | The proposed obstruction concerns a class of algebraic constructions. The geometric steps in §§4–6 need review. |
+| [#1210 · Coprime numbers near a target](problems/1210/) | 🟡 1 ⚪ 1 | The truncated case received a partial review. The full result hinges on the short-interval lemma (8). |
 
-## Further problems
+## Reproduce the results
 
-| Problem | Public record |
-|---|---|
-| [#243](problems/243/) | Reciprocal sums and Sylvester rigidity · priority correction |
-| [#261](problems/261/) | Block complexity in rational expansions |
-| [#400](problems/400/) | Factorial excess · proof of the 1.28 bound withdrawn |
-| [#460](problems/460/) | Two greedy sums over coprime shifts |
-| [#461](problems/461/) | Smooth parts and agreement at large primes |
-| [#691](problems/691/) | Behrend sequences · priority correction |
-| [#1094](problems/1094/) | Exceptions for binomial coefficients |
-| [#1175](problems/1175/) | Triangle-free subgraphs with a prescribed chromatic number |
-| [#1192](problems/1192/) | Additive bases and finite tori |
-| [#1210](problems/1210/) | Limiting laws for shifted coprime sets |
+- **#1170** · [Paper](problems/1170/proof/solution/paper.pdf) · [Lean 4.32](problems/1170/proof/lean/) · [Additional checks](problems/1170/#additional-checks)
+- **#25** · [Four Lean 4.37 projects](problems/25/lean/) · [Erratum](problems/25/lean/9sdnbe/erratum.md)
+- **#839** · [Construction](problems/839/7beev2/submission.md) · [Bounds](problems/839/u73rwx/submission.md) · [Certificate checker](problems/839/u73rwx/verify.py)
 
-## Reading the evidence
-
-The 19 December 2026 snapshot covers 27 submissions across 13 problems, plus one erratum. **VERIFIED**, **PARTIAL**, **UNVERIFIED** and **REFUTED** are [Erdős Problem a Day](https://erdosproblemaday.com/submissions) assessments of individual submissions. They describe the scope of AI review. A verified partial result can leave the question open.
-
-Formal checking applies to the exact Lean statements. The proof folders include reproduction commands, toolchain versions and expected results. Human specialist review and confirmation of priority remain separate steps. DotCSV used OpenAI Codex for research, writing and checks. The #25 formalization packages credit Gemini.
-
-For a reproducible citation, use a link pinned to a Git commit. Reports of errors are welcome in Issues. Please include the problem number, commit, and first step you cannot justify.
+DotCSV used OpenAI Codex for research, writing and checks. The #25 formalization packages credit Gemini. To report an error, open an issue with the problem number, commit and first step you cannot justify.

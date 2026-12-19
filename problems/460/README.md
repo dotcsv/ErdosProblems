@@ -1,13 +1,19 @@
-# #460 · Two greedy sums over coprime shifts
+# #460 · Greedy coprime choices
 
-[Problem statement](https://www.erdosproblems.com/460) · [Public tracker](https://erdosproblemaday.com/problem/460)
+[All problems](../../README.md) · [Español](README.es.md) · [Original question](https://www.erdosproblems.com/460) · [EPAD](https://erdosproblemaday.com/problem/460)
 
-Partial results under review. The table links to the submitted arguments and the parts checked by the site.
+Count down from n. Keep a number if it shares no prime factor with any number already kept. For each positive distance d from the start that you keep, add 1/d. Must the total grow without bound as n increases?
 
-## Public record
+## Where we stand
 
-| Manuscript | EPAD review |
-|---|---|
-| A planar density for the two proper sums in Erdős problem 460 | [UNVERIFIED · amctnc](https://erdosproblemaday.com/submission/amctnc) |
-| Probability densities for the proper sums in Erdős problem 460 | [UNVERIFIED · c596rq](https://erdosproblemaday.com/submission/c596rq) |
-| Conditional supports of the two proper greedy sums in Erdős problem 460 | [PARTIAL · vpub2k](https://erdosproblemaday.com/submission/vpub2k) |
+The support construction was checked. The sieve estimates and the density arguments need further review.
+
+### Attempts and reviews
+
+| Reviewed | Submission | EPAD verdict |
+|---|---|---|
+| 2026-12-18 | A planar density for the two proper sums in Erdős problem 460 | ⚪ [UNVERIFIED · amctnc](https://erdosproblemaday.com/submission/amctnc) |
+| 2026-12-18 | Probability densities for the proper sums in Erdős problem 460 | ⚪ [UNVERIFIED · c596rq](https://erdosproblemaday.com/submission/c596rq) |
+| 2026-12-18 | Conditional supports of the two proper greedy sums in Erdős problem 460 | 🟡 [PARTIAL · vpub2k](https://erdosproblemaday.com/submission/vpub2k) |
+
+[Colour guide](../../README.md#how-to-read-the-colours) · Each verdict covers the linked submission.

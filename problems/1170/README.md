@@ -1,8 +1,25 @@
-# #1170 · Ordinal partition relations at ω₂
+# #1170 · Two colours and infinite orders
 
-[Problem statement](https://www.erdosproblems.com/1170) · [Public tracker](https://erdosproblemaday.com/problem/1170)
+[All problems](../../README.md) · [Español](README.es.md) · [Original question](https://www.erdosproblems.com/1170) · [EPAD](https://erdosproblemaday.com/problem/1170)
 
-**Proposed negative answer to the full simultaneous question.** A two-colouring of unordered pairs below ω₂ avoids every homogeneous copy of ω₁² + ω². This one order type is strictly below ω₂, so it suffices to rule out the simultaneous assertion.
+Imagine an ordered line of points. Colour the link between each pair red or blue. Can the usual axioms of set theory allow a line of type ω₂ where every colouring leaves a single-colour group of every smaller order type? Here the order matters. Two infinite lists can have the same size even when only one has a last element.
+
+## Where we stand
+
+Proposed full negative answer. Lean checks the colouring argument. Specialist review is pending.
+
+### Attempts and reviews
+
+| Reviewed | Submission | EPAD verdict |
+|---|---|---|
+| 2026-12-19 | A negative partition relation at the second uncountable cardinal | 🟢 [VERIFIED · czza6n](https://erdosproblemaday.com/submission/czza6n) |
+| 2026-12-19 | Finite tails in ordinal partition relations at a successor | 🟡 [PARTIAL · junksm](https://erdosproblemaday.com/submission/junksm) |
+
+[Colour guide](../../README.md#how-to-read-the-colours) · Each verdict covers the linked submission.
+
+## Evidence and scope
+
+A two-colouring of unordered pairs below ω₂ avoids every homogeneous copy of ω₁² + ω². This one order type is strictly below ω₂, so it suffices to rule out the simultaneous assertion.
 
 [English paper](proof/solution/paper.pdf) · [Resumen en español](proof/solution/RESUMEN.md) · [Lean statement](proof/lean/Erdos1170.lean) · [Proof map](proof/lean/README.md)
 
@@ -20,13 +37,6 @@ bash lean/replay.sh --fresh
 ```
 
 The first run downloads pinned dependencies and needs several GB of disk space. The script compiles 12 modules, checks 21 axiom reports and runs Lean's kernel replay. The final message should be `Proof and axiom checks passed.`
-
-## Public record
-
-| Manuscript | EPAD review |
-|---|---|
-| A negative partition relation at the second uncountable cardinal | [VERIFIED · czza6n](https://erdosproblemaday.com/submission/czza6n) |
-| Finite tails in ordinal partition relations at a successor | [PARTIAL · junksm](https://erdosproblemaday.com/submission/junksm) |
 
 ## Additional checks
 

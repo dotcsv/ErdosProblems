@@ -1,11 +1,17 @@
-# #1175 · Triangle-free subgraphs with a prescribed chromatic number
+# #1175 · Colouring without triangles
 
-[Problem statement](https://www.erdosproblems.com/1175) · [Public tracker](https://erdosproblemaday.com/problem/1175)
+[All problems](../../README.md) · [Español](README.es.md) · [Original question](https://www.erdosproblems.com/1175) · [EPAD](https://erdosproblemaday.com/problem/1175)
 
-Partial results under review. The table links to the submitted arguments and the parts checked by the site.
+Colour a network so that neighbours always differ. A triangle forces three colours. If a graph needs sufficiently many colours, can we find a subgraph with no triangles that still needs exactly the prescribed uncountable number of colours?
 
-## Public record
+## Where we stand
 
-| Manuscript | EPAD review |
-|---|---|
-| A consistency theorem for triangle-free subgraphs of prescribed chromatic number | [PARTIAL · rrzjvv](https://erdosproblemaday.com/submission/rrzjvv) |
+The one-stage construction was checked. The iteration for arbitrary uncountable targets is pending.
+
+### Attempts and reviews
+
+| Reviewed | Submission | EPAD verdict |
+|---|---|---|
+| 2026-12-19 | A consistency theorem for triangle-free subgraphs of prescribed chromatic number | 🟡 [PARTIAL · rrzjvv](https://erdosproblemaday.com/submission/rrzjvv) |
+
+[Colour guide](../../README.md#how-to-read-the-colours) · Each verdict covers the linked submission.
