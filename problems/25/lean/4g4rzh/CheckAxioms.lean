@@ -1,0 +1,18 @@
+import Solution
+
+#print axioms Erdos25_4g4rzh.periodicDensityOf_mul_eq
+#print axioms Erdos25_4g4rzh.tendsto_unionPrefixHaar
+#print axioms Erdos25_4g4rzh.tendsto_prefixHaar
+#print axioms Erdos25_4g4rzh.finite_tail_estimate
+#print axioms Erdos25_4g4rzh.finite_tail_estimate_zero
+#print axioms Erdos25_4g4rzh.tendsto_natMass_periodic
+#print axioms Erdos25_4g4rzh.tendsto_logMass_of_tendsto_natMass
+#print axioms Erdos25_4g4rzh.tendsto_logMass_periodic
+#print axioms Erdos25_4g4rzh.tendsto_logMass_univ
+#print axioms Erdos25_4g4rzh.liminf_natMass_le_of_tendsto_logMass
+#print axioms Erdos25_4g4rzh.finite_union_log_density
+#print axioms Erdos25_4g4rzh.finite_union_survivor_log_density
+#print axioms Erdos25_4g4rzh.finite_union_lower_nat_density
+#print axioms Erdos25_4g4rzh.single_center_log_density
+#print axioms Erdos25_4g4rzh.single_center_survivor_log_density
+#print axioms Erdos25_4g4rzh.single_center_lower_nat_density

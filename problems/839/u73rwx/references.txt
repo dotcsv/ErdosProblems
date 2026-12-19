@@ -1,0 +1,9 @@
+https://hrj.episciences.org/125/pdf#page=9
+https://www.erdosproblems.com/839
+https://www.erdosproblems.com/867
+https://www.erdosproblems.com/forum/thread/839
+https://doi.org/10.1137/S0895480193244139
+https://github.com/lefttosolve2/open-math-agents/pull/5302
+https://github.com/google-deepmind/formal-conjectures/pull/9696
+https://github.com/jakehdchoi/erdos867-upper/blob/4420f2c6b4b84623b75afbff37a154178138fee8/Erdos867Upper13.lean
+https://github.com/arminbiere/cadical

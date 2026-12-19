@@ -1,0 +1,470 @@
+% Stand-alone LaTeX source. All bibliography entries are included below.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype,xcolor}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{pine}{HTML}{006258}
+\definecolor{ink}{HTML}{142F3E}
+\definecolor{slate}{HTML}{44596D}
+\hypersetup{urlcolor=pine,linkcolor=pine,citecolor=pine,pdfauthor={DotCSV},
+  pdftitle={A negative partition relation at the second uncountable cardinal},
+  pdfsubject={Erdős problem 1170. Research manuscript for review}}
+\setlength{\parindent}{0pt}
+\linespread{1.105}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{slate}%
+  DotCSV\hfill Erdős problem 1170\quad/\quad Manuscript for review}%
+  \def\@oddfoot{\hfill\small\sffamily\color{slate}\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[1]{\section*{\sffamily\large\color{pine}#1}}
+\newcommand{\fin}[1]{[#1]^{<\omega}}
+\newcommand{\cat}{\mathbin{{}^\frown}}
+\newcommand{\ot}{\operatorname{ot}}
+\newcommand{\code}{\operatorname{code}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\qed}{\unskip\nobreak\hfill\quad\(\square\)}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=2.1em\hangafter=1\makebox[2.1em][l]{[#1]}#2\par}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\color{pine}\rule{\linewidth}{1.4pt}\par}
+{\raggedright\sffamily\bfseries\color{ink}\LARGE
+A negative partition relation at the\\[2pt] second uncountable cardinal\par}
+{\small\sffamily\color{slate}DotCSV \enspace$\cdot$\enspace 18 December 2026
+\enspace$\cdot$\enspace Manuscript for review\par}
+\medskip
+
+\textbf{Abstract.}
+We prove in ZFC that $\omega_2\nrightarrow(\omega_1^2+\omega^2)^2_2$.
+This answers the simultaneous consistency question of Erdős and Hajnal.
+Under the continuum hypothesis we obtain a stronger conclusion. Given
+successive sets of types $\omega_1^2$ and $\omega^2$, some point of the
+first set sees both colours on the second. The construction uses finite
+words whose initial parts agree locally across countably many columns.
+A letter common to uncountably many words lets us choose a single row
+on which a prescribed sequence of parity tests must split.
+
+\sect{1. The question and the obstruction}
+
+Write $\kappa=\omega_1$ and $\lambda=\omega_2$. Arithmetic in order
+types is ordinal arithmetic. The relation $\lambda\to(\alpha)^2_2$
+says that every map $c:[\lambda]^2\to\{0,1\}$ is constant on $[X]^2$
+for some $X\subseteq\lambda$ of order type $\alpha$.
+For $a<t$ write $c(a,t)$ for $c(\{a,t\})$. Write $H<T$ if $a<t$ for
+every $a\in H$ and every $t\in T$.
+
+Erdős and Hajnal [1, p.~272] asked whether the relations for
+\emph{all} $\alpha<\omega_2$ could hold together with GCH. The question
+without the additional GCH requirement appears in [2, Problem 7.86],
+[3, \S9, Question 1] and [4]. We address the simultaneous question.
+The separate target $\omega_1+\omega$ also mentioned in [1] is smaller.
+
+\textbf{Theorem 1.} \emph{In ZFC, for $\delta=\kappa\cdot\kappa+\omega\cdot\omega$,
+\[
+                      \lambda\nrightarrow(\delta)^2_2.
+\]
+Under CH there is a two-colouring $c$ of $[\lambda]^2$ such that whenever
+$H<T$ in $\lambda$ with $\ot(H)=\kappa^2$ and $\ot(T)=\omega^2$, some
+$a\in H$ has $\{c(a,t):t\in T\}=\{0,1\}$.}
+
+The ordinal $\delta$ consists of $\kappa$ successive blocks of type
+$\kappa$, followed by $\omega$ successive blocks of type $\omega$.
+It has cardinality $\aleph_1$, so $\delta<\lambda$.
+A homogeneous copy of $\delta$ would split at $\kappa^2$ into two sets
+as in the second assertion, with all cross pairs of the same colour.
+Thus the second assertion suffices under CH.
+
+If CH fails, choose distinct reals $z_a$ for $a<\lambda$. Colour $a<t$
+according as $z_a<z_t$ or $z_a>z_t$. Even a homogeneous copy of $\kappa$
+is impossible. Between successive terms of the resulting strictly
+monotone sequence one could choose distinct rationals for all
+$\kappa$ successive pairs.
+
+\textbf{Comparison.} Under CH, suppose $\kappa$ carries a proper normal
+$\kappa$-complete ideal $J$ containing all bounded sets, with a dense
+family of at most $\kappa$ positive classes in $\mathcal P(\kappa)/J$.
+Foreman and Hajnal [3, Theorem~44 and proof on p.~604] obtain
+$\lambda\to(\kappa^2+1,\alpha)^2$ for every $\alpha<\lambda$.
+The first colour can meet the shorter target even if neither reaches
+$\delta$. Our proof uses no ideal hypothesis and does not determine
+the least impossible target.
+
+\newpage
+\sect{2. A coherent system of finite words}
+
+We first work in ZFC. Countable includes finite. Call a set of ordinals
+\emph{thin} if each of its points has only countably many predecessors
+in the set. Call a set \emph{small} if it is covered by countably many
+thin sets. Small sets are closed under subsets and countable unions.
+
+A set of type $\kappa^2$ is not small. Divide it into $\kappa$
+successive blocks of type $\kappa$. In a countable cover of this set,
+each block must meet some covering set in uncountably many points.
+A thin set can do this in at most one block, since even a single
+point in a later block would have uncountably many predecessors.
+
+For each $t<\lambda$ fix an injection $u_t:t\to\kappa$.
+For $a<t$ let $d_t(a)$ be the unique $d\in[a,t)$ minimizing $u_t(d)$,
+and put $i_t(a)=u_t(d_t(a))$. As $a$ increases, $i_t(a)$ is
+nondecreasing. By recursion on $t$, define finite words over $\kappa$ by
+\[
+ x_t(a)=
+ \begin{cases}
+  x_{d_t(a)}(a)\cat\langle i_t(a)\rangle & (a<t),\\
+  \langle\,\rangle & (a\ge t).
+ \end{cases}                                                    \tag{1}
+\]
+Write $X_t(a)=\supp x_t(a)$ for the set of its letters. Multiplicity
+will play no role in the colouring. Here $\cat$ denotes concatenation.
+Compare Todorcevic's full code for a minimal walk [7]. In (1) we use
+arbitrary injections on the predecessor sets and record the successive
+choices in reverse order.
+
+\textbf{Lemma 2.} \emph{For $t<\lambda$ and $\eta<\kappa$ the following hold.}
+
+\textbf{(i)} \emph{Only countably many $a<t$ satisfy $X_t(a)\subseteq\eta+1$.}
+
+\textbf{(ii)} \emph{If $H\subseteq t$ is not small, some $\xi\ge\eta$ belongs to
+$X_t(a)$ for uncountably many $a\in H$.}
+
+\textbf{(iii)} \emph{If $s<t$, there is a partition of $s$ into at most countably many
+convex pieces. On each piece there are fixed words $u,v$ such that,
+for a word $p(a)$ depending on the point,
+\[
+                x_s(a)=p(a)\cat u,\qquad x_t(a)=p(a)\cat v .
+\]}
+
+\textit{Proof.} Use induction on $t$. On any level $i_t(a)=i$ the
+ordinal $d=d_t(a)$ is fixed by injectivity. The level is convex and
+$a\le d$. For (i), only countably many levels $i\le\eta$ can contribute.
+In each, use (i) at $d$ for $a<d$ and allow the single point $a=d$.
+
+For (ii), suppose each $\xi\ge\eta$ occurs on just countably many rows
+of $H$. For $i<\eta$ the trace of $H$ on level $i$ is small by (ii) at
+$d$ applied to the trace below $d$, again allowing the singleton.
+For $i\ge\eta$ each trace is countable since its last letter is $i$.
+The union of these latter traces is thin. At $a$ in the union, all
+earlier points are on levels at most $i_t(a)$ and there are only
+countably many such levels. This would make $H$ small.
+
+For (iii), only levels $i\le i_t(s)$ meet $s$. Within each, isolate
+$a=d$ if present. On the remainder compare $x_s$ and $x_d$ by (iii)
+at $\max(s,d)<t$, reversing the comparison if needed, or using equality
+if $s=d$. Intersect the pieces with the level below $d$ and append $i$
+to the suffix for $x_d$. The empty common prefix works on a singleton. This proves (iii). \qed
+\newpage
+\sect{3. Synchronizing the columns}
+
+\textbf{Lemma 3.} \emph{Let $H<T$ in $\lambda$, where $H$ is not small
+and $T$ is nonempty and countable. There are a set $A\subseteq H$
+which is not small, words $p(a)$ for $a\in A$ and words $r_t$ for $t\in T$
+such that
+\[
+                     x_t(a)=p(a)\cat r_t \qquad(a\in A,\ t\in T).
+\]}
+
+\textit{Proof.}
+Let $b=\min T$. Compare $x_b$ with each $x_t$ by Lemma 2(iii),
+using the trivial comparison for $t=b$. The resulting countably many
+partitions of $b$ have a countable common refinement. Indeed, write
+each nonempty convex piece as a half-open ordinal interval and let $E$
+be the countable set of all right endpoints together with $b$. Assign
+to $a<b$ the least $e\in E$ with $a<e$. If $a<a'$ are in different
+pieces of any partition, the right endpoint of the piece of $a$ in that
+partition is at most $a'$. Thus their assigned endpoints are different.
+
+Restrict $H$ to one cell and further to one value $N$ of $|x_b(a)|$,
+keeping a set $A$ which is not small. This is possible by closure under
+countable unions. For each $t$ the comparison now reads
+\[
+           x_b(a)=p_t(a)\cat u_t',\qquad
+           x_t(a)=p_t(a)\cat v_t'
+\]
+with $u_t',v_t'$ fixed. The common length $\ell_t=N-|u_t'|$ of the
+prefix in this comparison depends only on $t$. Let $\ell=\min_{t\in T}\ell_t$
+and let $p(a)$ be the first $\ell$ letters of $x_b(a)$. A comparison
+attaining the minimum fixes the entire suffix of $x_b(a)$ after $\ell$.
+Its first $\ell_t-\ell$ letters followed by $v_t'$ give the required
+fixed $r_t$. \qed
+
+\sect{4. Parity tests}
+
+Assume CH for the rest of the proof of Theorem 1. In particular
+$|{}^\omega\kappa|=\kappa$, since a sequence of subsets of $\omega$
+can be coded by one subset of $\omega\times\omega$. Put $W=\kappa\times\kappa$.
+Fix an injection
+\[
+              \code:\bigl(\fin{W}\bigr)^\omega\longrightarrow\kappa
+\]
+on sequences of finite sets. Sums of bits below are taken in
+$\mathbb Z/2\mathbb Z$.
+
+\textbf{Lemma 4.} \emph{For each $m<\kappa$ there is a function
+$g_m:W\to\{0,1\}$ such that for every sequence $(B_i)_{i<\omega}$ of
+pairwise distinct finite subsets of $W$ with $\code((B_i)_i)\le m$,
+the sums $\sum_{w\in B_i}g_m(w)$ take both values.}
+
+\textit{Proof.} There are at most countably many requirements.
+List them in at most $\omega$ steps, so only finitely many values
+have been assigned before each step. In the current sequence choose
+a set with a fresh element. This is possible because a finite domain
+has only finitely many subsets. Assign the remaining values on the set
+so its sum is zero. Repeat with the enlarged domain to obtain sum one
+on a second set. After handling all requirements, fill any unassigned
+values with zeros. \qed
+
+\newpage
+\sect{5. Choosing thresholds and defining the colouring}
+
+We need bounds that work even when a finite part of the sequence
+tested by $g_m$ is chosen late in the argument. The following recursion
+provides those bounds. For $s<\lambda$ and finite $F\subseteq\kappa$ write
+\[
+                 V_s(F)=\{(v,h_s(v)):v\in F\}.
+\]
+Here $h_s$ is the function at stage $s$ of the recursion.
+
+\textbf{Lemma 5.} \emph{There are functions $h_t:\kappa\to\kappa$,
+$t<\lambda$, with these two properties.}
+\begin{enumerate}
+\setlength{\itemsep}{4pt}
+\item \emph{If $s<t$, then $h_s(y)<h_t(y)$ for all sufficiently large
+$y<\kappa$.}
+\item \emph{For $t<\lambda$ and every fixed list $(s_i,L_i)_{i<\omega}$
+with $s_i<t$ and $L_i\in\fin W$, there is a bound $b<\kappa$ such
+that for every $y\ge b$ in $\kappa$ and every finite $F\subseteq y+1$,}
+\[
+          \code\bigl((L_i\cup V_{s_i}(F))_{i<\omega}\bigr)< h_t(y).
+                                                                  \tag{2}
+\]
+\end{enumerate}
+
+\textit{Proof.}
+At stage $t$ all $h_s$ with $s<t$ are available. A requirement is
+either one such $s$ or one list as in the second clause. There are at
+most $\kappa$ requirements, since $|t|\le\kappa$, $|\fin W|=\kappa$ and
+$|{}^\omega\kappa|=\kappa$. Assign them distinct indices below $\kappa$.
+
+To define $h_t(y)$, take all requirements with index at most $y$.
+For each single $s$ collect $h_s(y)$. For each list collect every code
+on the left of (2) for $F\in\fin{y+1}$. This is a countable collection
+of countable ordinals, since $y$ is countable. Take the supremum
+of their successors, using zero for the empty collection. This ordinal
+is below $\kappa$ and strictly exceeds each collected value. The index
+of a requirement serves as its eventual bound. \qed
+
+The order of the quantifiers in (2) will matter. For a fixed list,
+the bound $b$ is independent of both $y$ and $F$. In particular $F$
+can depend on the row which we will choose in the next section.
+
+\textbf{The colouring.}
+For $a<t$ the set $X_t(a)$ is nonempty by (1). Put $m=\max X_t(a)$.
+Call $v\in X_t(a)$ active if $h_t(v)\le m$, and set
+\[
+ \boxed{\displaystyle
+       c(a,t)=
+        \sum_{\substack{v\in X_t(a)\\ h_t(v)\le m}}
+                   g_m\bigl(v,h_t(v)\bigr)\pmod 2 .}             \tag{3}
+\]
+Each distinct active letter contributes once. In particular the two
+parts of a word can contribute overlapping sets of pairs, in which
+case their \emph{union} is the argument of the parity test.
+
+The same functions have two uses. On large letters their strict
+growth separates the labels of different columns. At a later column
+the threshold for the largest still active letter will put the code
+of a whole sequence of earlier tests within reach of $g_m$.
+
+\newpage
+\sect{6. One row sees both colours}
+
+Fix $H<T$ as in Theorem 1. By Lemma 3 choose $A\subseteq H$ which is
+not small and write $X_t(a)=P(a)\cup R_t$ for $a\in A$, $t\in T$,
+where $P(a)=\supp p(a)$ and $R_t=\supp r_t$.
+Enumerate $T$ increasingly as $(t_{n,i})_{(n,i)\in\omega\times\omega}$
+in lexicographic order. Let $t_n^*=t_{n+1,0}$.
+
+\textbf{Fix the bounds first.}
+For each $n$ apply Lemma 5 at $t_n^*$ to the fixed list
+\[
+          s_i=t_{n,i},\qquad L_i= V_{s_i}(R_{s_i})\qquad(i<\omega).
+\]
+Let $b_n$ be the bound in (2) for this list. Choose $\eta<\kappa$
+above every letter of every $R_t$, at least every $b_n$, and so large
+that
+\[
+    h_s(v)< h_t(v) \quad(s<t\text{ in }T,\ \eta\le v<\kappa).
+                                                                  \tag{4}
+\]
+Only countably many bounds are involved.
+
+\textbf{Choose a letter and then a row.}
+Apply Lemma 2(ii) at $t_{0,0}$ to obtain $\xi\ge\eta$ in $X_{t_{0,0}}(a)$
+for uncountably many $a\in A$. It belongs to $P(a)$ for each such $a$,
+so $m=\max P(a)$ is the common maximum of all $X_t(a)$ in that row.
+The ordinals $h_t(v)$ for $t\in T$ and $v\le\xi$ have a common countable
+upper bound. Lemma 2(i) at $t_{0,0}$ leaves a row $a$ among these
+with $m$ above that bound. Fix it. All letters at most $\xi$ that occur
+are now active, including $\xi$ and every suffix letter.
+
+\textbf{Wait for a constant set of active letters in the prefix.}
+The sets $F_t=\{v\in P(a):h_t(v)\le m\}$ decrease by inclusion along $T$.
+Indeed letters at most $\xi$ stay active, and (4) applies to larger
+ones. These are subsets of a single finite set. From any point of
+minimum cardinality onwards they are equal. Choose a whole subsequent
+block $(s_i)_{i<\omega}=(t_{n,i})_{i<\omega}$ and the point $t_n^*$
+after it. Write $F$ for their common set of active prefix letters.
+
+\textbf{Apply the parity test.}
+The sets $B_i=L_i\cup V_{s_i}(F)$ are precisely the sets tested
+in (3) along the chosen block. In $B_i$ there is exactly one pair with
+first coordinate $\xi$, namely $(\xi,h_{s_i}(\xi))$. These pairs are
+distinct by (4), so the $B_i$ are pairwise distinct. Moreover
+$y=\max F$ exists and satisfies $y\ge\xi\ge b_n$. Since $F\subseteq y+1$,
+it is among the sets covered by (2). The letter $y$ is still active at
+$t_n^*$, so
+\[
+             \code((B_i)_{i<\omega}) < h_{t_n^*}(y)\le m .
+\]
+By Lemma 4, the parities on the sets $B_i$ take both values. They are
+exactly the colours $c(a,s_i)$ since all those entries use the same $m$.
+This proves the second assertion of Theorem 1 and completes its proof. \qed
+
+The endpoint $t_n^*$ is essential to this argument. We need the entire
+infinite sequence of columns to precede a column where $y$ is still
+active. A sequence of type $\omega$ need not provide such a column.
+Type $\omega^2$ supplies one after any finite number of changes.
+\newpage
+\sect{7. Comparison with a polarized assertion}
+
+A related assertion about products raises a potential conflict.
+In the notation of Garti [5, Definition 1.1],
+$\operatorname{sis}(\lambda,\tau,\theta)$ asserts that every
+$c:\lambda\times\lambda\to\theta$ is constant on a product $A\times B$
+with both sides of order type $\tau$. We refer specifically to the text
+of arXiv:1812.05295v1, Theorem 2.1, pp.~6--7. Its case $\theta=\omega$
+asserts, assuming a huge cardinal, the forceability of this property for every $\tau<\omega_2$
+with $\lambda=\omega_2$ and countably many colours. The proof there specifies a model with CH.
+
+Already under CH, extend the colouring of Theorem 1 symmetrically to
+$\lambda\times\lambda$, assigning the diagonal arbitrarily. If $A,B$
+have type $\delta$, compare their elements at position $\kappa^2$
+with positions starting at zero. The prefix of type $\kappa^2$ on the
+side with the earlier cut lies strictly below the tail of type $\omega^2$
+on the other side, even when the cuts coincide. Thus this product
+cannot be monochromatic.
+
+For clarity, the issue with countably many colours can be settled
+without CH and independently of the parity argument. For an earlier
+use of eventually different functions with a Kurepa tree hypothesis
+and a different target, see [6, Claim 3.1].
+
+\textbf{Proposition 6.} \emph{In ZFC,
+$\operatorname{sis}(\omega_2,\omega_1^2,\omega)$ fails.}
+
+\textit{Proof.}
+Choose $f_t:\kappa\to\kappa$ for $t<\lambda$ so that $f_s(v)<f_t(v)$
+eventually for $s<t$. Use only the single-predecessor requirements
+in Lemma 5, which need no CH. For each $m<\kappa$ fix an injection
+$e_m:\fin{m\times m}\to\omega$. For $a<t$ put $m=\max X_t(a)$ and set
+\[
+           d(a,t)=e_m\bigl(\{(v,f_t(v)):v\in X_t(a),\
+                                v<m,\ f_t(v)<m\}\bigr).
+\]
+Given $H$ of type $\kappa^2$ below $s<t$, apply Lemma 3 to $H$ and
+$\{s,t\}$. Pick $\eta$ above all suffix letters and large enough to
+separate $f_s$ from $f_t$ from $\eta$ onwards. By Lemma 2(ii) some
+$\xi\ge\eta$ occurs in the common part for uncountably many rows.
+By Lemma 2(i) take one with common maximum $m$ strictly above
+$\xi,f_s(\xi),f_t(\xi)$. The two sets coded by $e_m$ differ at first
+coordinate $\xi$, so $d(a,s)\ne d(a,t)$.
+
+For a pair of distinct points record their orientation and the value of
+$d$ on their increasing rearrangement. Use a separate diagonal colour.
+This still takes countably many colours. In a monochromatic product
+of the indicated types the two sides would be strictly separated. After
+interchanging them if necessary, take the earlier side for $H$ and two
+points in the later side for $s,t$, a contradiction. \qed
+
+\textbf{Where the discrepancy arises.}
+On p.~7 of [5] the candidate sets for $\beta_{h(\gamma)}$ decrease
+with $\gamma$ and omit all earlier choices. Taking their minima makes
+$\gamma\mapsto\beta_{h(\gamma)}$ strictly increasing. Its range has
+type $\theta^+$, whereas the argument requires type $\tau>\theta^+$.
+Reindexing by a bijection $h$ leaves the range unchanged.
+
+\newpage
+\sect{8. Formal verification and scope}
+
+The accompanying Lean~4 sources prove the following statement with
+the abbreviations for the partition relation removed. Let
+$I$ be the initial ordinal $\omega_2$, let
+$\delta=\omega_1\cdot\omega_1+\omega\cdot\omega$, and write
+$D=\{p\subseteq I:|p|=2\}$. Then $\delta<\omega_2$ and
+\[
+ \exists c:D\to\{0,1\}\quad
+ \forall X\subseteq I\quad
+ \ot(X)=\delta\ \Longrightarrow\
+  \forall z\in\{0,1\}\ \exists p\in D\quad
+       (p\subseteq X\ \land\ c(p)\ne z).
+\]
+Here $X$ carries its inherited order. The two final theorems are
+\textsf{Erdos1170.witness\_1170} for this explicit obstruction and
+\textsf{Erdos1170.erdos\_1170} for the simultaneous negative statement.
+
+\textbf{Correspondence with the proof.}
+\textsf{Words1170} proves the three word properties, including joint
+comparison. \textsf{Scheme1170} constructs the tests and thresholds.
+It permits extra natural-number tags and separate functions for labels
+and thresholds. The construction takes both functions equal, and
+\textsf{Colour1170} uses just the slice with tag zero. The extra
+coordinate leaves the sets of pairs and their parities unchanged.
+\textsf{Order1170} handles the cut at $\kappa^2$, the conversion to
+unordered pairs and the case in which CH fails. \textsf{Erdos1170}
+combines the results without hypotheses. The complementary graph and increasing-copy formulations are checked
+in \textsf{Graph1170} and \textsf{Ordinals1170}. \textsf{Rectangles1170} checks the exact two-colour assertions about
+products. \textsf{Square1170} proves Proposition~6 without CH.
+
+The formalization is a proof in the ambient mathematical universe.
+The answer to the consistency question follows from the direct ZFC
+refutation above. No formalized metatheory of models of ZFC is needed
+for the combinatorial result. No numerical search is used.
+
+\textbf{Provenance.}
+This manuscript and the accompanying formalization were produced
+with \mbox{OpenAI Codex}, including separate AI review passes, for the
+DotCSV project. The manuscript is being provided for independent
+mathematical review.
+
+\sect{References}
+\begingroup
+\small
+\refitem{1}{P. Erdős and A. Hajnal,
+\href{https://users.renyi.hu/~p_erdos/1974-36.pdf\#page=4}{Unsolved and solved problems in set theory},
+\emph{Proceedings of the Tarski Symposium}, Proc. Sympos. Pure Math.
+\textbf{25} (1974), 269--287.}
+\refitem{2}{\href{https://web.math.pmf.unizg.hr/~vjekovac/EP/Some_of_Pauls_favorite_problems.pdf\#page=8}{\emph{Some of Paul's Favorite Problems}},
+booklet circulated at “Paul Erdős and his mathematics”, Budapest,
+July 1999, p.~13, Problem 7.86.}
+\refitem{3}{M. Foreman and A. Hajnal,
+\href{https://doi.org/10.1007/s00208-002-0323-7}{A partition relation for successors of large cardinals},
+\emph{Math. Ann.} \textbf{325} (2003), 583--623.}
+\refitem{4}{T. Bloom, \href{https://www.erdosproblems.com/1170}{Erdős Problem 1170},
+accessed 18 December 2026.}
+\refitem{5}{S. Garti, \href{https://arxiv.org/pdf/1812.05295v1\#page=6}{Bipartite graphs and monochromatic squares},
+arXiv:1812.05295v1 (2018). See also
+\href{https://doi.org/10.1007/s11083-018-9457-4}{\emph{Order} \textbf{36} (2019), 99--106}.}
+\refitem{6}{T. Benhamou, S. Garti and S. Shelah,
+\href{https://arxiv.org/pdf/2111.11823v2\#page=8}{Kurepa trees and the failure of the Galvin property},
+arXiv:2111.11823v2 (2022).}
+\refitem{7}{S. Todorcevic, \href{https://www.fieldsinstitute.ca/programs/scientific/12-13/crm-fields-pims/todorcevic_september.pdf\#page=38}{\emph{Walks on ordinals and their characteristics}},
+Fields Institute, 6 September 2012, slides 35--39.}
+\endgroup
+\end{document}

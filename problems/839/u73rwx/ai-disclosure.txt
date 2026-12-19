@@ -1,0 +1,1 @@
+OpenAI Codex (GPT-6) developed the proofs and wrote the note for DotCSV. Separate Codex agents examined them. The finite bounds include Python code checking CaDiCaL proofs, with no claim of Lean or human verification. This is an upper-bound result, independent of our previous lower-bound submission 7beev2. The zero density questions remain open.

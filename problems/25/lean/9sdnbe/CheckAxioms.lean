@@ -1,0 +1,26 @@
+import Solution
+
+#print axioms Erdos25_9sdnbe.periodicDensityOf_mul_eq
+#print axioms Erdos25_9sdnbe.tendsto_unionPrefixHaar
+#print axioms Erdos25_9sdnbe.tendsto_prefixHaar
+#print axioms Erdos25_9sdnbe.tendsto_natMass_periodic
+#print axioms Erdos25_9sdnbe.tendsto_logMass_of_tendsto_natMass
+#print axioms Erdos25_9sdnbe.tendsto_logMass_periodic
+#print axioms Erdos25_9sdnbe.tendsto_logMass_univ
+#print axioms Erdos25_9sdnbe.liminf_natMass_le_of_tendsto_logMass
+#print axioms Erdos25_9sdnbe.compatible_exists_profiniteCenter
+#print axioms Erdos25_9sdnbe.isCompatible_of_zero_exceptions
+#print axioms Erdos25_9sdnbe.tail_logMass_zero
+#print axioms Erdos25_9sdnbe.single_system_vanishing_tail
+#print axioms Erdos25_9sdnbe.finite_union_log_density
+#print axioms Erdos25_9sdnbe.finite_union_survivor_log_density
+#print axioms Erdos25_9sdnbe.finite_union_lower_nat_density
+#print axioms Erdos25_9sdnbe.single_center_log_density
+#print axioms Erdos25_9sdnbe.single_center_survivor_log_density
+#print axioms Erdos25_9sdnbe.single_center_lower_nat_density
+#print axioms Erdos25_9sdnbe.compatible_finite_union_log_density
+#print axioms Erdos25_9sdnbe.compatible_finite_union_survivor_log_density
+#print axioms Erdos25_9sdnbe.compatible_finite_union_lower_nat_density
+#print axioms Erdos25_9sdnbe.compatible_single_center_log_density
+#print axioms Erdos25_9sdnbe.compatible_single_center_survivor_log_density
+#print axioms Erdos25_9sdnbe.compatible_single_center_lower_nat_density

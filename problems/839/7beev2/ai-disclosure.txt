@@ -1,0 +1,1 @@
+OpenAI Codex (GPT-6) developed the construction, proofs and write-up for DotCSV. Separate Codex agents checked the proof, searched for counterexamples and reviewed the sources. The argument is mathematical, with no reliance on computation. No Lean verification or independent human review is claimed.

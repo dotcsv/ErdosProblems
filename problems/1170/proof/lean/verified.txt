@@ -1,0 +1,51 @@
+2026-12-18 UTC
+$ bash research/1170/lean/replay.sh --fresh
+Fresh output at <project>/.cache/1170/replay.8H0IHa2r
+Lean (version 4.32.0, arm64-apple-darwin24.6.0, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+mathlib 81a5d257c8e410db227a6665ed08f64fea08e997
+Compiling Basics1170
+Compiling Interfaces1170
+Compiling Scheme1170
+Compiling Words1170
+Compiling Colour1170
+Compiling Order1170
+Compiling Erdos1170
+Compiling Graph1170
+Compiling Ordinals1170
+Compiling Square1170
+Compiling Rectangles1170
+'Erdos1170.words_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.joint_countable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.terminal_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.scheme_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.Colour.row_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.rectangle_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.nonCH_negative1170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.explicit_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.erdos_1170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.witness_1170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.graph_iff_arrow1170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.graph_negative1170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.graph_negative_expanded1170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.nonvacuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.stronger_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.no_mono_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.Square.two_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.Square.no_large_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.no_countable_square_zfc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.articleCH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1170.no_binary_square_ch' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Audit1170
+replaying Rectangles1170
+replaying Square1170
+replaying Ordinals1170
+replaying Graph1170
+replaying Erdos1170
+replaying Order1170
+replaying Colour1170
+replaying Words1170
+replaying Scheme1170
+replaying Interfaces1170
+replaying Basics1170
+replaying Audit1170 with --fresh
+Proof and axiom checks passed.

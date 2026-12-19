@@ -1,0 +1,4 @@
+6847 variables, 102136 clauses, 132837 verified steps through contradiction.
+9254 variables, 106941 clauses, 404655 verified steps through contradiction.
+7137 variables, 72590 clauses, 26957 verified steps through contradiction.
+9213 variables, 76735 clauses, 58280 verified steps through contradiction.

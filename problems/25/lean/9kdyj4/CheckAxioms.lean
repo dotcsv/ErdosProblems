@@ -1,0 +1,21 @@
+import Solution
+
+#print axioms Erdos25_9kdyj4.periodicDensityOf_mul_eq
+#print axioms Erdos25_9kdyj4.tendsto_prefixHaar
+#print axioms Erdos25_9kdyj4.tendsto_natMass_periodic
+#print axioms Erdos25_9kdyj4.tendsto_logMass_of_tendsto_natMass
+#print axioms Erdos25_9kdyj4.tendsto_logMass_periodic
+#print axioms Erdos25_9kdyj4.tendsto_logMass_univ
+#print axioms Erdos25_9kdyj4.liminf_natMass_le_of_tendsto_logMass
+#print axioms Erdos25_9kdyj4.uniform_reduced_tail_bound
+#print axioms Erdos25_9kdyj4.varying_rule_log_density
+#print axioms Erdos25_9kdyj4.varying_rule_survivor_log_density
+#print axioms Erdos25_9kdyj4.varying_rule_lower_nat_density
+#print axioms Erdos25_9kdyj4.main_log_density
+#print axioms Erdos25_9kdyj4.main_survivor_log_density
+#print axioms Erdos25_9kdyj4.main_lower_nat_density
+#print axioms Erdos25_9kdyj4.strictDelayed_log_density
+#print axioms Erdos25_9kdyj4.strictDelayed_survivor_log_density
+#print axioms Erdos25_9kdyj4.strictDelayed_lower_nat_density
+#print axioms Erdos25_9kdyj4.finite_control_hasBoundedContinuations
+#print axioms Erdos25_9kdyj4.uniform_palette_bound_implies_cond1

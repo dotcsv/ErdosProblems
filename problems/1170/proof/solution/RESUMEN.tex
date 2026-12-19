@@ -1,0 +1,92 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=24mm,top=21mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{pine}{HTML}{006258}
+\definecolor{ink}{HTML}{142F3E}
+\definecolor{slate}{HTML}{44596D}
+\definecolor{fog}{HTML}{EBF5F3}
+\hypersetup{urlcolor=pine,linkcolor=pine,pdfauthor={DotCSV},
+pdftitle={Un orden infinito que se resiste a un solo color},
+pdfsubject={Resumen del problema de Erdős 1170}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.07}
+\pagestyle{empty}
+\newcommand{\subt}[1]{\par\smallskip{\color{pine}\sffamily\bfseries\large #1\par}}
+\begin{document}
+{\color{pine}\rule{\linewidth}{1.5pt}\par}
+{\small\sffamily\color{slate}DotCSV \hfill
+\href{https://www.erdosproblems.com/1170}{Problema de Erdős 1170}
+\quad/\quad 18 de diciembre de 2026\par}
+{\sffamily\bfseries\LARGE\color{ink}
+Un orden infinito que se resiste a un solo color\par}
+
+Imagina una lista de puntos. Unes cada pareja con una línea roja o azul.
+¿Es posible que, por mucho que intentes evitarlo, siempre aparezcan grupos
+de un solo color con cualquier orden menor que el de la lista entera?
+
+\textbf{Para la lista que estudió Erdős, nuestra respuesta es no.}
+La prueba da una regla para colorear las parejas que impide un orden
+concreto. Basta un solo orden ausente para descartar la afirmación
+de que todos son inevitables.
+
+\subt{Por qué importa el orden}
+Escribe los números naturales en su orden habitual. Imagina ahora la misma
+lista con un punto extra al final, después de todos los naturales. Las dos
+listas tienen la misma cantidad de elementos. Sólo la segunda tiene un
+último elemento. Respetando el orden, nunca podrás encontrar la segunda
+dentro de la primera.
+
+El símbolo $\omega$ representa el orden de los naturales. El primer
+ordinal que ya no se puede enumerar con los naturales se llama
+$\omega_1$. El primero con más elementos que $\omega_1$ es $\omega_2$.
+
+\smallskip
+\begingroup
+\setlength{\fboxsep}{9pt}
+\colorbox{fog}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\centering
+{\color{ink}\normalsize
+$\displaystyle
+ \omega_2\ \nrightarrow\
+ \Bigl(\underbrace{\omega_1\cdot\omega_1}_{\text{primera parte}}
+ \ +\ \underbrace{\omega\cdot\omega}_{\text{parte final}}\Bigr)^2_2$}\par
+\medskip
+\small\sffamily
+Primero, $\omega_1$ bloques consecutivos, cada uno con el orden de $\omega_1$.\\[2pt]
+Después, $\omega$ bloques consecutivos, cada uno con el orden de los naturales.
+\end{minipage}}
+\endgroup
+
+Todo eso cabe dentro de $\omega_2$. En nuestra coloración, cualquier
+selección de puntos que respete ese orden tiene al menos una pareja
+roja y otra azul.
+
+\subt{Cómo se fuerzan los dos colores}
+Si hay al menos tantos números reales como elementos de $\omega_2$, basta
+con asociar un real distinto a cada punto y mirar si las parejas suben o
+bajan. Un grupo de un solo color demasiado largo necesitaría más
+números racionales de los que existen, uno entre cada par de valores
+consecutivos.
+
+El caso difícil se da cuando hay tantos reales como elementos de $\omega_1$.
+Aquí la regla asigna a cada pareja una palabra finita.
+Al examinar las conexiones entre las dos partes del orden, encontramos
+una letra común que permite elegir un punto de la primera parte. Desde
+ese punto, una vez que una letra del prefijo común deja de contar para
+el color, ya no vuelve a intervenir. Como el prefijo es finito, queda
+un bloque infinito entero y el inicio del siguiente sin que cambien las
+letras activas de ese prefijo. Una regla de paridad preparada de antemano
+obliga a que, desde ese punto, aparezcan ambos colores en el bloque.
+
+\subt{Qué se ha verificado}
+Erdős y Hajnal plantearon \href{https://users.renyi.hu/~p_erdos/1974-36.pdf#page=4}{en 1974}
+una variante con una hipótesis adicional. La
+\href{https://web.math.pmf.unizg.hr/~vjekovac/EP/Some_of_Pauls_favorite_problems.pdf#page=8}{pregunta de 1999}
+prescinde de ella. La demostración descarta ambas versiones de la
+pregunta simultánea en los axiomas usuales de la teoría de conjuntos, ZFC. Lean~4 ha verificado el resultado combinatorio. El trabajo
+se elaboró con Codex y pasó revisiones independientes de IA.
+Quedan la revisión por especialistas y la confirmación de prioridad.
+\end{document}

@@ -1,0 +1,5 @@
+https://hrj.episciences.org/125/pdf#page=9
+https://itsdavis.com/solved-conjectures/results/erdos-consecutive-reciprocal-growth/reciprocal-growth/
+https://users.renyi.hu/~p_erdos/1989-33.pdf#page=5
+https://users.renyi.hu/~p_erdos/1982-32.pdf#page=7
+https://github.com/1337isnot1337/solved-conjectures/blob/a62f5522b4893984045b9672925790c37d841258/research/erdos-839-consecutive-sums/geometric-blocks.md

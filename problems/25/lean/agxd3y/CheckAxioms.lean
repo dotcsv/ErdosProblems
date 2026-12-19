@@ -1,0 +1,26 @@
+import Solution
+
+#print axioms Erdos25_agxd3y.periodicDensityOf_mul_eq
+#print axioms Erdos25_agxd3y.tendsto_prefixHaar
+#print axioms Erdos25_agxd3y.tendsto_natMass_periodic
+#print axioms Erdos25_agxd3y.tendsto_logMass_of_tendsto_natMass
+#print axioms Erdos25_agxd3y.tendsto_logMass_periodic
+#print axioms Erdos25_agxd3y.tendsto_logMass_univ
+#print axioms Erdos25_agxd3y.liminf_natMass_le_of_tendsto_logMass
+#print axioms Erdos25_agxd3y.exists_residues_of_largerPrimeRule
+#print axioms Erdos25_agxd3y.realizesLargerPrimeRule_isBinary_and_bounded
+#print axioms Erdos25_agxd3y.bounded_high_tuples_zero_empty
+#print axioms Erdos25_agxd3y.bounded_high_tail_zero
+#print axioms Erdos25_agxd3y.uniform_finite_tail_estimate
+#print axioms Erdos25_agxd3y.bounded_high_log_density
+#print axioms Erdos25_agxd3y.bounded_high_survivor_log_density
+#print axioms Erdos25_agxd3y.bounded_high_lower_nat_density
+#print axioms Erdos25_agxd3y.bounded_high_strict_log_density
+#print axioms Erdos25_agxd3y.bounded_high_strict_survivor_log_density
+#print axioms Erdos25_agxd3y.bounded_high_strict_lower_nat_density
+#print axioms Erdos25_agxd3y.larger_prime_rule_log_density
+#print axioms Erdos25_agxd3y.larger_prime_rule_survivor_log_density
+#print axioms Erdos25_agxd3y.larger_prime_rule_lower_nat_density
+#print axioms Erdos25_agxd3y.larger_prime_rule_strict_log_density
+#print axioms Erdos25_agxd3y.larger_prime_rule_strict_lower_nat_density
+#print axioms Erdos25_agxd3y.closing_exponent_lt
