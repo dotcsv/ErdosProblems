@@ -1,0 +1,21 @@
+'Erdos918.erdos_918.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.erdos_918.variants.all_subgraphs.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.small_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.large_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.erdos_918.variants.eq_aleph_0.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.erdos_918.variants.eq_aleph_0_all_subgraphs.parts.ii' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SHA256 a44919e0aa669d8ffcd5f4e4ba47a818518e6ee82a18e642fe36eb85bf22af6e
+Axioms Classical.choice Quot.sound propext
+All requested theorems found
+Erdos918.direct
+Erdos918.erdos_918.parts.ii
+Erdos918.erdos_918.variants.all_subgraphs.parts.ii
+Erdos918.erdos_918.variants.eq_aleph_0.parts.ii
+Erdos918.erdos_918.variants.eq_aleph_0_all_subgraphs.parts.ii
+Erdos918.large_case
+Erdos918.result
+Erdos918.small_case

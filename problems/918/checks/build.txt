@@ -1,0 +1,54 @@
+✔ [2182/2225] Built Chromatic918 (3.5s)
+✔ [2184/2225] Built Basics918 (1.0s)
+✔ [2186/2225] Built Tags918 (2.6s)
+✔ [2188/2225] Built Data918 (2.6s)
+✔ [2190/2225] Built GuessSpec918 (2.6s)
+✔ [2192/2225] Built RowsNormal918 (2.6s)
+✔ [2194/2225] Built Variants918 (2.8s)
+✔ [2196/2225] Built Scale918 (2.5s)
+✔ [2198/2225] Built Graph918 (2.4s)
+✔ [2200/2225] Built Guess918 (2.4s)
+✔ [2202/2225] Built LargeFamily918 (2.5s)
+✔ [2204/2225] Built Fibre918 (2.7s)
+✔ [2206/2225] Built Local918 (2.6s)
+✔ [2208/2225] Built RowsBounds918 (2.9s)
+✔ [2210/2225] Built Large918 (1.0s)
+✔ [2212/2225] Built Cross918 (1.0s)
+✔ [2214/2225] Built RowsHigh918 (2.2s)
+✔ [2216/2225] Built Rows918 (2.9s)
+✔ [2218/2225] Built Global918 (3.7s)
+✔ [2220/2225] Built Solution (1.8s)
+ℹ [2223/2225] Built Audit918 (1.0s)
+info: Audit918.lean:40:0: 'Erdos918.erdos_918.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit918.lean:41:0: 'Erdos918.erdos_918.variants.all_subgraphs.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit918.lean:42:0: 'Erdos918.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit918.lean:43:0: 'Erdos918.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit918.lean:44:0: 'Erdos918.small_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit918.lean:45:0: 'Erdos918.large_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit918.lean:46:0: 'Erdos918.erdos_918.variants.eq_aleph_0.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit918.lean:47:0: 'Erdos918.erdos_918.variants.eq_aleph_0_all_subgraphs.parts.ii' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2225 jobs).
+'Erdos918.erdos_918.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.erdos_918.variants.all_subgraphs.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.small_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.large_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.erdos_918.variants.eq_aleph_0.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.erdos_918.variants.eq_aleph_0_all_subgraphs.parts.ii' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying Audit918 with --fresh
+SHA256 e3df121800872b6841ed2fc29beda2b52bca9c7069ff883685bb321137650df0
+Axioms Classical.choice Quot.sound propext
+All requested theorems found
+Erdos918.direct
+Erdos918.erdos_918.parts.ii
+Erdos918.erdos_918.variants.all_subgraphs.parts.ii
+Erdos918.erdos_918.variants.eq_aleph_0.parts.ii
+Erdos918.erdos_918.variants.eq_aleph_0_all_subgraphs.parts.ii
+Erdos918.large_case
+Erdos918.result
+Erdos918.small_case

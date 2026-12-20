@@ -1,0 +1,84 @@
+% Compile with Tectonic or XeLaTeX.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{pine}{HTML}{005D54}
+\definecolor{ink}{HTML}{152F3F}
+\definecolor{slate}{HTML}{425E6D}
+\definecolor{tint}{HTML}{E8F3EF}
+\hypersetup{urlcolor=pine,linkcolor=pine,pdfauthor={DotCSV},
+ pdftitle={¿Cuándo se agota una paleta infinita?},
+ pdfsubject={Erdős 918, segunda pregunta}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.4em}
+\linespread{1.035}
+\newcommand{\head}[1]{\par\smallskip{\color{pine}\sffamily\bfseries\large #1}\par\nobreak}
+\newcommand{\repo}{https://github.com/dotcsv/ErdosProblems/tree/main/problems/918}
+\begin{document}
+{\sffamily\small\color{slate}
+DotCSV\hfill ERDŐS 918\,\textperiodcentered\,II \quad / \quad 20 DE DICIEMBRE DE 2026\par}
+\vspace{2pt}
+{\sffamily\bfseries\LARGE\color{ink}¿Cuándo se agota una paleta infinita?\par}
+
+Dibuja un triángulo. La regla es que dos puntos unidos por una línea
+deben tener colores distintos. Para pintar cualquier pareja de puntos
+bastan dos colores. Para los tres a la vez necesitas un tercero.
+¿Puede ocurrir algo parecido si la red es infinita y tienes un color
+por cada número natural?
+
+{\setlength{\fboxsep}{10pt}%
+\noindent\colorbox{tint}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\color{ink}\textbf{Sí.} Hemos construido una red en la que puedes
+colorear cualquier conjunto de vértices de tamaño estrictamente menor
+usando los colores \(1,2,3,\ldots\). Para la red completa hace falta
+una paleta que ya no se puede enumerar así.
+\end{minipage}}}
+
+\head{La dificultad está en el tamaño}
+En una red infinita se pueden quitar muchos puntos sin que cambie su
+tamaño. Por ejemplo, hay tantos números pares como naturales, porque
+podemos emparejar cada número con su doble. Aquí una parte es «menor»
+si ningún emparejamiento uno a uno con la red entera cubre ambos lados.
+
+Erdős y Hajnal fijaron un tamaño concreto en
+\href{https://users.renyi.hu/~p_erdos/1968-04.pdf\#page=4}{1968}.
+El infinito de los naturales se escribe \(\aleph_0\).
+El siguiente es \(\aleph_1\), después viene \(\aleph_2\), y así
+sucesivamente. El primero que supera a todos los de índice finito es
+\(\aleph_\omega\). La red pedida tiene justo el tamaño siguiente,
+\(\aleph_{\omega+1}\). Demostramos que necesita exactamente
+\(\aleph_1\) colores. Para cualquier parte con hasta \(\aleph_\omega\)
+vértices bastan \(\aleph_0\) colores.
+
+\head{La idea de la prueba}
+Agrupamos los vértices en filas. Dentro de cada fila damos a cada
+vértice una etiqueta distinta, una secuencia infinita de ceros y unos.
+Hay más etiquetas que colores numerados. Al intentar colorear toda
+la red con esa lista, en cada fila dos etiquetas distintas reciben
+el mismo color. En alguna posición una
+tiene un cero y la otra un uno.
+
+Diseñamos las conexiones para que en la red entera siempre se puedan
+encontrar dos filas donde esa repetición obliga a unir dos vértices
+del mismo color. La prueba da dos construcciones, según cómo se puedan
+comparar ciertas sucesiones infinitas.
+
+Para colorear una parte más pequeña basta guardar, junto con un
+número, un fragmento finito de la etiqueta de cada punto. La longitud
+puede variar. El truco es que podemos enumerar todos esos fragmentos
+y asignar a cada combinación un color de la lista original.
+
+\head{Qué se ha comprobado}
+La demostración responde a la \href{https://www.erdosproblems.com/918}{segunda pregunta del \#918}
+en ZFC, los axiomas habituales de la teoría de conjuntos, sin suponer
+la hipótesis del continuo generalizada. Lean~4 ha verificado el
+enunciado formal y la prueba. Quedan la revisión humana especializada
+y la confirmación de prioridad.
+
+{\small\color{slate}DotCSV impulsó el proyecto y aportó los recursos de
+cómputo. OpenAI Codex desarrolló la demostración y la formalización.
+\href{\repo}{Artículo, código y verificaciones}\par}
+\end{document}

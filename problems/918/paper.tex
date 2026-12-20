@@ -1,0 +1,733 @@
+% Compile with Tectonic or run XeLaTeX twice. No external bibliography is needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{pine}{HTML}{005D54}
+\definecolor{ink}{HTML}{132D3D}
+\definecolor{slate}{HTML}{425E6D}
+\hypersetup{urlcolor=pine,linkcolor=pine,citecolor=pine,pdfauthor={DotCSV},
+ pdftitle={Countable chromatic incompactness at aleph omega plus one},
+ pdfsubject={Erdős and Hajnal, Problem 41(A). Erdős 918(ii).}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.0pt plus 1pt minus 1pt}
+\linespread{1.13}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{slate}%
+  DotCSV\hfill Erdős 918(ii)\quad/\quad Manuscript for review}%
+  \def\@oddfoot{\hfill\small\sffamily\color{slate}\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[1]{\section*{\sffamily\large\color{pine}#1}}
+\newcommand{\fin}[1]{[#1]^{<\omega}}
+\newcommand{\restr}{\mathbin{\upharpoonright}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\htn}[2]{\overline{#1}_{#2}}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\repo}{https://github.com/dotcsv/ErdosProblems/tree/main/problems/918}
+\newcommand{\bloom}{https://www.erdosproblems.com/918}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE
+Countable chromatic incompactness\\[3pt]at \(\aleph_{\omega+1}\)\par}
+{\sffamily\color{slate}DotCSV\quad\textbar\quad 20 December 2026\par}
+
+\textbf{Abstract.}
+We construct in ZFC a graph on \(\aleph_{\omega+1}\) vertices of
+chromatic number \(\aleph_1\) all of whose smaller subgraphs are
+countably colourable. This answers a question of Erdős and Hajnal.
+We distinguish two cases according to the cofinality of
+\(\prod_{n<\omega}\aleph_{n+1}\) under eventual domination.
+In one case we separate rows by finite prefixes on every proper
+initial segment. In the other, a finite number of tests between
+successive levels suffices to force a monochromatic edge.
+A club-guessing argument keeps the graph at the required size.
+The proof is formalized in Lean~4.
+
+\sect{1\quad The question}
+
+Write \(\mu=\aleph_\omega\) and \(\kappa=\mu^+=\aleph_{\omega+1}\).
+A colour class in a proper colouring of a graph contains no edge.
+Write \(\chi(G)\) for the least size of a palette allowing such a
+colouring and \(G[W]\) for the graph induced on \(W\).
+
+\textbf{Theorem 1.} \emph{In ZFC there is a simple graph \(G\) such that}
+\[
+ |V(G)|=\kappa,\qquad \chi(G)=\aleph_1,\qquad
+ |W|\le\mu\ \Longrightarrow\ \chi(G[W])\le\aleph_0
+ \quad(W\subseteq V(G)).
+\]
+\emph{The same bound holds for every subgraph on at most \(\mu\) vertices.}
+
+Erdős and Hajnal asked for a graph of uncountable chromatic number
+with these local bounds under the generalized continuum hypothesis
+(GCH) in \cite[p.~86, Problem~1]{EH68} and \cite[p.~36, Problem~41(A)]{EH71}.
+Erdős specified the value \(\aleph_1\) in \cite[p.~415]{E75} and
+\cite[p.~172]{E81}. This is the second question of
+\href{\bloom}{problem 918} in Bloom's collection.
+
+Deleting edges preserves a proper colouring. Also, a smaller vertex
+set can be enlarged to size \(\mu\). Thus the local requirement in
+the theorem is equivalent to the upper bound for all subgraphs on
+exactly \(\mu\) vertices. The equality printed in \cite[p.~28]{E69}
+would be impossible even for induced subgraphs. Among
+\(\aleph_1\) colour classes covering \(\kappa\) vertices, one has size
+\(\kappa\), since \(\aleph_1\cdot\mu=\mu\). Take \(\mu\) vertices of this class.
+
+Theorem~1 rules out the extension to \(n=0\) of the compactness
+statement for \(1\le n<\omega\) in \cite[Theorem~5.2]{Sh347}.
+See also \cite[Results~2.2 and footnote~3]{LR}. Indeed a local bound
+of \(\aleph_0\) on sets of size \(<\mu\) implies the same bound at
+\(\mu\), by using disjoint palettes on countably many smaller sets.
+
+\newpage
+\sect{2\quad A dichotomy and a choice of labels}
+
+Identify cardinals with their initial ordinals. Put
+\[
+ \lambda_n=\aleph_{n+1}\quad(n<\omega),\qquad
+ P=\prod_{n<\omega}\lambda_n,\qquad
+ D=\bigcup_{n<\omega}\bigl(\{n\}\times\lambda_n\bigr).
+\]
+Write \(g<^*f\) if \(g(n)<f(n)\) for all sufficiently large \(n\).
+In particular, all comparisons in a tail are strict. Say that a
+family \(H\subseteq P\) is cofinal if for every \(g\in P\) some
+\(f\in H\) satisfies \(g<^*f\). Our two cases are the failure and
+the truth, respectively, of
+\begin{equation*}
+ \text{there is a cofinal family in \(P\) of size at most \(\kappa\).}
+ \tag{D}\label{dom}
+\end{equation*}
+Here and below the \(\lambda_n\) and \(\kappa\) are regular. We use
+\(|D|=\mu\) and \(\bigl|\fin{X}\bigr|=|X|\) for infinite \(X\).
+
+\textbf{Diagonal bounds.}
+Any family of at most \(\mu\) functions in \(P\) has a strict eventual
+upper bound in \(P\). For a nonempty family enumerate it with
+repetitions as \((g_\xi:\xi<\mu)\) and take
+\[
+ b(n)=\sup_{\xi<\aleph_n}(g_\xi(n)+1)<\lambda_n.
+\]
+Every \(\xi<\mu\) is included at all sufficiently large \(n\). The
+empty family has any bound. Thus at stage \(\alpha<\kappa\) of a
+recursion we can always strictly dominate the preceding functions
+eventually. Under \eqref{dom}, enumerating the given family with
+repetitions in length \(\kappa\) and including its current member in
+each bound yields a cofinal sequence
+\((f_\alpha:\alpha<\kappa)\) with \(f_\alpha<^*f_\beta\) for
+\(\alpha<\beta\).
+
+\textbf{Labels.}
+Choose \(R\subseteq 2^\omega\) of cardinality \(\aleph_1\). In both
+graphs each row carries one vertex for each label \(p\in R\).
+Every edge joins vertices whose labels disagree at a bit \(\ell\).
+Consequently the labels give a proper colouring with \(\aleph_1\)
+colours. Conversely, a map of the vertices to \(\omega\) assigns
+the same colour to two distinct labels in each row. At some bit
+\(\ell\) one has value zero and the other value one. We will find
+two rows permitting the same colour and bit, then use a label
+with bit zero at the first and one with bit one at the second.
+
+The position \(\ell\) serves a second purpose. Adding the first \(r\)
+bits of the label to a local colour forces any putative monochromatic
+edge to use a bit \(\ell\ge r\). The length \(r\) may itself be recorded
+in the colour. All finite binary words together form a countable set.
+
+\textbf{Plan.} If \eqref{dom} fails, we can separate rows locally
+by prefixes of functions in \(P\). If \eqref{dom} holds, we instead
+test finitely many inequalities at levels \(0,\ldots,\ell\). A local
+colouring will need control of just one sufficiently high level.
+
+\newpage
+\sect{3\quad First case. Local separation by prefixes}
+
+Suppose \eqref{dom} fails. For every family of at most \(\kappa\)
+functions \(h\in P\) there is \(g\in P\) such that for each \(h\)
+there are infinitely many \(n\) with \(g(n)\ge h(n)\).
+The infinite set may depend on \(h\).
+
+\textbf{Lemma 2.} \emph{There are \(f_\alpha\in P\), for \(\alpha<\kappa\),
+such that for every \(\beta<\kappa\) there is \(r_\beta:\beta\to\omega\)
+with}
+\begin{equation}
+ \alpha<\alpha'<\beta,\quad r_\beta(\alpha)=r_\beta(\alpha')=r
+ \quad\Longrightarrow\quad
+ f_\alpha\restr r\ne f_{\alpha'}\restr r .
+ \label{sep}
+\end{equation}
+
+\textbf{Proof.}
+For each nonzero limit \(\beta<\kappa\) fix a cofinal
+\(C_\beta\subseteq\beta\) of size \(\cf(\beta)\). This size is less
+than \(\mu\), since it is regular and at most the singular cardinal \(\mu\).
+Make all these choices before constructing the functions.
+
+At stage \(\alpha\), for each such \(\beta\), define
+\[
+ h_{\beta,\alpha}(n)=
+ \begin{cases}
+ \sup\{f_\gamma(n)+1:\gamma\in C_\beta\cap\alpha\},
+       & |C_\beta|<\lambda_n,\\
+ 0,    & \text{otherwise}.
+ \end{cases}
+\]
+Only earlier functions are used, even for \(\beta>\alpha\).
+Regularity gives \(h_{\beta,\alpha}\in P\).
+Choose \(g\) as above for this family of at most \(\kappa\)
+functions. Take the coordinatewise maximum of \(g\) and a diagonal
+bound for the earlier \(f_\gamma\) as \(f_\alpha\).
+Thus \(f_\gamma<^*f_\alpha\) for \(\gamma<\alpha\).
+For each fixed \(\beta\), only finitely many coordinates have
+\(\lambda_n\le |C_\beta|\). Hence
+\begin{equation}
+ \text{for infinitely many \(n\),}\qquad
+ f_\gamma(n)< f_\alpha(n)\quad\text{for all }\gamma\in C_\beta\cap\alpha .
+ \label{escape}
+\end{equation}
+
+Construct \(r_\beta\) by induction. For zero use the empty function.
+At a successor reserve zero for the last row and increase all old
+lengths by one. At a nonzero limit \(\beta\), put
+\(d(\alpha)=\min(C_\beta\setminus(\alpha+1))\) for \(\alpha<\beta\).
+Choose \(n_\alpha\) satisfying \eqref{escape} for this \(\beta\)
+with \(f_\alpha(n_\alpha)<f_{d(\alpha)}(n_\alpha)\), using eventual
+increase. Fix an injection \(J:\omega^2\to\omega\) with
+\(J(u,v)>\max(u,v)\), for example \(J(u,v)=2^u(2v+1)\), and take
+\[
+ r_\beta(\alpha)=J\bigl(r_{d(\alpha)}(\alpha), n_\alpha\bigr).
+\]
+For \(\alpha<\alpha'\) of equal length, the two inputs to \(J\)
+agree. If \(d(\alpha)=d(\alpha')\), induction separates the shorter
+prefixes. Otherwise \(d(\alpha)\le\alpha'\) by minimality.
+At \(n=n_\alpha=n_{\alpha'}\) we have
+\(f_\alpha(n)<f_{d(\alpha)}(n)\le f_{\alpha'}(n)\), using
+\eqref{escape} for \(\alpha'\) when \(d(\alpha)<\alpha'\).
+The common length exceeds \(n\), proving \eqref{sep}.\done
+
+\newpage
+\sect{4\quad The graph from separated prefixes}
+
+On \(\kappa\times R\), join \((\alpha,p)\) to \((\alpha',q)\)
+if \(\alpha\ne\alpha'\) and for some \(\ell<\omega\)
+\[
+ p(\ell)\ne q(\ell),\qquad f_\alpha\restr\ell=f_{\alpha'}\restr\ell .
+\]
+There are exactly \(\kappa\) vertices. A set of at most \(\mu\) vertices
+lies in rows below some \(\beta<\kappa\) by regularity. Colour these
+vertices by
+\[
+ \bigl(r_\beta(\alpha),\, p\restr r_\beta(\alpha)\bigr).
+\]
+An edge with equal colours would require
+\(\ell\ge r_\beta(\alpha)=r_\beta(\alpha')\), contradicting \eqref{sep}.
+
+Given a map to \(\omega\), choose in every row two labels of the
+same colour \(j\) that differ at bit \(\ell\), as in Section~2.
+There are at most \(\mu\) records
+\((j,\ell,f_\alpha\restr\ell)\), since these prefixes are finite
+lists of ordinals below \(\mu\). Two different rows have the same
+record. Choosing opposite bits across the rows gives an edge of
+colour \(j\). This finishes the proof when \eqref{dom} fails.
+
+\sect{5\quad Second case. A graph testing finitely many levels}
+
+We first give a graph for \emph{any} set of rows and establish
+its local bound. The assumption \eqref{dom} enters only in the
+selection of the rows in Sections~8 and~9.
+
+A row \(a\) gives a sequence \((a_n(i):i<\omega)\) in \(\lambda_n\)
+for each \(n<\omega\). Repetitions are allowed. Write
+\[
+ A_n(a)=\{a_n(i):i<\omega\},\qquad
+ \htn a n=\sup A_n(a)<\lambda_n,\qquad
+ U(a)=\bigcup_{n<\omega}\bigl(\{n\}\times A_n(a)\bigr).
+\]
+Fix a bijection from \(\omega\) to \(\omega\times\omega\).
+When \(r\) codes \((n,i)\), let \(B_a(r)=(n,a_n(i))\).
+For \(n<\omega\) and \(y<\lambda_{n+1}\), fix an injection
+\(e_{n,y}:y\to\lambda_n\), possible since \(\lambda_{n+1}=\lambda_n^+\).
+
+Say that \(a,b\), in this order, \emph{pass through level \(m\)}
+if both tests below hold.
+\begin{align}
+ &\htn a n<\htn b n &&(0\le n\le m),\label{heights}\\
+ &\exists x\in A_{n+1}(a)\ \exists y\in A_{n+1}(b)
+ \quad x<y\ \text{ and }\ e_{n,y}(x)\ge\htn b n
+ &&(0\le n<m).\label{tests}
+\end{align}
+For a set \(\mathcal A\) of rows, the graph \(G(\mathcal A)\) has
+vertex set \(\mathcal A\times R\). Join \((a,p)\) and \((b,q)\)
+if for some \(\ell<\omega\)
+\[
+ p(\ell)\ne q(\ell),\qquad B_a\restr\ell=B_b\restr\ell,
+\]
+and the rows pass through level \(\ell\) in one of the two orders.
+All tests must use the same order. The bit \(\ell\) need not be
+the first differing bit.
+
+\newpage
+\sect{6\quad Why every small subgraph is countably colourable}
+
+\textbf{Lemma 3.}
+\emph{If a family of vertices of \(G(\mathcal A)\) has heights
+\(\htn a n\) bounded below \(\lambda_n\) at one fixed level \(n\),
+it is countably colourable.}
+
+\textbf{Proof.}
+At level zero, the possible heights form a bounded subset of
+\(\omega_1\). Use \(\htn a 0\) as the colour. It separates the
+endpoints of every edge by \eqref{heights}.
+
+Assume the assertion for \(n\) and fix \(b<\lambda_{n+1}\) with
+\(\htn a{n+1}<b\) for every row under consideration. Each point at
+level \(n+1\) is below \(b\). Well order \(b\) in order type at most
+\(\lambda_n\), using \(e_{n,b}\). For each \(x<b\), choose
+\(h(x)<\lambda_n\) strictly larger than
+\[
+ e_{n,\max\{x,y\}}\bigl(\min\{x,y\}\bigr)
+ \quad\text{for every \(y\) earlier than \(x\) in this well order.}
+\]
+Regularity permits this since there are fewer than \(\lambda_n\)
+earlier points. In the original ordinal order we obtain
+\begin{equation}
+ x<y<b\quad\Longrightarrow\quad
+ e_{n,y}(x)<\max\{h(x),h(y)\}.
+ \label{budgets}
+\end{equation}
+
+Give each vertex the first \(n+1\) bits of its label as part of
+its colour. Thus an edge whose endpoints have the same colour
+would have to pass through level \(n+1\). There are two cases.
+
+\textbf{All points have small bounds.}
+If \(h(x)\le\htn a n\) for all \(x\in A_{n+1}(a)\), give \((a,p)\)
+the additional colour \(*\). Suppose an edge between two such
+vertices with equal initial bits passes from \(a\) to \(a'\).
+Then \(\htn a n<\htn {a'}n\). For the two points \(x<y\) required by
+\eqref{tests}, the maximum in \eqref{budgets} is at most
+\(\htn {a'}n\). This contradicts \eqref{tests}.
+
+\textbf{A point has a large bound.}
+Otherwise choose \(i\) with \(x=a_{n+1}(i)\) and
+\(h(x)>\htn a n\). Write \(r\) for the code of \((n+1,i)\).
+For each fixed \(x<b\), induction gives a colouring \(c_x\) by
+natural numbers on the vertices with \(\htn a n<h(x)\).
+As additional colour use the triple
+\[
+ \bigl(r,\ p\restr(r+1),\ c_x(a,p)\bigr),
+\]
+disjoint from \(*\). The point \(x\) itself is omitted from the
+colour. Indeed an edge of equal colours would have to use
+\(\ell>r\), and then equality of the two lists below \(\ell\)
+forces equality at \(r\). Both endpoints would use the very same
+\(c_x\). This contradiction proves the induction.\done
+
+For any set of vertices of size \(<\mu\), take \(n\) with
+\(\lambda_n\) larger than its size. Regularity bounds its heights
+at \(n\). The countable union argument of Section~1 covers size
+\(\mu\) as well.
+
+\newpage
+\sect{7\quad Why a global colouring fails}
+
+A family \(\mathcal A\) of rows is \emph{cofinal through \(m\)} if,
+for every \(d\in\prod_{n\le m}\lambda_n\), some \(a\in\mathcal A\)
+satisfies \(\htn a n>d(n)\) for every \(n\le m\).
+
+\textbf{Lemma 4.} \emph{In any family cofinal through \(m\), there
+are two rows that pass through level \(m\) in the stated order.}
+
+\textbf{Proof.}
+At \(m=0\), choose two rows of strictly increasing height.
+Suppose the assertion holds at \(m\), and \(\mathcal A\) is cofinal
+through \(m+1\). A pattern prescribes for each \(n\le m\) an exact
+height and one point that must occur in \(A_n(a)\).
+Its fibre consists of the rows of \(\mathcal A\) meeting all these
+requirements. There are at most \(\lambda_m\) patterns.
+
+For each fibre bounded in height at \(m+1\), choose a bound.
+Take \(z<\lambda_{m+1}\) above all these bounds and discard rows
+of height at most \(z\) at \(m+1\). The remaining family is cofinal
+through \(m\). By induction choose two of its rows passing through
+\(m\). Fix a pattern on each side that records the heights and
+the points witnessing \eqref{tests} through \(m\), using any entry
+at level zero. These data preserve the earlier tests for every pair
+in the two fibres. Both fibres are unbounded in height at \(m+1\).
+
+The union of the sets \(A_{m+1}(a)\) in the first fibre is unbounded.
+Choose \(\lambda_m\) distinct points \(x\) from this union and a row
+\(a^x\) witnessing each one. Their heights at \(m+1\) have a common
+strict bound \(u<\lambda_{m+1}\). In the second fibre take a row
+\(b\) with \(\htn b{m+1}>u\), then \(y\in A_{m+1}(b)\) above \(u\).
+All the \(x\)'s lie below \(y\). The injection \(e_{m,y}\) cannot
+map them all into \(\htn b m\), whose cardinality is \(<\lambda_m\).
+For a successful \(x\), the pair \(a^x,b\) passes through \(m+1\).\done
+
+\textbf{Lemma 5.} \emph{Suppose \(\mathcal A\) has the following property}
+\begin{equation}
+ \forall F:\fin{D}\longrightarrow P\quad
+ \exists a\in\mathcal A\quad
+ \forall s\in\fin{U(a)}\quad\forall n<\omega\quad
+ \exists x\in A_n(a)\quad F(s)(n)<x .
+ \label{closure}
+\end{equation}
+\emph{Then \(\chi(G(\mathcal A))=\aleph_1\).}
+
+\textbf{Proof.}
+For a proposed colouring by \(\omega\), take a repeated colour \(j\)
+and a differing bit \(\ell\) in each row. Group the rows by
+\((j,\ell,B_a\restr\ell)\). If no group is cofinal through its
+\(\ell\), assign to each a vector of bounds that no row in that
+group strictly exceeds in every coordinate. For finite \(s\subseteq D\)
+take \(F(s)(n)\) to be the supremum of all assigned \(n\)-th bounds
+whose list has all its entries in \(s\), using zero for missing bounds. Only
+countably many records qualify, so \(F(s)(n)<\lambda_n\).
+Apply \eqref{closure} and take \(s\) to consist of the points of
+the chosen row's own list. Its heights exceed its bounds, a
+contradiction. A cofinal group thus exists. Lemma~4 and opposite
+bits from the two selected rows give an edge of colour~\(j\).\done
+
+\newpage
+\sect{8\quad Choosing a small collection of index sequences}
+
+The full family of rows satisfies \eqref{closure}. For a given \(F\),
+start with one point of each level. At each of countably many
+stages, for every finite subset \(s\) of the points so far and
+each \(n\), add a point at level \(n\) above \(F(s)(n)\).
+The union gives the required row after enumeration.
+Under GCH this already suffices, since the number of rows is at
+most \(\mu^{\aleph_0}\le 2^\mu=\kappa\). To handle \eqref{dom}
+alone we must arrange the choice of at most \(\kappa\) rows
+\emph{before} we see \(F\).
+
+A club in a limit ordinal is a closed unbounded subset.
+A normal map between ordinals is strictly increasing and continuous
+at nonzero limits. We use the following weak form of club guessing.
+We include the argument using the method of Shelah, as described
+in \cite{CG,AP}.
+
+\textbf{Lemma 6.}
+\emph{Put \(\theta=\omega_3\). There is a family \(\mathcal C\) of
+at most \(\kappa\) strictly increasing maps \(c:\omega_1\to\kappa\)
+such that the range of every normal map \(d:\theta\to\kappa\)
+contains the range of a member of \(\mathcal C\).}
+
+\textbf{Proof.}
+First find at most \(\theta\) subsets of \(\theta\), each of order
+type \(\omega_1\), such that every club of \(\theta\) contains one.
+For each \(\delta<\theta\) of cofinality \(\omega_1\) fix a club
+\(B_\delta\subseteq\delta\) of order type \(\omega_1\).
+For a club \(E\subseteq\theta\) consider the family of all
+\(B_\delta\cap E\) of size \(\aleph_1\). Each has the required
+order type.
+
+If no \(E\) works, form decreasing clubs \(E_i\), \(i<\omega_2\),
+starting with \(\theta\). Choose a club \(D_i\) containing no member
+of the family for \(E_i\) and put \(E_{i+1}=E_i\cap D_i\).
+Take intersections at limits. The intersection \(E_*\) of all
+these clubs is club. Indeed, any intersection of fewer than
+\(\theta\) clubs in \(\theta\) is closed. From a given point,
+repeatedly go above one larger point of each club. Regularity
+allows each step and the supremum of the resulting \(\omega\)-sequence
+belongs to all the clubs.
+
+Take \(\delta\) the supremum of a strictly increasing sequence of
+\(\omega_1\) points of \(E_*\). Then \(\delta<\theta\) has
+cofinality \(\omega_1\), and \(B_\delta\cap E_*\) is unbounded in
+\(\delta\), by alternating between the clubs and taking countable
+limits. Thus each successor step removes a different point of
+\(B_\delta\), an impossibility over \(\omega_2\) steps.
+
+For each possible supremum \(\varepsilon\) of a normal map as in
+the lemma, fix one such map \(u_\varepsilon\). Regularity gives
+\(\varepsilon<\kappa\). Two such maps with the same supremum agree
+on a club in \(\theta\). The agreement set is closed by continuity.
+For unboundedness, start above any index and repeatedly choose an
+index at which both values exceed both previous values. At the
+supremum of these \(\omega\) indices the maps agree.
+Compose each \(u_\varepsilon\) with the increasing enumerations of
+our fixed subsets of \(\theta\). One of those subsets lies in the
+agreement club for \(d\) and \(u_\varepsilon\), as required.\done
+
+\newpage
+\sect{9\quad Choosing the rows}
+
+\textbf{Lemma 7.}
+\emph{Under \eqref{dom} there is a family of at most \(\kappa\)
+rows satisfying \eqref{closure}.}
+
+\textbf{Proof.}
+Fix the cofinal \(<^*\)-increasing sequence \((f_\alpha:\alpha<\kappa)\)
+from Section~2 and the family \(\mathcal C\) from Lemma~6.
+For \(c\in\mathcal C\) and \(0<t<\omega_1\), include one row
+\(a^{c,t}\) whose entries at each \(n\) enumerate, with repetitions
+if necessary, precisely
+\[
+ Q_t(n)=\{f_{c(i)}(n):i<t\}.
+\]
+For each \(n\) and each \(b<\lambda_n\) of cofinality \(\omega\),
+fix one sequence \(L_{n,b}\) in \(b\) cofinal in \(b\).
+Allow the replacement of any finite initial segment of a row by
+these sequences, one per level. This is our family \(\mathcal A\).
+There are at most \(\kappa\) original rows and at most \(\mu\)
+possible finite replacements per row.
+
+\textbf{The high levels.}
+Given \(F:\fin{D}\to P\), write \(D_{<n}\) for the points at
+levels below \(n\). Build a normal \(d:\omega_3\to\kappa\),
+starting at zero and taking suprema at limits. At step \(\xi\), put
+\[
+ W_\xi=\{(m,f_{d(\eta)}(m)):\eta\le\xi,\ m<\omega\}.
+\]
+This set has size at most \(\aleph_2\).
+For \(n\ge2\), \(W_\xi\cup D_{<n}\) has size at most
+\(\aleph_n<\lambda_n\). Choose \(h_\xi(n)<\lambda_n\) strictly
+above every \(F(s)(n)\) for finite \(s\) in this union.
+Take zero elsewhere. By cofinality and eventual increase choose
+\(d(\xi+1)>d(\xi)\) with \(h_\xi<^*f_{d(\xi+1)}\).
+
+Take \(c\in\mathcal C\) with range in that of \(d\), say
+\(c(i)=d(\xi_i)\) with \((\xi_i)\) strictly increasing. Since
+\(\xi_i+1\le\xi_{i+1}\), there is \(N_i\ge2\) such that
+\begin{equation}
+ n\ge N_i,\quad s\in\fin{W_{\xi_i}\cup D_{<n}}
+ \quad\Longrightarrow\quad F(s)(n)< f_{c(i+1)}(n).
+ \label{tail}
+\end{equation}
+Some threshold \(N\) occurs uncountably often. Choose a strictly
+increasing \(\omega\)-sequence \(i_j\) with \(N_{i_j}=N\).
+Put \(t=\sup_j(i_j+2)=\sup_j i_j<\omega_1\) and \(a=a^{c,t}\).
+For every \(n\ge N\), any finite \(s\subseteq U(a)\cup D_{<n}\)
+lies in \(W_{\xi_{i_j}}\cup D_{<n}\) for some \(j\), since the
+\(i_j\)'s are cofinal in \(t\). The right side of \eqref{tail}
+at \(i_j\) is an entry of \(a\) at \(n\), because \(i_j+1<t\).
+This estimate allows arbitrary changes below \(N\).
+Only the countable ordinal \(t\) was used to select the row.
+The subsequence of good indices did not have to be anticipated.
+
+\newpage
+\textbf{The finitely many low levels.}
+Complete the row in the order \(N-1,N-2,\ldots,0\).
+At level \(n\) let \(T\) be the countable set of entries already
+fixed at higher levels, with their level indices. Starting at \(b_0=0\),
+choose \(b_{j+1}<\lambda_n\) strictly above \(b_j\) and all
+\(F(s)(n)\) with
+\[
+ s\in\fin{T\cup D_{<n}\cup(\{n\}\times(b_j+1))}.
+\]
+There are at most \(\aleph_n\) such \(s\). Thus
+\(b=\sup_{j<\omega} b_j<\lambda_n\) has cofinality \(\omega\).
+Use the sequence \(L_{n,b}\) chosen in advance. Any finite set
+of points from the completed row uses just finitely many entries
+of this level, all below \(b\), so it is among the tests at some
+step \(j\). Its \(F\)-value at \(n\) is below \(b\) and hence below
+an entry of \(L_{n,b}\). Every higher estimate allowed all choices
+at this level. At the end we have \eqref{closure}.\done
+
+\textbf{Completion of Theorem~1.}
+Use \(G(\mathcal A)\) for the family of Lemma~7.
+Its size is at most \(\kappa\). By Lemma~5 it has chromatic number
+\(\aleph_1\), and by Lemma~3 and its consequence every subgraph on
+at most \(\mu\) vertices is countably colourable. Applied to the
+whole graph, the latter bound rules out size at most \(\mu\).
+Thus the size is exactly \(\kappa\). Together with the first case
+this proves the theorem.\done
+
+\sect{10\quad Scope, antecedents and verification}
+
+\textbf{Which compactness statement fails?}
+The theorem gives a counterexample of size \(\kappa\) to reflection
+of uncountable chromatic number to smaller subgraphs. At this size
+there is a simple reduction from uncountable chromatic number to
+exactly \(\aleph_1\). Given such a counterexample \(H\), take
+\(V(H)\times\omega_1\) and join pairs whose first coordinates are
+adjacent and whose second coordinates differ. Projection preserves
+the local bound, and the second coordinate is a proper colouring.
+In a countable colouring, choose a repeated colour in each fibre.
+Adjacent fibres could not have the same chosen colour, as it would
+be possible to choose representatives with different second
+coordinates. This would colour \(H\) countably. See also the related
+product argument in \cite{G}.
+
+There is also a relative consistency bound in the other direction.
+Assuming the consistency of a supercompact cardinal, the model of
+\cite[Lemma~5.1 and Theorem~5.2]{Sh347} satisfies GCH and every graph
+with our local bound has chromatic number at most \(\aleph_1\)
+(take \(n=1\)). Theorem~1 attains this bound in that model.
+
+A different question, Problem~41(B) of \cite{EH71}, asks for both
+size and chromatic number \(\aleph_2\). The consistency results of
+Baumgartner \cite{B} and Foreman and Laver \cite{FL} concern that
+question. Theorem~1 concerns 41(A). For the history of both
+questions see \cite[Problem~41]{K}.
+
+\newpage
+\textbf{Earlier results and announcements.}
+Rinot's Theorem~3.3 in \cite{R} gives the requested parameters
+under \(\square_\mu\) and \(2^\mu=\mu^+\), with control also of the
+colouring number. Shelah's Claim~1.1 in \cite{Sh1006} applies given
+\(\kappa^{\aleph_0}=\kappa\) and a nonreflecting stationary subset
+of \(\{\alpha<\kappa:\cf(\alpha)=\omega\}\). For a countable palette,
+Lambie-Hanson and Rinot \cite[Results~2.1]{LR} attribute to
+Todorčević a witness of uncountable chromatic number from this
+nonreflection assumption alone. We do not require nonreflection.
+
+There is an important earlier announcement. The abstract of
+\cite{Sh1018a} states a result that would suffice under GCH, taking
+the palette bound to be \(\aleph_0\) and the size parameter to be
+\(\kappa\). The author's subsequent version \cite[p.~2]{Sh1018b}
+acknowledges an error in a previous attempt. Its Claim~1.2 and
+Conclusion~1.3 use additional hypotheses. The latter involves
+a tree-like family of functions and an obstruction to decomposing
+it into countably many families with transversals. The introduction
+also mentions a consistency result attributed to Magidor, without
+a precise statement and proof for the parameters of Theorem~1.
+We have not located a proof settling these parameters in the sources
+consulted. We make no assertion of absolute priority.
+
+\textbf{Methods.}
+The first case is related to Eisworth \cite[comment~3]{Ei} and
+Sakai \cite[Section~5]{Sa}. If \eqref{dom} fails, no \(\kappa\) sets of
+size \(<\mu\) cover all countable subsets of \(\mu\) by inclusion.
+Indeed, each such set gives an eventual bound on all functions in
+\(P\) with range inside it, by taking strict bounds at sufficiently
+large levels. Under this failure of covering Eisworth describes
+sequences in \({}^\omega\mu\) with locally disjoint tails. We read
+the inequality in \cite[comment~3]{Ei} as \(g_\alpha(i)\ne g_\beta(i)\).
+Such sequences would also suffice for Section~4, by taking prefix
+lengths beyond the respective cutoffs. Section~3 proves the needed separation directly.
+The second case extends the binary labels of \cite{D} by testing
+finitely many levels. Neither case requires a theorem about scales.
+
+\textbf{Formal verification.}
+The \href{\repo/lean}{Lean~4 development} proves Theorem~1, the two
+upper-bound formulations in
+\href{https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/ErdosProblems/918.lean}{Formal Conjectures},
+and the two negative variants for literal equality. The latter
+were already formalized by
+\href{https://github.com/linrock/math-proofs/blob/82c9238052cac467baaf930d5dbe8ae6191a574c/erdos-918/Solution.lean}{Linmiao Xu}.
+Our development also gives the result in terms of a symmetric irreflexive
+relation and explicit colour functions. We checked the proof on Lean~4.37.1
+and a compatibility version on 4.34.1. The only reported axioms are
+\textsf{propext}, \textsf{Classical.choice} and \textsf{Quot.sound}.
+The \href{\repo/checks}{local reports} document the checks. The
+set-theoretic proof above is in ZFC. The formal development works
+in Lean's own foundations.
+
+\textbf{Authorship.}
+DotCSV initiated the project and provided the computing resources.
+OpenAI Codex developed the construction, wrote the arguments and
+formalization, and carried out the checks. This manuscript is
+offered for independent mathematical review.
+
+\newpage
+\renewcommand{\refname}{\sffamily\large\color{pine}References}
+\begin{thebibliography}{Sh1018b}
+\setlength{\itemsep}{9pt}
+\bibitem[B]{B}
+J. E. Baumgartner.
+\href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/generic-graph-construction/9883F84947C0A2E8503887D1848EE57A}{Generic graph construction}.
+\emph{Journal of Symbolic Logic} \textbf{49} (1984), 234--240.
+\bibitem[D]{D}
+DotCSV.
+\href{https://github.com/dotcsv/ErdosProblems/tree/efd355bab72e615d15f28cb6af85d55805de9467/problems/919}{Countable chromatic incompactness for graphs on \(\aleph_2\) vertices}.
+Project manuscript and Lean formalization, 2026.
+\bibitem[Ei]{Ei}
+T. Eisworth.
+\href{https://mathoverflow.net/questions/392418/better-scales-and-failures-of-sch}{Better scales and failures of SCH}.
+MathOverflow, question 392418, 2021.
+\bibitem[E69]{E69}
+P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1969-13.pdf\#page=2}{Problems and results in chromatic graph theory}.
+In \emph{Proof Techniques in Graph Theory}, Academic Press, 1969,
+27--35. See p.~28.
+\bibitem[E75]{E75}
+P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1975-32.pdf\#page=13}{Problems and results on finite and infinite combinatorial analysis}.
+In \emph{Infinite and Finite Sets}, Vol.~I, Colloquia Mathematica
+Societatis János Bolyai \textbf{10}, North-Holland, 1975, 403--424.
+See p.~415.
+\bibitem[E81]{E81}
+P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-22.pdf\#page=10}{Problems and results on finite and infinite combinatorial analysis II}.
+\emph{L'Enseignement Mathématique} (2) \textbf{27} (1981),
+163--176. See p.~172.
+\bibitem[EH68]{EH68}
+P. Erdős and A. Hajnal.
+\href{https://users.renyi.hu/~p_erdos/1968-04.pdf\#page=4}{On chromatic number of infinite graphs}.
+In \emph{Theory of Graphs}, Proceedings of the Colloquium, Tihany,
+1966, Academic Press, 1968, 83--98. See Problem~1, p.~86.
+\bibitem[EH71]{EH71}
+P. Erdős and A. Hajnal.
+\href{https://users.renyi.hu/~p_erdos/1971-28.pdf\#page=20}{Unsolved problems in set theory}.
+In \emph{Axiomatic Set Theory}, Proceedings of Symposia in Pure
+Mathematics \textbf{13}, Part~I, AMS, 1971, 17--48.
+See Problem~41(A), p.~36.
+\bibitem[FL]{FL}
+M. Foreman and R. Laver.
+\href{https://doi.org/10.1016/0001-8708(88)90041-2}{Some downwards transfer properties for \(\aleph_2\)}.
+\emph{Advances in Mathematics} \textbf{67} (1988), 230--238.
+\bibitem[G]{G}
+M. Gupta.
+\href{https://github.com/google-deepmind/formal-conjectures/pull/7250}{Formal Conjectures, pull request 7250}.
+A reduction for Erdős 919, 2026.
+\newpage
+\bibitem[K]{K}
+P. Komjáth.
+\href{https://doi.org/10.1017/bsl.2025.1}{The Erdős--Hajnal problem list}.
+\emph{Bulletin of Symbolic Logic} \textbf{31} (2025), 418--461.
+\bibitem[LR]{LR}
+C. Lambie-Hanson and A. Rinot.
+\href{https://arxiv.org/pdf/1708.06929\#page=6}{Reflection on the coloring and chromatic numbers}.
+\emph{Combinatorica} \textbf{39} (2019), 165--214.
+
+\bibitem[R]{R}
+A. Rinot.
+\href{https://papers.assafrinot.com/rinot12.pdf\#page=15}{Chromatic numbers of graphs --- large gaps}.
+\emph{Combinatorica} \textbf{35} (2015), 215--233.
+\bibitem[CG]{CG}
+A. Rinot.
+\href{https://blog.assafrinot.com/?p=845}{An inconsistent form of club guessing}.
+10 February 2012. See the proof of Shelah's club-guessing theorem.
+\bibitem[AP]{AP}
+A. Rinot.
+\href{https://blog.assafrinot.com/?p=1605}{Shelah's approachability ideal (part 1)}.
+24 April 2012.
+\bibitem[Sa]{Sa}
+H. Sakai.
+\href{https://www2.kobe-u.ac.jp/~hsakai/Research/notes/sch+_fail.pdf\#page=21}{Note on least singular cardinal with
+\(\operatorname{cf}([\lambda]^{\operatorname{cf}(\lambda)},\subseteq)>\lambda^+\)}.
+Research notes, 28 April 2011, Section~5.
+\bibitem[Sh347]{Sh347}
+S. Shelah.
+\href{https://shelah.logic.at/files/94995/347.pdf\#page=6}{Incompactness for chromatic numbers of graphs}.
+In \emph{A Tribute to Paul Erdős}, Cambridge University Press, 1990, 361--371.
+\bibitem[Sh1006]{Sh1006}
+S. Shelah.
+\href{https://shelah.logic.at/files/95797/1006.pdf}{On incompactness for chromatic number of graphs}.
+\emph{Acta Mathematica Hungarica} \textbf{139} (2013), 363--371.
+\bibitem[Sh1018a]{Sh1018a}
+S. Shelah.
+\href{https://arxiv.org/pdf/1302.3431v2}{More on compactness of chromatic number}.
+arXiv:1302.3431v2, submitted 19 February 2013.
+\bibitem[Sh1018b]{Sh1018b}
+S. Shelah.
+\href{https://shelah.logic.at/files/178189/1018.pdf\#page=2}{Compactness of chromatic number II}.
+\href{https://shelah.logic.at/papers/1018/}{Sh:1018}, author archive
+version of 7 August 2013.
+\end{thebibliography}
+
+\bigskip
+{\small\sffamily\color{slate}
+\textbf{Reproducibility.}\quad
+The \href{\repo}{accompanying repository} contains the sources,
+\href{https://github.com/dotcsv/ErdosProblems/blob/main/problems/918/Erdos918.lean}{a single-file proof},
+the modular Lean project and instructions for checking the exports.
+The repository records computational checks separately from the
+mathematical argument.}
+
+\end{document}

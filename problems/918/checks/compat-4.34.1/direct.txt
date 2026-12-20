@@ -1,0 +1,32 @@
+d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b lean-toolchain
+10d39659a7f19aa47b943cea514371bbd5722c87777579f01bd8a05e331ea626 lake-manifest.json
+bb0eb2a9e1ebd6b84a961384d4d4169c5f5412a7bd747d268b416e3c68e53748 FormalConjectures/ErdosProblems/918.lean
+fb8ad946714cd35fc818cbec09acca93eb3592147c5857c284985f6220e9902c FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Clique.lean
+8359fad57eb96580a08bb35bf4fe83526b5d49bda8db727a067be5ee18055e28 FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean
+d52b23f354dd373a00b441e5c1e933424c7dd690b03eb993f2ab0afae8272437 Erdos918.lean
+df1bfa1820850f15b77bdc94327daf50d342894d32d0c7e6b250661a35caa740 CheckVertex918.lean
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Compiling FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Clique.lean
+Compiling FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean
+Compiling Erdos918.lean
+'Erdos918.erdos_918.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.erdos_918.variants.all_subgraphs.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.small_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.large_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.erdos_918.variants.eq_aleph_0.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos918.erdos_918.variants.eq_aleph_0_all_subgraphs.parts.ii' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compiling CheckVertex918.lean
+@[expose] def SimpleGraph.chromaticCardinal.{u} : {V : Type u} → SimpleGraph V → Cardinal.{u} :=
+fun {V} G ↦ sInf {κ | ∃ C, ∃ (_ : #C = κ), Nonempty (G.Coloring C)}
+'FC918.chromaticCardinal_unfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FC918.erdos_918.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FC918.erdos_918.variants.all_subgraphs.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FC918.erdos_918.variants.eq_aleph_0.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FC918.erdos_918.variants.eq_aleph_0_all_subgraphs.parts.ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker --fresh -v CheckVertex918
+replaying CheckVertex918 with --fresh
+DONE clean Vertex and proof replay

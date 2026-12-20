@@ -1,0 +1,20 @@
+name = "erdos918"
+defaultTargets = ["Solution", "Audit918"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Solution"
+roots = [
+  "Chromatic918", "Basics918", "Scale918", "Tags918",
+  "LargeFamily918", "Large918", "Data918", "Graph918", "Fibre918",
+  "Cross918", "Local918", "Global918", "GuessSpec918", "Guess918",
+  "RowsNormal918", "RowsBounds918", "RowsHigh918", "Rows918",
+  "Variants918", "Solution"
+]
+
+[[lean_lib]]
+name = "Audit918"

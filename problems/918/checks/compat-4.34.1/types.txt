@@ -1,0 +1,5 @@
+Exact signature erdos_918.parts.ii at original line 52
+Exact signature erdos_918.variants.all_subgraphs.parts.ii at original line 74
+Exact signature erdos_918.variants.eq_aleph_0.parts.ii at original line 133
+Exact signature erdos_918.variants.eq_aleph_0_all_subgraphs.parts.ii at original line 144
+No local chromaticCardinal definition. All four statements match.
