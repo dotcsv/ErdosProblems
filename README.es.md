@@ -38,4 +38,4 @@ Cada color resume la revisión por IA de **un envío** en [Erdős Problem a Day]
 - **#25** · [Cuatro proyectos en Lean 4.37](problems/25/lean/) · [Corrección](problems/25/lean/9sdnbe/erratum.md)
 - **#839** · [Construcción](problems/839/7beev2/submission.md) · [Cotas](problems/839/u73rwx/submission.md) · [Verificador de certificados](problems/839/u73rwx/verify.py)
 
-DotCSV utilizó OpenAI Codex para investigar, redactar y comprobar los resultados. Los paquetes de formalización del #25 atribuyen el trabajo a Gemini. Si encuentras un error, abre una incidencia con el número del problema, el commit y el primer paso que no puedas justificar.
+DotCSV utilizó OpenAI Codex para investigar, redactar y comprobar los resultados. Otro sistema de IA produjo las formalizaciones iniciales del #25. Si encuentras un error, abre una incidencia con el número del problema, el commit y el primer paso que no puedas justificar.

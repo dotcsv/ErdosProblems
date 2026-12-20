@@ -2,7 +2,7 @@
 
 These are proofs of restricted cases. The unrestricted problem is not claimed solved.
 The original manuscripts are credited to DotCSV and were written with OpenAI Codex (GPT-6).
-The provided formalization metadata credits Gemini without specifying a version.
+The initial formalizations were supplied separately and were produced with another AI system.
 Codex checked the Lean sources locally. No endorsement by a human referee is implied.
 
 | Original | Scope | Entry point | Axiom reports |

@@ -38,4 +38,4 @@ The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submiss
 - **#25** · [Four Lean 4.37 projects](problems/25/lean/) · [Erratum](problems/25/lean/9sdnbe/erratum.md)
 - **#839** · [Construction](problems/839/7beev2/submission.md) · [Bounds](problems/839/u73rwx/submission.md) · [Certificate checker](problems/839/u73rwx/verify.py)
 
-DotCSV used OpenAI Codex for research, writing and checks. The #25 formalization packages credit Gemini. To report an error, open an issue with the problem number, commit and first step you cannot justify.
+DotCSV used OpenAI Codex for research, writing and checks. A separate AI system produced the initial #25 formalizations. To report an error, open an issue with the problem number, commit and first step you cannot justify.
