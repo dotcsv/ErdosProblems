@@ -1,0 +1,40 @@
+✔ [2110/2125] Built CharBase (1.7s)
+✔ [2112/2125] Built CharPartition (634ms)
+✔ [2114/2125] Built CharLower (594ms)
+✔ [2116/2125] Built CharTrim (532ms)
+✔ [2118/2125] Built CharTheorem (565ms)
+✔ [2120/2125] Built CharIdeals (573ms)
+ℹ [2123/2125] Built CharAudit (503ms)
+info: CharAudit.lean:34:0: 'FilterCharacter.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CharAudit.lean:35:0: 'FilterCharacter.stable_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CharAudit.lean:36:0: 'FilterCharacter.exact_of_almost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CharAudit.lean:37:0: 'FilterCharacter.character_eq_almostCharacter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CharAudit.lean:38:0: 'FilterCharacter.raw_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CharAudit.lean:39:0: 'FilterCharacter.raw_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CharAudit.lean:40:0: 'FilterCharacter.Ideals.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2125 jobs).
+'FilterCharacter.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCharacter.stable_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCharacter.exact_of_almost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCharacter.character_eq_almostCharacter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCharacter.raw_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCharacter.raw_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCharacter.Ideals.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCharacter.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCharacter.stable_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCharacter.exact_of_almost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCharacter.character_eq_almostCharacter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCharacter.raw_replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCharacter.raw_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FilterCharacter.Ideals.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CharAudit with --fresh
+SHA256 310c79769e2e43f5f745e5cda9f09ef1b90ee25be0cc13a5f35f2997a3e7d7cb
+Axioms Classical.choice Quot.sound propext
+All requested theorems found
+FilterCharacter.Ideals.dichotomy
+FilterCharacter.character_eq_almostCharacter
+FilterCharacter.exact_of_almost
+FilterCharacter.lower_bound
+FilterCharacter.raw_equality
+FilterCharacter.raw_replacement
+FilterCharacter.stable_partition

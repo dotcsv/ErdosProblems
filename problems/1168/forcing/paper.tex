@@ -1,0 +1,677 @@
+% Compile with Tectonic or run XeLaTeX twice. No external bibliography is needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{pine}{HTML}{005D54}
+\definecolor{ink}{HTML}{132D3D}
+\definecolor{slate}{HTML}{425E6D}
+\hypersetup{urlcolor=pine,linkcolor=pine,citecolor=pine,pdfauthor={DotCSV},
+ pdftitle={Two adjacent scales and the strength of an Erdos-Hajnal partition relation},
+ pdfsubject={Garti, Hayut and Shelah, Question 2.9 at aleph omega.}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.0pt plus 1pt minus 1pt}
+\linespread{1.08}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{slate}%
+  DotCSV\hfill Erdős 1168\quad/\quad Manuscript for review}%
+  \def\@oddfoot{\hfill\small\sffamily\color{slate}\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+
+\newcommand{\sect}[1]{\section*{\sffamily\large\color{pine}#1}}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\tcf}{\operatorname{tcf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\rest}{\mathbin{\upharpoonright}}
+\newcommand{\cat}{\mathbin{{}^\frown}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\negarr}{\mu^+\nrightarrow(\mu^+,(3)_\omega)^2}
+\newcommand{\PPd}{\leq^*}
+\newcommand{\mk}[1]{\textbf{\color{pine}#1.}}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE
+Two adjacent scales and the strength of an\\[3pt]Erdős--Hajnal partition relation\par}
+{\sffamily\color{slate}DotCSV\quad\textbar\quad 20 December 2026\par}
+
+\textbf{Abstract.}
+We determine the consistency strength of \(\negarr\) together with
+\(\mu=\aleph_\omega\) strong limit and \(2^\mu>\mu^+\). It is exactly that
+of a measurable cardinal \(\rho\) with \(o(\rho)=\rho^{++}\).
+This answers the second part of Question 2.9 of Garti, Hayut and Shelah.
+An extender forcing with interleaved collapses gives two adjacent scales
+of length \(\mu^+\) while \(2^\mu=\mu^{++}\). We compute the true
+cofinalities on both sides of the resulting partition of the finite
+alephs. The question of a ZFC proof of the partition relation alone
+remains open here.
+
+\sect{1\quad The target}
+
+Write \(N(\mu)\) for \(\negarr\). Thus some coloring of the unordered
+pairs of \(\mu^+\) by natural numbers has neither a set of size \(\mu^+\)
+homogeneous in zero nor a triangle homogeneous in any one positive color.
+Erdős, Hajnal and Rado ask for this at \(\aleph_\omega\) in ZFC
+\cite[Problem 5, p.~21]{EH}. The classical GCH construction \cite{EHR}
+works under the local hypothesis \(2^\mu=\mu^+\) \cite[Theorem 0.1]{GHS}.
+Garti, Hayut and Shelah \cite[\S2]{GHS} obtained consistency with
+\(\mu=\aleph_\omega\) strong limit and \(2^\mu>\mu^+\) from a supercompact
+cardinal. They asked for the precise strength of this conjunction.
+
+\mk{Theorem 1} The following theories over ZFC are equiconsistent.
+\begin{enumerate}
+\item There is a measurable \(\rho\) of Mitchell order \(o(\rho)=\rho^{++}\).
+\item \(\mu=\aleph_\omega\) is strong limit, \(2^\mu>\mu^+\), and \(N(\mu)\).
+\item \(\mu=\aleph_\omega\), \(2^\mu=\mu^{++}\), GCH holds at every
+infinite cardinal other than \(\mu\), and \(N(\mu)\).
+\end{enumerate}
+
+Indeed (3) implies (2). For the lower bound, at a singular strong limit
+\(\mu\), coding a subset by its initial segments along a cofinal sequence
+gives \(2^\mu=\mu^{\cf\mu}\), and \(2^{\cf\mu}<\mu\). Thus (2) entails
+failure of SCH. The lower bound is Gitik's corollary \cite[p.~215]{G91}.
+We prove the upper bound below. This also yields the existential reading
+of the first part of \cite[Question 2.9]{GHS}. For the earlier example
+in their \S1 the authors already credit Gitik with an optimal bound
+\cite[p.~8]{GHS}. Our target is the specified cardinal \(\aleph_\omega\).
+We leave their simultaneous question untouched.
+
+\mk{Theorem 2} Start with GCH and a \(\mu^{++}\)-correct extender
+embedding of critical point \(\mu\) as in \S3. Fix any ground-model
+sequence of integers \(m_n\ge3\), \(1\le n<\omega\), put
+\(s_0=0\), \(s_n=\sum_{i=1}^n m_i\), and set
+\[
+ B=\{s_{n-1}+2:n\ge1\},\qquad
+ A=\{1,2,\ldots\}\setminus B .
+\]
+There is a forcing preserving every cardinal \(\ge\mu\) which gives
+the arithmetic of (3) and
+\[
+ \tcf\big(\textstyle\prod_{k\in A}\aleph_k,{<^*}\big)=\mu^+,\qquad
+ \tcf\big(\textstyle\prod_{k\in B}\aleph_k,{<^*}\big)=\mu^{++}.
+\]
+Here \(f<^*g\) means strict inequality except at finitely many coordinates.
+A scale is a strictly \(<^*\)-increasing cofinal sequence of regular length.
+The two cofinalities are witnessed by scales.
+
+The last position of a block and the first position of the next,
+\(s_n,s_n+1\), are adjacent members of \(A\). Restrict the
+first scale to each of these two subsequences and apply the following
+lemma with \(\lambda_n=\aleph_{s_n}\). This yields (3) and explains the
+choice of the block lengths.
+
+\sect{2\quad From two products to a coloring}
+
+Restrict the graph of Erdős and Rado \cite[p.~447]{ER} to increasing
+triples. The two-product argument with this graph and local
+GCH appears in \cite{S}. We give a short version. Let
+\(\mu=\aleph_\omega\).
+
+\mk{Lemma 3} Let \(\lambda_n\) be uncountable regular cardinals
+increasing to \(\mu\), with \(2^{\lambda_n}=\lambda_n^+\). If both
+\(\prod_n\lambda_n\) and \(\prod_n\lambda_n^+\) have cofinal families
+of size \(\le\mu^+\) modulo finite sets, then \(N(\mu)\).
+
+\emph{Proof.} Put \(\kappa=\mu^+\). List the functions
+\(\lambda_n\to\lambda_n\) as \(H_{n,\xi}\), \(\xi<\lambda_n^+\).
+Take cofinal families \(g_\delta,y_\gamma\), respectively, indexed
+by \(\kappa\). Fix injections \(e_{n,\eta}:\eta\to\lambda_n\) for
+\(\eta<\lambda_n^+\). Put
+\[
+ T_{\gamma,\delta,n}=
+ \{\xi<y_\gamma(n):e_{n,y_\gamma(n)}(\xi)<g_\delta(n)\}.
+\]
+Each set has size below \(\lambda_n\). Every sequence of indices
+\(\xi_n<\lambda_n^+\) belongs eventually to one such row. First choose
+\(\gamma\) giving a strict eventual bound, then \(\delta\) giving
+one for the codes, using zero whenever a code is undefined.
+
+For each \(\alpha<\kappa\), inject \(\alpha\times\alpha\) into \(\mu\).
+At \(n\), take the union of \(T_{\gamma,\delta,n}\) for pairs whose
+images are below a fixed cardinal \(\rho_n<\lambda_n\), where
+\(\rho_n\to\mu\). By regularity the union has size below \(\lambda_n\).
+Choose \(a<b<c<\lambda_n\) in succession, with
+\[
+ H_{n,\xi}(0)<a,\qquad H_{n,\xi}(a)<b,\qquad H_{n,\xi}(b)<c
+ \tag{1}
+\]
+for every index in the union. Call the triple \(x_{\alpha,n}\).
+For any sequence \(F_n:\lambda_n\to\lambda_n\), capture its indices
+by one pair \((\gamma,\delta)\). In every row \(\alpha>\max(\gamma,\delta)\)
+the three inequalities with \(F_n\) hold for all sufficiently large \(n\).
+
+Join triples \(x,y\) at level \(n\) if, in one direction,
+\(b_x<a_y<c_x<b_y\). A path \(x\to y\to z\) gives \(c_x<a_z\),
+so there is no triangle. For an independent set \(I\) of triples at
+this level one function \(F_n\) excludes (1) throughout \(I\).
+Indeed put \(U(t)=\{c_x:x\in I,\ b_x<t\}\). If all \(U(t)\) are bounded,
+use \(F_n(v)=\sup U(v+1)\). Otherwise choose \(t\) with \(U(t)\)
+unbounded and put \(F_n(v)=\max(t,\min(U(t)\setminus(v+1)))\).
+For \(a_y>F_n(0)\), having \(b_y>F_n(a_y)\) would give an edge to \(y\).
+Color each pair of rows by the first positive level at which they are
+joined, or zero when there is none. The preceding argument applied in
+each projection of a zero-homogeneous set rules out size \(\kappa\).
+\done
+
+\sect{3\quad Ground model and measures}
+
+For the upper bound in Theorem 1 we use Gitik's preparation
+\cite[\S3, p.~227]{G89}, in the form recorded by Friedman and Honzík
+\cite[pp.~2, 5--6, esp. after Definition 2.3]{FH}. In consistency
+strength (1) lets us begin with GCH and an extender embedding
+\(j:V\to M\) into a transitive class such that
+\[
+ \crit(j)=\mu,\qquad {}^\mu M\subseteq M,\qquad
+ (\mu^{++})^M=\mu^{++}<j(\mu).
+ \tag{2}
+\]
+Here and until we take the extension, cardinals are computed in \(V\).
+The correctness in (2) is part of the preparation. The weaker statement
+that \(j(f)(\mu)=\mu^{++}\) for some \(f\) would not by itself justify
+its use below. The extender presentation makes the measures used below
+a set in \(V\). We use no assumption that \(H(\mu^{++})\subseteq M\).
+
+Our forcing uses inverse seeds as in \cite[Appendix]{GHS} and collapse
+instructions depending only on the normal heights, as in
+\cite[\S4]{G10}. We give the details since the allocation of coordinates,
+the collapse endpoints and the embedding assumption all matter here.
+In particular we will decide bounded ordinals by using the \emph{next}
+height. This will also handle a product whose factors are the starting
+cardinals of the collapses.
+
+Let \(I=[\mu,\mu^{++})\). A support is a set \(d\subseteq I\)
+containing \(\mu\) with \(|d|\le\mu\). On partial functions \(d\to\mu\)
+of size \(<\mu\), take the \(\mu\)-complete ultrafilter
+\[
+ E_d=\{X:m_d\in j(X)\},\qquad
+ m_d=\{(j(\alpha),\alpha):\alpha\in d\}.
+\]
+Closure puts \(m_d\) in \(M\) with size at most \(\mu\) there.
+Restriction from a larger support to \(d\) projects its ultrafilter
+to \(E_d\). We call members of these ultrafilters large.
+
+For an inaccessible \(z<\mu\), a threshold function is a map
+\(r:d\to[z,\mu)\) with \(r(\mu)=z\) for which
+\(d_{<\beta}=\{\alpha\in d:r(\alpha)<\beta\}\) has size \(<\mu\)
+whenever \(\beta<\mu\). An object for \(d,r\) is a strictly increasing
+function \(\nu\) such that for some inaccessible height \(z<\tau<\mu\)
+\[
+ \nu(\mu)=\tau,\quad \dom\nu=d_{<\tau},\quad
+ |d_{<\tau}|\le\tau,\quad \ran\nu\subseteq[\tau,\tau^{++}).
+\]
+The objects form a large set. Indeed
+\(\{a\in j(d):j(r)(a)<\mu\}=j''d\), since if \(j(r)(a)<\beta<\mu\)
+then \(a\in j(d_{<\beta})=j''d_{<\beta}\). The remaining conditions
+hold at the seed by (2) and inaccessibility of \(\mu\) in \(M\).
+At each fixed height \(\tau\) the domain is fixed, so GCH bounds the
+number of objects by \((\tau^{++})^\tau=\tau^{++}\).
+
+We record two uses of the seed.
+\begin{itemize}
+\item Any assignment of a value in \(V_\tau\) to an object of height
+\(\tau\) on a large set is constant on a large subset. Its image under
+\(j\), evaluated at \(m_d\), lies in \(V_\mu^M=V_\mu\) and is fixed by \(j\).
+\item Given requirements \((a_i,d_i,A_i)\) with \(a_i<\mu\),
+supports \(d_i\subseteq d\), \(A_i\in E_{d_i}\), suppose
+\(|\{i:a_i<\beta\}|<\mu\) for each \(\beta<\mu\).
+It is large to require \(\nu\rest d_i\in A_i\) for every \(i\)
+with \(a_i<\tau\). Indeed at the seed only images of original indices
+are required, by the same small-initial-segment argument, and restriction
+of the seed gives \(m_{d_i}\).
+\end{itemize}
+
+\sect{4\quad The order}
+
+Put \(h_i(\tau)=\tau^{+m_i}\), the \(m_i\)-th cardinal successor in \(V\).
+Write \(C(a,b)\) for the partial functions from \(a\) to \(b\) of size
+\(<a\), ordered by extension. This collapses \(b\) itself onto \(a\)
+when \(a<b\) are the cardinals used here. A condition \(p\) consists
+of the following data.
+\begin{enumerate}
+\item A support \(d\) and, at each \(\alpha\in d\), a finite list
+\(f(\alpha)\) of pairs \((\sigma,x)\) with strictly increasing
+inaccessible first coordinates below \(\mu\) and
+\(\sigma\le x<\sigma^{++}\). At \(\mu\) the list is
+\(\langle(\tau_i,\tau_i):1\le i\le l\rangle\) with \(l=l(p)\ge1\).
+Write \(z=\tau_l\). Other lists may be empty.
+\item A threshold function \(r\) for \(d,z\) with each first coordinate
+in \(f(\alpha)\) at most \(r(\alpha)\), and a large set \(D\) of
+objects for \(d,r\).
+\item A vector \((c_0,\ldots,c_l)\) with \(c_0\in C(\omega,\tau_1)\),
+\(c_i\in C(h_i(\tau_i),\tau_{i+1})\) for \(1\le i<l\), and
+\(c_l\in C(h_l(z),\mu)\). The \emph{lower vector} omits \(c_l\).
+\item For every nonempty finite increasing sequence \(t\) of
+inaccessibles in \((z,\mu)\), an instruction
+\(F(t)\in C(h_{l+|t|}(\max t),\mu)\).
+\end{enumerate}
+There are no further coherence conditions on the finite histories in
+different coordinates. This freedom is useful when adding a support.
+
+A \emph{direct extension} can enlarge \(d\), keeps the old \(f,r\),
+projects its large set into the old one and extends each \(c_i\)
+and each \(F(t)\) by inclusion. Data on new coordinates are subject
+to the definition above.
+
+A \emph{step} through \(\nu\in D\) of height \(\tau\) is allowed when
+\(\sup\ran c_l<\tau\). Keep \(d\). Append \((\tau,\nu(\alpha))\) at
+each \(\alpha\in\dom\nu\), replace \(r\) by \(\max(r,\tau)\) pointwise,
+and restrict \(D\) to heights above \(\tau\). At those heights the
+active domains are unchanged. Keep the old vector, now with
+\(c_l\in C(h_l(z),\tau)\), append \(F(\langle\tau\rangle)\), and
+use \(u\mapsto F(\langle\tau\rangle\cat u)\) as the new instructions.
+
+Let \(\PP\) be ordered by the extensions generated by these operations.
+A direct extension followed by a step can be performed as the step
+restricted to the old support followed by a direct extension. Indeed,
+restriction keeps the height and the active old coordinates. The old
+range test still passes. New coordinates can be inserted with their
+resulting lists and thresholds, and the two shifts of the instructions
+use the same height and absolute index. Consequently every extension
+of \(p\) is a finite admissible path \(s\) of steps followed by a direct
+extension. Write \(p_s\) for the result of the steps alone, and
+\(p_s[b]\) for the condition obtained by replacing its lower vector by
+a coordinatewise extension \(b\) of that vector.
+
+Under \(p\) the order is a product \(L\times R\). Here \(L\) extends the
+lower vector and \(R\) keeps these original \(l\) entries fixed even
+when the length increases. No step tests those entries, and they can
+be restored independently. We have \(|L|\le z\) by inaccessibility of
+\(z\). Direct extension in \(R\) is closed under descending sequences
+of length \(<h_l(z)\). Take unions of compatible data and intersect
+the inverse images of the large sets on the union support, restricting
+to admissible objects. Regularity of \(\mu\) preserves the threshold
+condition, and every instruction uses a larger closure cardinal.
+
+The forcing has size at most \(\mu^{++}\) and satisfies the
+\(\mu^{++}\)-chain condition. There are at most
+\((\mu^{++})^\mu=\mu^{++}\) supports and at most \(2^\mu=\mu^+\)
+choices of the other data for each. In a family of \(\mu^{++}\)
+conditions thin the supports to a delta system of that size by
+\((\mu^+)^{<\mu^+}=\mu^+\). Thin again to fix \(f,r\) on the root,
+which includes \(\mu\), and the whole collapse vector and instruction
+function. The instructions only use heights. Two remaining conditions
+have a common direct extension on the union of the supports, using the
+intersection of the two inverse images restricted to objects.
+
+\sect{5\quad Simultaneous fusion}
+
+\mk{Lemma 4} Fix \(p\) of last height \(z\). For each inaccessible
+\(\theta\in[z,\mu)\) and integer \(k\ge0\) let
+\((U_{\theta,k,i})_{i\in J_{\theta,k}}\) be at most \(\theta^{++}\)
+sets of conditions closed under direct strengthening. There is a direct
+extension \(q\) of \(p\) keeping its lower vector with the following
+property. Whenever \(s\) is an admissible path of \(k\) steps from \(q\)
+ending at \(\theta\), \(b\) extends the lower vector of \(q_s\), and
+\(i\in J_{\theta,k}\),
+\[
+ \begin{gathered}
+ q_s[b]\text{ has a direct extension in } U_{\theta,k,i}
+ \text{ with lower vector } b
+ \end{gathered}
+ \quad\Longrightarrow\quad q_s[b]\in U_{\theta,k,i}.
+ \tag{3}
+\]
+The empty path ends at \(z\).
+
+\emph{Proof.} Work through the heights \(\theta\) in increasing order
+starting at \(z\). Maintain a root condition \(v\) directly extending
+\(p\), with a list of requirements as in \S3. Begin with
+\((z,d_p,D_p)\). Take the large set of the root to consist of exactly
+the admissible objects meeting the requirements activated strictly
+below their height.
+
+At the start of height \(\theta\), list the eligible triples \((s,b,i)\)
+using this root. There are at most \(\theta^{++}\). Indeed there are
+at most \(\theta^{++}\) possible last objects, at most \(\theta\)
+objects of smaller heights, and at most \(\theta\) lower vectors per
+path. Future support additions at this and later heights have thresholds
+at least \(\theta\), so the domains used up to height \(\theta\)
+are fixed. Large-set restrictions and stronger collapses or instructions
+can only remove eligible paths or vectors at this height.
+
+Process this list successively. Skip an entry if it has ceased to be
+eligible. Otherwise seek a witness \(w\) to the premise of (3) for
+\(v_s[b]\). If there is none, do nothing. If there is one, modify the
+root as follows.
+\begin{itemize}
+\item Insert the new support coordinates of \(w\), with their lists
+and thresholds in \(w\). Their thresholds are at least \(\theta\),
+so no step of \(s\) activates any of them.
+\item Let \(t\) list the heights on \(s\). If nonempty, replace
+\(F_v(t)\) by the last collapse of \(w\) and \(F_v(t\cat u)\) by
+\(F_w(u)\) for all nonempty continuations \(u\). If \(s\) is empty,
+replace the last collapse and all instructions of \(v\) by those of
+\(w\). All changes extend functions by inclusion. Leave the lower
+vector of the root unchanged. In particular, do not insert \(b\).
+\item Add the requirement \((\theta,d_w,D_w)\) and use the rule above
+for the new large set.
+\end{itemize}
+The resulting \(v'\) is a direct extension of \(v\).
+The path \(s\) still works since the requirement is strict and the
+updated instructions concern only the last collapse and the future
+above \(s\). Moreover \(v'_s[b]\) directly extends \(w\). The old
+coordinates have executed exactly the same steps, the new coordinates
+have executed none, and all objects above \(\theta\) meet the new
+requirement. The decision to be in \(U_{\theta,k,i}\) persists whenever
+the path and vector remain eligible.
+
+At all limits, including the final union, take the coherent unions of
+the supports, lists, thresholds, collapse functions, instructions and
+requirements. Three checks justify the operation.
+First, the total support has size at most \(\mu\), and below any bound
+\(\beta<\mu\) there are fewer than \(\mu\) new thresholds, since only
+heights below \(\beta\) contribute and each contributing witness itself
+has small threshold segments. Second, the same count for the activation
+points of the requirements gives a large set by the diagonal rule of
+\S3. It projects into every earlier large set. Third, an instruction
+ending at \(\tau\) can change only at heights at most \(\tau\), hence
+at most \(\tau^{++}\) times. For its absolute index \(i\) this is
+strictly below \(h_i(\tau)\), and the chain is by inclusion. The root's
+last collapse changes only at height \(z\), with the same bound there.
+
+Write \(q\) for the final root. Each triple eligible in \(q\) was eligible
+at its turn, with literally the same objects from the start of its
+height onward. If the premise of (3) holds in \(q\), the final witness
+also witnesses it at that turn, as \(q_s[b]\) directly extends the
+then current \(v_s[b]\). Thus some witness was incorporated, and
+\(q_s[b]\) belongs to the required set.\done
+
+\sect{6\quad Deciding a bounded ordinal}
+
+\mk{Lemma 5} If \(p\Vdash\dot y<\gamma\) for a fixed ordinal
+\(\gamma<\mu\), some direct extension of \(p\) decides \(\dot y\).
+The lower vector may change.
+
+\emph{Proof.} Restrict the large set to heights greater than
+\(\gamma\). Apply Lemma 4 at all heights and lengths to the set of
+conditions deciding the ordinal, obtaining \(q\) with large set \(D\).
+For each finite admissible path \(s\) from \(q\), consider \(\nu\in D\)
+of height \(\tau\) above the last height of \(s\). If one more step is
+admissible and
+\[
+ q_{s\cat\langle\nu\rangle}[b]\Vdash\dot y=\xi
+\]
+for some lower vector \(b\) and \(\xi<\gamma\), choose one such pair
+\((b,\xi)\). In all other cases use a fixed marker. The values lie
+in \(V_\tau\). In particular the last entry of \(b\) is now a lower
+collapse, with range in \(\tau\) and size below the inaccessible
+\(\tau\).
+
+By \S3 this choice is constant on a large \(D_s\). Diagonally shrink
+\(D\) to \(D'\) so that every object in \(D'\) above the last height of
+\(s\) belongs to \(D_s\), for all \(s\) at once. For each \(\beta<\mu\)
+there are fewer than \(\mu\) paths ending below \(\beta\) by the count
+of objects. Let \(q'\) have this restricted set.
+
+There is a shortest path \(t\) through \(D'\) for which some
+\(q_t[b]\) decides \(\dot y\). Indeed extend \(q'\) to a deciding
+condition, write it in the normal form of \S4, and use (3) in \(q\)
+with its resulting lower vector. We are testing decisions in the
+\emph{original} \(q\) along paths through \(D'\).
+
+If \(t=s\cat\langle\nu\rangle\), the constant choice for \(s\) is a
+pair \((b^*,\xi^*)\). Extend the whole collapse vector of \(q'_s\)
+by \(b^*\), interpreting its last entry as a partial function into
+\(\mu\). The resulting condition forces \(\dot y=\xi^*\).
+Indeed adding at least one more point is dense. By normal form any
+such extension projects to a next object in \(D'\) and refines the
+corresponding decision with \(b^*\). Now delete the last entry of
+\(b^*\) to get \(b^-\). The resulting decision above \(q'_s\) witnesses
+the premise of (3) for \(q_s[b^-]\), contradicting minimality.
+Thus the shortest path is empty.\done
+
+Taking \(\gamma=2\) gives the Prikry property. Both conclusions pass
+to \(R\) in the product below any condition of \S4. A decision in
+the product about an \(R\)-name, interpreted through the projection,
+must hold in the \(R\)-coordinate by independence of \(L\).
+Using direct closure, \(R\) adds no subset of any fixed ground-model
+set of size \(<h_l(z)\). Decide membership one element at a time
+and take direct bounds, including at the end.
+
+\sect{7\quad Cardinal arithmetic in the extension}
+
+The generic heights \(\tau_n\), indexed from \(1\), increase cofinally
+in \(\mu\), since every large set has objects of arbitrarily high
+height and an additional step can be taken above the range of the
+last collapse. At every length \(n\ge1\) there is a condition of exactly
+that length in the generic filter. Given a longer condition, weaken it
+to its height prefix of length \(n\) on support \(\{\mu\}\), with empty
+collapses and instructions and all admissible objects. Execute the
+remaining heights and then strengthen directly to recover the original
+condition.
+
+\mk{The blocks} In the extension the cardinals
+\[
+ a_j(\tau_n)=(\tau_n^{+j})^V,\qquad 1\le j\le m_n,
+ \tag{4}
+\]
+are regular. To check even the last one, factor below a condition of
+length \(n+1\). Its upper factor adds no subset of any ground-model set
+of size at most \(\tau_{n+1}\), so it preserves these regular cardinals.
+The lower factor is the product of the first \(n\) collapses, of size
+at most \(\tau_n\), and a cone in
+\(C(h_n(\tau_n),\tau_{n+1})\). Force first with the latter. It remains
+closed for sequences of lengths below \(h_n(\tau_n)\), since such a
+sequence of its ground-model conditions can be coded by a subset of
+a ground-model set of size \(\le\tau_{n+1}\). Hence it preserves all
+the regulars in (4). The remaining factor preserves them by its size.
+
+The first collapse makes \(\tau_1\) countable and the collapse following
+\(\tau_n\) maps \(h_n(\tau_n)\) onto \(\tau_{n+1}\). Indeed they are
+generic in the lower product, with dense requirements for each value
+to occur. Thus (4), in order, lists all uncountable cardinals below
+\(\mu\). Their supremum is a cardinal, \(\mu=\aleph_\omega\), and
+\(a_j(\tau_n)=\aleph_{s_{n-1}+j}\).
+
+\mk{The successor} If \((\mu^+)^V\) lost regularity, one could force
+a cofinal function \(\dot u\) with domain some \(\delta<\mu\), since
+\(\mu\) is now singular and cofinalities are regular. Extend to last
+height \(z>\delta\). Apply Lemma 4 at each height and length with the
+sets deciding \(\dot u(i)\) for \(i<\delta\). Below the resulting \(q\),
+every decision is already a decision in some \(q_s[b]\), by normal
+form and (3). There are at most \(\mu\) triples \((s,b,i)\) in \(V\).
+All possible values are bounded in \((\mu^+)^V\), a contradiction.
+The chain condition preserves cardinals and cofinalities from
+\(\mu^{++}\) upward.
+
+\mk{Power sets below \(\mu\)} For \(\gamma=a_j(\tau_n)\) with
+\(j<m_n\), factor at length \(n\). The upper factor adds no subset
+of \(L\times\gamma\). Every subset of \(\gamma\) in the extension
+is determined from the lower generic and a ground-model relation on
+\(L\times\gamma\), by taking the pairs forcing membership over the
+upper extension. There are at most \((2^\gamma)^V=(\gamma^+)^V\)
+such relations. For \(\gamma=h_n(\tau_n)\), factor one step later.
+The analogous ground-model set has size at most \(\tau_{n+1}\),
+whose ground-model power is \((\tau_{n+1}^+)^V\), precisely the new
+successor of \(\gamma\). For \(\gamma=\omega\) use the same argument
+at length \(1\).
+
+\mk{The remaining powers} It is dense to include any \(\alpha\in I\)
+in the support. Use an empty list and threshold \(z\) if new and
+take admissible objects projecting to the old large set. Given two
+coordinates in the support, at all subsequent heights above both of
+their current thresholds the generic lists record distinct values,
+by strict increase of the objects. Direct extensions cannot change
+the old lists, and every entry records its height. Thus there are
+\(\mu^{++}\) different lists coded by subsets of \(\mu\).
+By the size and chain condition of \(\PP\), the number of nice names
+for subsets of \(\mu\) or \(\mu^+\) is bounded by
+\(((\mu^{++})^{\mu^+})^{\mu^+}=\mu^{++}\) in \(V\).
+For cardinals \(\gamma\ge\mu^{++}\) count the ground-model subsets
+of \(\PP\times\gamma\). This proves the stated power function.
+
+\sect{8\quad Reading the products}
+
+We use \(\dot\tau_n\) for the name of the \(n\)-th height. Fix a name
+\(\dot x\) forced by \(p\) to give, for all \(n\ge1\), ordinals
+\(\dot x(n,j)<a_j(\dot\tau_n)\) for the positions \(j\) under
+consideration in (4). Unused positions may be filled with zero.
+At height \(\theta\) and length increment \(k\ge1\) in Lemma 4,
+use the sets of conditions deciding \(\dot x(l(p)+k,j)\), one set
+per relevant \(j\). Let the resulting condition be \(q\).
+
+For a nonempty path \(s\) from \(q\) with last height \(\theta\)
+and \(n=l(p)+|s|\), for each such \(j\) the set of \(b\) for which
+\(q_s[b]\) decides \(\dot x(n,j)\) is dense among lower vectors
+extending that of \(q_s\). Indeed for any starting vector, the ordinal
+has the fixed bound \(a_j(\theta)<\mu\). Apply Lemma 5 to get a direct
+decision, possibly with a stronger lower vector \(b\). By (3),
+\(q_s[b]\) already decides. In particular any bound on all these
+decisions holds at \(q_s\), by the product factorization. This works
+also at \(j=m_n\).
+
+\mk{Positions \(j\ge3\)} At any fixed inaccessible \(\theta\), the
+number of pairs \((s,b)\) ending there is at most \(\theta^{++}\).
+For each \((n,j)\) with \(3\le j\le m_n\), let \(H(\theta,n,j)\)
+be the supremum of the successors of the possible values decided
+by the corresponding \(q_s[b]\), with length \(n\) and last height
+\(\theta\). Then \(H(\theta,n,j)<a_j(\theta)\), by regularity and
+\(\theta^{++}<a_j(\theta)\). With zero at unused arguments this is
+a function of \(\mu\times\omega\times\omega\) into \(\mu\) in \(V\).
+We have
+\[
+ q\Vdash \dot x(n,j)<H(\dot\tau_n,n,j)
+ \quad(n>l(p),\ 3\le j\le m_n).
+\]
+Indeed it is dense to reach length at least \(n\), and normal form
+makes any such extension a strengthening of its canonical prefix of
+length \(n\). Since we could start below any condition, the evaluations
+of all eligible ground-model functions \(H\) form a cofinal family.
+Their number is at most \((\mu^\mu)^V=\mu^+\). Only finitely many
+positions occur in the omitted blocks, even if the \(m_n\) are unbounded.
+
+\mk{Positions \(i=1,2\)} Fix \(i\in\{1,2\}\) and let
+\(\Lambda_i=(\mu^{+i})^V\). For \(\alpha\in[\mu,\Lambda_i)\) let
+\(x^i_\alpha(n)\) be the value at height \(\tau_n\) in the generic
+list at \(\alpha\), or zero if absent or outside \(a_i(\tau_n)\).
+For \(\alpha<\beta\) in this interval it is dense to include both
+coordinates and restrict to objects activating them and satisfying
+\(\nu(\alpha)<\nu(\beta)<a_i(\tau)\).
+At the seed this uses \(\alpha<\beta<(\mu^{+i})^M=\Lambda_i\),
+by closure for \(i=1\) and correctness for \(i=2\). Consequently
+\(x^i_\alpha<^*x^i_\beta\).
+
+For cofinality, use \(q\) as above with support \(d\) and large set
+\(D\). For a \emph{fixed} object \(\nu\in D\) of height \(\theta\), let
+\[
+ K(\nu)=\sup\{\xi+1:q_{s\cat\langle\nu\rangle}[b]
+ \Vdash \dot x(l(p)+|s|+1,i)=\xi\}
+\]
+over all admissible paths ending in that object and their lower vectors.
+There are at most \(\theta\) earlier paths and at most \(\theta\) such
+vectors per path, so \(K(\nu)<a_i(\theta)\). Thus
+\(j(K)(m_d)<\Lambda_i\). Choose \(\alpha\in[\mu,\Lambda_i)\setminus d\)
+above that ordinal, which is possible as \(|d|\le\mu\).
+Add \(\alpha\) with empty list and threshold \(z\), the last height
+of \(q\), and restrict to objects \(\nu'\) satisfying
+\[
+ \nu'\rest d\in D,\qquad
+ K(\nu'\rest d)<\nu'(\alpha)<a_i(\nu'(\mu)).
+\]
+The enlarged seed witnesses largeness. Every new step projects to an
+object used in the bound. In particular, along a path to length \(n\),
+the projected canonical prefix for \(q\) already forces the bound by
+\(K\) on evaluation at the last object, by the density proved above.
+The step records the larger value at \(\alpha\). This direct extension
+therefore forces \(\dot x(n,i)<x^i_\alpha(n)\) for all \(n>l(p)\).
+Density gives the claimed cofinality.
+
+The second positions alone give the scale on \(B\), of order type
+\(\mu^{++}\). Combine the cofinal family for \(j\ge3\) with the scale
+for \(i=1\) by all pairs to get a cofinal family of size \(\le\mu^+\)
+on \(A\). In that product every family of size at most \(\mu\) has a
+strict eventual bound. Enumerate it with indices below \(\mu\), and
+at level \(k\) bound the first \(\aleph_{k-1}\) entries by regularity
+of \(\aleph_k\). Recursion of length \(\mu^+\) now yields a scale,
+bounding the current member of the cofinal family and all previously
+chosen functions at each step. A strictly increasing cofinal sequence
+of regular length cannot have a shorter cofinal subfamily, and any
+shorter purported cofinal family is bounded by one later term.
+This proves Theorem 2 and completes the upper bound in Theorem 1.\done
+
+\mk{Example} If \(m_n=3\) for all \(n\), the products on the positions
+\(3n-2,3n-1,3n\), respectively, have true cofinalities
+\(\mu^+,\mu^{++},\mu^+\). In this smallest block size the two adjacent
+positions used for coloring cross a block boundary. They are \(3n\)
+and \(3n+1\). If \(m_n=5\), one can instead use the interior pair
+\(5n-2,5n-1\), where the whole-object count is strictly below each
+factor and each factor is strictly below the start of the next collapse.
+
+\newpage
+\sect{9\quad Scope and dependencies}
+
+The upper bound uses the preparation (2), the forcing theorem and
+standard cardinal arithmetic, including the generalized delta-system
+lemma. The lower bound uses \cite{G91}. The scale obtained by aligning generic
+lists has an antecedent in work of Assaf Sharon, as reported in the manuscript of
+\cite[p.~54, after Lemma 4.10 and reference 50]{G10}. For extender
+length \(\mu^{++}\) it corresponds to our second positions.
+We use the account in \cite{G10}, where the embedding hypothesis in
+\S4 includes \(V_{\mu+m}\subseteq M\), for that attribution. The count by height in \S8 for \(j\ge3\)
+is related to \cite[Lemma 4.10]{GHS}. The suggestion to use positions
+\(+3,+4\) subject to the transfer and preservation in that appendix
+also appears in \cite[\S6]{S}.
+
+There is a short alternative deduction if one takes as input the
+adjacent scales asserted in the proof of \cite[Lemma 2.5]{GGS}
+in the model of \cite[Theorem 2.6]{GGS}. Local GCH and Lemma 3 then
+give the required coloring. This observation concerns the combination
+of earlier assertions. Our proof gives a direct construction from (2),
+without any scale calculation in a model with broken collapses or any
+claim about ultrafilter character. The right-inclusive collapses in
+\S4 and the absolute indices of the instructions allow the block
+lengths of Theorem 2 to vary.
+
+\textbf{Contributions and verification.}
+DotCSV initiated this project and supplied the computing resources.
+OpenAI Codex developed the argument and wrote this draft for independent
+review. The forcing and the consistency comparison are mathematical
+arguments on paper. They have not been formalized in Lean.
+
+\begingroup
+\small
+\renewcommand{\refname}{\sffamily\large\color{pine}References}
+\begin{thebibliography}{GHS}
+\setlength{\itemsep}{3pt}
+\bibitem[EH]{EH} P. Erdős and A. Hajnal.
+\href{https://users.renyi.hu/~p_erdos/1971-28.pdf}{Unsolved problems in set theory}.
+\emph{Proc. Sympos. Pure Math.} \textbf{13}, Part I (1971), 17--48.
+\bibitem[EHR]{EHR} P. Erdős, A. Hajnal and R. Rado.
+\href{https://doi.org/10.1007/BF01886396}{Partition relations for cardinal numbers}.
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{16} (1965), 93--196.
+\bibitem[ER]{ER} P. Erdős and R. Rado.
+\href{https://users.renyi.hu/~p_erdos/1960-01.pdf}{A construction of graphs without triangles having pre-assigned order and chromatic number}.
+\emph{J. London Math. Soc.} \textbf{35} (1960), 445--448.
+\bibitem[FH]{FH} S.-D. Friedman and R. Honzík.
+\href{https://doi.org/10.1016/j.apal.2012.04.002}{Easton's theorem and large cardinals from the optimal hypothesis}.
+\emph{Ann. Pure Appl. Logic} \textbf{163} (2012), 1738--1747.
+Page references are to the
+\href{https://www1.cuni.cz/~honzikr/papers/optimal-Easton-revised.pdf}{revised manuscript}.
+\bibitem[GGS]{GGS} S. Garti, M. Gitik and S. Shelah.
+\href{https://doi.org/10.1007/s10474-019-00971-0}{Cardinal characteristics at \(\aleph_\omega\)}.
+\emph{Acta Math. Hungar.} \textbf{160} (2020), 320--336.
+\bibitem[GHS]{GHS} S. Garti, Y. Hayut and S. Shelah.
+\href{https://arxiv.org/pdf/2502.16625v2}{On a problem of Erdős and Hajnal}.
+arXiv:2502.16625v2, 25 June 2026.
+\bibitem[G89]{G89} M. Gitik.
+\href{https://doi.org/10.1016/0168-0072(89)90069-9}{The negation of the singular cardinal hypothesis from \(o(\kappa)=\kappa^{++}\)}.
+\emph{Ann. Pure Appl. Logic} \textbf{43} (1989), 209--234.
+\bibitem[G91]{G91} M. Gitik.
+\href{https://doi.org/10.1016/0168-0072(91)90016-F}{The strength of the failure of the singular cardinal hypothesis}.
+\emph{Ann. Pure Appl. Logic} \textbf{51} (1991), 215--240.
+\bibitem[G10]{G10} M. Gitik.
+\href{https://www.math.tau.ac.il/~gitik/hbg1.07.pdf}{Prikry-type forcings}.
+In \emph{Handbook of Set Theory}. Springer, 2010, 1351--1447.
+\bibitem[S]{S} Svyable.
+\href{https://github.com/Svyable/erdos-1168/pull/17/files}{Two-product 1168 reduction via Erdős--Rado triples and adjacent PCF generator pairs}.
+GitHub, erdos-1168, pull request 17.
+\end{thebibliography}
+\endgroup
+\end{document}

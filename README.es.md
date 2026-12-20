@@ -4,7 +4,7 @@ Imagina que escribes una lista de números y te prohíben añadir cualquier suma
 
 Usamos IA para desarrollar demostraciones, buscar errores y formalizar resultados en Lean. En cada ficha explicamos la pregunta, qué hemos intentado y qué queda por comprobar.
 
-[English](README.md) · **20 de diciembre de 2026 · 15 problemas · 27 dictámenes públicos recogidos** · [1 fe de erratas](https://erdosproblemaday.com/submission/stgcnu)
+[English](README.md) · **20 de diciembre de 2026 · 16 problemas · 27 dictámenes públicos recogidos** · [1 fe de erratas](https://erdosproblemaday.com/submission/stgcnu)
 
 ## Cómo leer los colores
 
@@ -20,6 +20,7 @@ Cada color resume la revisión por IA de **un envío** en [Erdős Problem a Day]
 |---|---|---|
 | [#918 · Una paleta infinita](problems/918/README.es.md) | [⏳ En cola](https://erdosproblemaday.com/problem/918) | Respuesta afirmativa completa a la segunda pregunta en ZFC, con ℵ<sub>ω+1</sub> vértices. Comprobada en dos versiones de Lean. Falta revisión humana. |
 | [#919 · Cuándo se agotan los colores](problems/919/README.es.md) | [⏳ En cola](https://erdosproblemaday.com/problem/919) | Respuesta afirmativa completa al apartado ℵ₁ en ZFC. Comprobada localmente en Lean. Falta revisión humana. |
+| [#1168 · Redes sin triángulos de color](problems/1168/RESUMEN.md) | [⏳ Sin dictamen](https://erdosproblemaday.com/problem/1168) | Dos criterios suficientes. Lean verifica el primero y un resultado sobre ultrafiltros. La prueba de consistencia está en papel. Sigue abierto en ZFC. |
 | [#839 · Sumas consecutivas](problems/839/README.es.md) | 🟢 2 | Dos cotas verificadas. Falta saber si la densidad natural inferior o la logarítmica tienen que ser cero. |
 | [#1170 · Dos colores y órdenes infinitos](problems/1170/README.es.md) | 🟢 1 🟡 1 | Propuesta de respuesta negativa completa. Lean verifica la construcción. Falta revisión de especialistas. |
 | [#25 · Reglas que se activan al contar](problems/25/README.es.md) | ⚪ 4 | Cuatro casos restringidos comprobados en Lean. Queda el caso general. |
@@ -38,6 +39,7 @@ Cada color resume la revisión por IA de **un envío** en [Erdős Problem a Day]
 
 - **#918** · [Resumen divulgativo](problems/918/RESUMEN.pdf) · [Artículo](problems/918/paper.pdf) · [Lean 4.37.1](problems/918/lean/) · [Lean 4.34.1 con Formal Conjectures](problems/918/checks/compat-4.34.1/) · [Verificaciones](problems/918/checks/)
 - **#919** · [Resumen divulgativo](problems/919/RESUMEN.pdf) · [Artículo](problems/919/paper.pdf) · [Lean 4.37.1](problems/919/lean/) · [Verificaciones](problems/919/checks/)
+- **#1168** · [Resumen divulgativo](problems/1168/RESUMEN.md) · [Criterios](problems/1168/paper.pdf) · [Lean 4.37.1](problems/1168/lean/) · [Ultrafiltros](problems/1168/character/) · [Consistencia](problems/1168/forcing/)
 - **#1170** · [Resumen divulgativo](problems/1170/proof/solution/RESUMEN.md) · [Artículo](problems/1170/proof/solution/paper.pdf) · [Lean 4.32](problems/1170/proof/lean/)
 - **#25** · [Cuatro proyectos en Lean 4.37](problems/25/lean/) · [Corrección](problems/25/lean/9sdnbe/erratum.md)
 - **#839** · [Construcción](problems/839/7beev2/submission.md) · [Cotas](problems/839/u73rwx/submission.md) · [Verificador de certificados](problems/839/u73rwx/verify.py)

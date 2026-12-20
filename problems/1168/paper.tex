@@ -1,0 +1,467 @@
+% Compile with Tectonic or run XeLaTeX twice. No external bibliography is needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{pine}{HTML}{005D54}
+\definecolor{ink}{HTML}{132D3D}
+\definecolor{slate}{HTML}{425E6D}
+\hypersetup{urlcolor=pine,linkcolor=pine,citecolor=pine,pdfauthor={DotCSV},
+ pdftitle={Small bases and the Erdos-Hajnal partition problem},
+ pdfsubject={Conditional results on Erdos Problem 1168.}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.0pt plus 1pt minus 1pt}
+\linespread{1.08}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{slate}%
+  DotCSV\hfill Erdős 1168\quad/\quad Manuscript for review}%
+  \def\@oddfoot{\hfill\small\sffamily\color{slate}\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+
+\newcommand{\sect}[1]{\section*{\sffamily\large\color{pine}#1}}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\negarr}{\kappa\nrightarrow(\kappa,(3)_\omega)^2}
+\newcommand{\mk}[1]{\textbf{\color{pine}#1.}}
+
+\newcommand{\BB}{\mathcal B}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\us}{\mathfrak u^*}
+\newcommand{\pr}{\lambda_{n-1}}
+\newcommand{\PiL}{\prod_{n\ge1}\lambda_n}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE
+Small bases and the Erdős--Hajnal\\[3pt]partition problem at \(\aleph_{\omega+1}\)\par}
+{\sffamily\color{slate}DotCSV\quad\textbar\quad 20 December 2026\par}
+
+\textbf{Abstract.}
+Let \(\mu=\aleph_\omega\) and \(\kappa=\mu^+\). We prove that
+\(\negarr\) follows from the existence of a uniform ultrafilter on
+\(\mu\) with a base of size at most \(\kappa\), even when the base
+condition allows differences of cardinality below \(\mu\). We make
+no strong limit assumption on \(\mu\). If \(2^{\aleph_0}<\mu\), the proof gives simultaneous
+domination on infinitely many levels. We also obtain the relation
+from a small family with full sections infinitely often which no
+single set splits. The ultrafilter criterion has been formalized in Lean~4.
+
+\sect{1\quad Statements}
+
+Throughout, \(\lambda_n=\aleph_n\) for \(0\le n<\omega\), and
+\(X=\bigcup_{n\ge1}(\{n\}\times\lambda_n)\). Write \(Y_n\) for the
+section at \(n\) of \(Y\subseteq X\). In particular \(|X|=\mu\).
+For a uniform ultrafilter \(D\) on a set of size \(\mu\), every member
+of \(D\) has size \(\mu\). An almost base is a family \(\BB\subseteq D\)
+such that for every \(A\in D\) some \(B\in\BB\) has
+\(|B\setminus A|<\mu\). Write \(\us(\mu)\) for the minimum size of such
+a family over all uniform \(D\) on \(\mu\).
+
+\mk{Theorem 1} If \(\us(\mu)\le\kappa\), then \(\negarr\).
+
+This gives a conditional answer to Erdős, Hajnal and Rado
+\cite[Problem 5]{EH}. The goal is a coloring of the pairs of \(\kappa\)
+by natural numbers without a zero-homogeneous set of size \(\kappa\)
+and without a monochromatic triangle of positive color. The classical
+construction works if \(2^\mu=\mu^+\), see \cite[Theorem 0.1]{GHS}. For consistency with
+\(2^\mu>\mu^+\) and \(\mu\) strong limit see \cite{GHS}.
+The hypothesis of Theorem 1 can fail, see \cite{W}.
+Our proof treats errors of small cardinality directly, even when
+they are cofinal in \(\mu\).
+
+Call \(R\subseteq X\) \emph{strong} if \(|R_n|=\lambda_n\) for infinitely
+many \(n\). A family \(\RR\subseteq[X]^\mu\) is
+\emph{unsplittable} if for every \(W\subseteq X\) some member \(R\) satisfies
+\(\min(|R\cap W|,|R\setminus W|)<\mu\).
+
+\mk{Theorem 2} If there is an unsplittable family of at most \(\kappa\)
+strong subsets of \(X\), then \(\negarr\).
+
+The family need not be centered. A small almost base for an ultrafilter
+all of whose members are strong furnishes one instance.
+We give a separate projection proof for Theorem 1 so that its argument
+can be followed directly in the formalization.
+
+\sect{2\quad Simultaneous domination}
+
+A row \(F\) consists of maps \(F_n:\lambda_n\to\lambda_n\), \(n\ge1\).
+We use the following sufficient condition.
+\[
+ \exists (H^\xi)_{\xi<\kappa}\quad
+ \forall F\quad\exists\xi<\kappa\quad
+ \exists^\infty n\quad\forall t<\lambda_n\quad
+ F_n(t)\le H^\xi_n(t).
+ \tag{D}
+\]
+Here \(\exists^\infty\) means for infinitely many indices. The same row
+must work on all the successful levels, at every argument on each level.
+
+\mk{Lemma 3} Condition \(\mathrm{(D)}\) implies \(\negarr\).
+
+\emph{Proof.} We use the graph of Erdős and Rado \cite[p.~447]{ER}
+and the level method of \cite{S}. At level \(n\) use the increasing
+triples \(x=(a_x,b_x,c_x)\) of \(\lambda_n\), joining \(x\) to \(y\)
+when, in one direction, \(b_x<a_y<c_x<b_y\). Along two successive
+arrows \(x\to y\to z\) we have \(c_x<a_z\), so no triangle occurs.
+
+For an independent set \(I\) at this level there is \(F_n\) such that
+no \(x\in I\) satisfies all three inequalities
+\[
+ F_n(0)<a_x,\qquad F_n(a_x)<b_x,\qquad F_n(b_x)<c_x. \tag{1}
+\]
+Indeed let \(U(t)=\{c_x:x\in I,\ b_x<t\}\). If these sets are all
+bounded, put \(F_n(v)=\sup U(v+1)\). Otherwise fix \(t\) with \(U(t)\)
+unbounded and put \(F_n(v)=\max(t,\min(U(t)\setminus(v+1)))\).
+The first two inequalities for \(y\in I\) would then give an edge
+from the triple providing the minimum at \(a_y\).
+
+For each \(\alpha<\kappa\) fix an injection \(e_\alpha:\alpha\to\mu\).
+At level \(n\) choose a triple \(x_{\alpha,n}\) satisfying (1) with
+\(H^\xi_n\) in place of \(F_n\) simultaneously for all \(\xi<\alpha\)
+with \(e_\alpha(\xi)<\pr\). Regularity permits the three successive
+choices. Color each pair of rows by the least \(n\ge1\) at which its
+triples are joined, using zero if there is none. Each positive color
+is triangle-free. If a zero-homogeneous set of size \(\kappa\) exists,
+use its independent projections to choose the row \(F\) above. Let
+\(\xi\) witness (D). At any \(\alpha>\xi\) in the set, \(\xi\) is used
+at all sufficiently large levels, so some level gives (1),
+a contradiction.\done
+
+Write \(\cc=2^{\aleph_0}\). If \(\cc\ge\kappa\), give the vertices
+distinct binary sequences and use one plus the first position of
+disagreement. Among three bits, two coincide. This proves the desired
+relation outright. Thus we may assume \(\cc<\mu\), since
+\(\cf(\cc)>\aleph_0\). Then \(\lambda_n^{\aleph_0}=\max(\lambda_n,\cc)\)
+for every finite \(n\), by induction using boundedness of countable
+sequences at uncountable regulars.
+
+\sect{3\quad Two descents for a nonregular ultrafilter}
+
+A regularization of \(D\) is a family \((X_\xi)_{\xi<\mu}\) of members
+of \(D\) such that \(r(x)=\{\xi:x\in X_\xi\}\) is finite for each \(x\).
+First suppose that \(D\) as in Theorem 1 has no regularization.
+For a map \(p\) the image ultrafilter \(p_*D\) consists of sets
+having preimage in \(D\). Images preserve the upper bound on almost
+base size since \(p[B]\setminus Y\subseteq p[B\setminus p^{-1}Y]\).
+They also preserve nonexistence of a regularization by taking preimages.
+
+\mk{First descent} Identify the underlying set with \(X\).
+We recall Wu's argument \cite[Lemma 1]{W}. Start with the identity
+\(p_0\). If \((p_\xi)_*D\) has a member that is not strong, remove
+finitely many levels, including level 1, to obtain \(A_\xi\) in the
+image ultrafilter with \(|(A_\xi)_n|<\lambda_n\) for all \(n\).
+Inject the part in each level \(n\ge2\) into the preceding level.
+Use these injections on \(A_\xi\) and the identity elsewhere to
+form \(e_\xi\), and set \(p_{\xi+1}=e_\xi\circ p_\xi\).
+At limits use the pointwise eventual value, which exists since every
+move strictly decreases the level of the point moved.
+
+For every \(\eta<\mu\), the final value \(p_\eta(x)\) and the finite
+set of stages at which \(x\) moved determine \(x\), by reversing
+the injections. Thus each fiber has size at most
+\(\max(\aleph_0,|\eta|)<\mu\), so the image remains uniform,
+justifying the finite deletions. If all \(\mu\) steps were possible,
+the inverse images of \(A_\xi\) would regularize \(D\).
+We obtain an image \(U\) all of whose members are strong.
+
+\mk{Second descent} Starting afresh with \(U\), move points only
+within levels. For each row \(F\) set
+\[
+ C(F)=\{(n,y)\in X:(\forall t<y)\ F_n(t)<y\}.
+\]
+If the current image does not contain every \(C(F)\), take a failing
+one and in each level replace \(y\) by
+\(\min\{t:y\le\max(t,F_n(t))\}\). This is at most \(y\), with strict
+decrease off \(C(F)\). Every fiber at \(t\) is bounded by
+\(\max(t,F_n(t))\).
+
+Again limits are pointwise eventual. For \(\eta<\mu\) and
+\(\lambda_n>|\eta|\), each fiber of the composite in level \(n\)
+has size \(<\lambda_n\). For any fixed finite history, reverse the
+successive steps on a singleton. Each preimage of a set of size
+\(<\lambda_n\) still has size \(<\lambda_n\) by regularity.
+There are fewer than \(\lambda_n\) histories. Thus a set with strong
+preimage is strong, and the images keep this property. A run of
+\(\mu\) steps would regularize \(U\) by the preimages of the
+complements of the failing \(C(F)\). We arrive at an image \(V\)
+whose members are strong and which contains every \(C(F)\).
+
+\mk{Domination} For any strong set \(B\), define \(h_{B,n}(t)\)
+to be the supremum of the first \(\pr\) points of \(B_n\) strictly
+above \(t\) if \(|B_n|=\lambda_n\), and zero otherwise.
+This is below \(\lambda_n\). Given \(F\), choose \(B\) from the
+almost base for \(V\) with \(|B\setminus C(F)|<\mu\).
+On infinitely many levels \(n\), \(|B_n|=\lambda_n\) and the total
+error has size below \(\pr\). On each such level, for every \(t\),
+at least one of the points entering the supremum is in \(C(F)_n\).
+It witnesses \(F_n(t)<h_{B,n}(t)\). This proves (D) in this case.
+
+\sect{4\quad Countable powers and eventual bounds}
+
+For the remaining case we need two elementary facts about
+\(P=\PiL\) under the assumption \(\cc<\mu\).
+Write \(f<^*g\) for strict inequality at all sufficiently large levels.
+
+\mk{A countable selection} There is a family \(\mathcal L\subseteq
+[\kappa]^{\aleph_0}\) of size at most \(\kappa\) such that every
+uncountable subset of \(\kappa\) includes a member. For each
+\(\delta<\kappa\) take all countably infinite subsets of
+\(e_\delta^{-1}[\lambda_n]\) for each \(n\), using the injections of
+\S2. Each list has size below \(\mu\). Every uncountable set has a
+bounded subset of size \(\aleph_1\), so one of these preimages
+contains infinitely many of its points. This list is closed under
+taking infinite subsets.
+
+The next implication also follows from \cite[Corollary 1.6]{Gol}
+by closing a cofinal family under finite modifications. We include
+a direct coding argument.
+
+\mk{Lemma 4} If a family of size at most \(\kappa\) is \(<^*\)-cofinal
+in \(P\), then \(\mu^{\aleph_0}=\kappa\).
+
+\emph{Proof.} List the family as \(f_\alpha\) for \(\alpha<\kappa\)
+with every tail cofinal. Fix injections \(u_{m,t}:t\to\lambda_{m-1}\)
+for \(m\ge2\), \(t<\lambda_m\). Given \(z\in P\), choose increasing
+indices \(\alpha_i\) for \(i<\omega_1\). Before stage \(i\), start
+with each \(z(m)\) at its level and allow all finite chains of steps
+\[
+ x\longmapsto u_{m,f_{\alpha_j}(m)}(x)
+ \quad(j<i,\ m\ge2,\ x<f_{\alpha_j}(m))
+\]
+from level \(m\) to \(m-1\). Only countably many values occur at
+each level. The suprema of their successors define a member of \(P\).
+Choose \(\alpha_i\) above the previous indices so that \(f_{\alpha_i}\)
+strictly exceeds this member at all levels from some \(N_i\ge1\) on.
+
+One threshold \(N\) occurs uncountably often. From the corresponding
+indices take a member of \(\mathcal L\) and retain its first \(\omega\)
+indices in increasing order. For \(m\ge N\) use the first \(m-N\)
+of them, in order, to bring \(z(m)\) down to level \(N\). Each
+intermediate value has already been considered at the stage supplying
+the next bound. The list of indices, \(N\), and the sequence of final
+values, together with the values at levels below \(N\), determine
+\(z\) by injectivity. For each choice of list and \(N\) there are
+at most \(\lambda_N^{\aleph_0}<\mu\) sequences. Hence \(|P|\le\kappa\).
+
+Every sequence of elements of \(\mu\) is obtained by reading a
+subsequence of some member of \(P\), choosing the levels large enough.
+There are only \(\cc\) choices for the subsequence. The lower bound
+is König's theorem.\done
+
+\mk{Lemma 5} If \(\mu^{\aleph_0}>\kappa\), every family of at most
+\(\kappa\) members of \(P\) has a common strict eventual bound on some
+infinite set of levels.
+
+\emph{Proof.} Enumerate the given family as \(h_\alpha\),
+\(\alpha<\kappa\), with repetitions if necessary, omitting the
+trivial empty case. Choose a \(<^*\)-increasing sequence \(f_\alpha\)
+with \(h_\alpha<^* f_\alpha\). At each step at most \(\mu\)
+functions have to be bounded. Enumerate them by \(\mu\) and
+strictly dominate the first \(\pr\) at level \(n\).
+By Lemma 4 some \(z\in P\) is not strictly eventually dominated by
+any \(f_\alpha\). The sets \(\{n:z(n)\ge f_\alpha(n)\}\) are infinite.
+One such set \(J\) occurs for \(\kappa\) many indices, since
+\(\cc<\kappa\) and \(\kappa\) is regular. For each \(\alpha\) use a
+later index with that set to get \(h_\alpha(n)<z(n)\) eventually
+on \(J\).\done
+
+\sect{5\quad A regular ultrafilter with a small almost base}
+
+Let \(D\) have a regularization as in \S3 and an almost base \(\BB\)
+of size at most \(\kappa\). We first show
+\(\mu^{\aleph_0}=\kappa\), using the splitting argument of
+\cite[Lemma 2]{W} with Lemma 5.
+
+Suppose otherwise. For \(B\in\BB\), \(m<\omega\), \(\xi<\mu\),
+pick \(E^{B,m}_\xi\subseteq B\cap X_\xi\) of size \(\lambda_m\)
+by uniformity. For \(n>m\) let \(h_{B,m}(n)<\lambda_n\) strictly exceed
+all ordinals in
+\[
+ \lambda_n\cap \bigcup_{\xi<\pr}\ \bigcup_{x\in E^{B,m}_\xi} r(x).
+\]
+There are at most \(\pr\cdot\lambda_m<\lambda_n\) of them.
+Use zero elsewhere. Take a common eventual bound on
+\(J=\{n_0<n_1<\cdots\}\) by Lemma 5, increasing its values so that
+the bound \(g_i\) at \(n_i\) satisfies
+\(\lambda_{n_i-1}<g_i<\lambda_{n_i}\).
+
+Let \(W\) consist of points \(x\) for which
+\(\{i:g_i\in r(x)\}\) is nonempty and its maximum is even.
+These sets of indices are finite. For fixed \(B,m\) and every
+sufficiently large \(i\), all \(x\in E^{B,m}_{g_i}\) have maximum
+exactly \(i\). Indeed \(g_i\in r(x)\) and for \(j>i\) we have
+\(g_i<\lambda_{n_j-1}\), so \(g_j\in r(x)\) would give
+\(g_j<h_{B,m}(n_j)<g_j\). Both parities now show that both parts
+of every \(B\) have size \(\mu\). This contradicts almost refinement
+of the side belonging to \(D\). König's theorem supplies the reverse
+bound.
+
+\mk{Large fibers} Fix \(\theta=\lambda_n\), \(n\ge1\), and define
+\[
+ p(x)=\max(\{0\}\cup(r(x)\cap\theta)),\qquad
+ Y_{B,m}=\{j<\theta:|B\cap p^{-1}\{j\}|\ge\lambda_m\}.
+\]
+Every \(Y_{B,m}\) is unbounded. For each \(t<\theta\), the preimage
+of the tail above \(t\) includes \(X_{t+1}\), so meets \(B\) in
+\(\mu\) points. If all fibers there had size below \(\lambda_m\),
+this intersection would have size at most \(\theta\cdot\lambda_m<\mu\).
+For any cut of \(\theta\), one side has preimage in \(D\).
+Almost refine it by \(B\) and take \(\lambda_m\) larger than the error.
+Then \(Y_{B,m}\) is wholly on that side. This is a direct form of
+the projection to smaller regulars, compare \cite{G}.
+
+\mk{Club intervals} We give the argument for domination, following
+\cite[Theorem 3.7 and Lemma 3.8]{FS}. All clubs in this proof contain
+zero. Write \(s_Z(t)=\min(Z\setminus(t+1))\) for an unbounded
+\(Z\subseteq\theta\). For clubs \(E\subseteq C\) let
+\[
+ W(C,E)=\bigcup_{\xi\in E}[\xi,s_C(\xi)).
+\]
+For \(f:\theta\to\theta\), the closure points
+\(C_f=\{\delta<\theta:f[\delta]\subseteq\delta\}\) form a club,
+by taking suprema of increasing countable sequences closed successively
+under initial segments of \(f\), and by closure at limits.
+
+Suppose one \(C\) works in the sense that for every subclub \(E\)
+some \(Y=Y_{B,m}\) lies in \(W(C,E)\). Put \(E=C\cap C_f\).
+For each \(t\), \(y=s_Y(s_C(t))\) belongs to some
+\([\xi,s_C(\xi))\) with \(\xi\in E\). Necessarily \(\xi>t\).
+Thus \(f(t)<\xi\le y\) and these at most \(\kappa\) functions
+\(s_Y\circ s_C\) dominate pointwise.
+
+Otherwise start with \(C_0=C_f\) and choose successive subclubs
+\(C_{i+1}\subseteq C_i\) so that \(W(C_i,C_{i+1})\) contains
+no \(Y_{B,m}\). The cut property gives some \(Y_i=Y_{B,m}\)
+disjoint from that union. For each \(t\), the ordinals
+\(\max(C_i\cap(t+1))\) are nonincreasing, hence some consecutive
+pair is equal, say to \(\xi\). We have
+\(\xi\in C_{i+1}\) and \(\xi\le t<s_{C_i}(\xi)\). Thus
+\[
+ f(t)<s_{C_i}(\xi)\le s_{Y_i}(t).
+\]
+Take the pointwise suprema of the maps \(s_{Y_i}\) over all countable
+sequences of choices from the fixed family. These are still maps to
+\(\theta\) by regularity. There are at most
+\(\kappa^{\aleph_0}=(\mu^{\aleph_0})^{\aleph_0}=\kappa\) such maps.
+
+Thus at each level at most \(\kappa\) functions suffice.
+Their countable product again has size at most \(\kappa\), proving
+(D) with success on every level. This completes Theorem 1.\done
+
+\sect{6\quad Families with full sections}
+
+We prove Theorem 2. Assume \(\cc<\mu\) as before and fix such a
+family \(\RR\). Let \(S(R)=\{n:|R_n|=\lambda_n\}\).
+Set \(\rho=\cc^+<\mu\) and disregard the finitely many levels
+\(\lambda_n\le\rho\) when working with clubs. For sequences of clubs
+\(E_n\subseteq C_n\) in the remaining levels, take the set
+\(W\subseteq X\) with sections \(W(C_n,E_n)\) there and empty
+sections elsewhere. Recall \(h_{R,n}\) from \S3.
+
+If there is a sequence \(C\) such that for each refinement \(E\)
+some \(R\in\RR\) satisfies \(|R\setminus W|<\mu\), use the rows
+\(h_{R,n}\circ s_{C_n}\), completed by zero. Given \(F\), take
+\(E_n=C_n\cap C_{F_n}\). At infinitely many levels of \(S(R)\)
+we have \(\pr>|R\setminus W|\). For every \(t\), one of the first
+\(\pr\) points of \(R_n\) above \(s_{C_n}(t)\) belongs to
+\(W(C_n,E_n)\). The same argument as in \S5 proves (D).
+
+In the other case start with \(C^0_n=C_{F_n}\). At each \(i<\rho\)
+choose subclubs \(C^{i+1}_n\subseteq C^i_n\) so that the associated
+set \(W_i\) satisfies \(|R\setminus W_i|=\mu\) for all \(R\).
+Choose \(R^i\in\RR\) with \(|R^i\cap W_i|<\mu\) by unsplittability.
+Intersect the preceding clubs at each limit. These are still clubs
+since \(\rho<\lambda_n\). There are at most \(\cc\) choices of
+\(S(R^i)\) and countably many cardinal error bounds \(\theta<\mu\).
+On a set of \(\rho\) indices take a common infinite set \(S=S(R^i)\)
+and a common \(\theta\) bounding \(|R^i\cap W_i|\).
+
+Use the countable selection of \S4 on an indexing of \(\RR\) by a
+subset of \(\kappa\), adding all singletons. We can take indices
+\(i_0<i_1<\cdots\) from the set just found so that
+\(T=\{R^{i_j}:j<\omega\}\) belongs to this fixed list of size at
+most \(\kappa\). If a value occurs infinitely often, take that
+singleton. Otherwise there are uncountably many distinct values.
+Choose a listed infinite subset of them, one index for each member,
+and retain the first \(\omega\) indices. The resulting subset is
+still listed.
+
+For each listed \(T\) use the row
+\(H^T_n(t)=\sup_{R\in T}h_{R,n}(t)\).
+Take \(n\in S\) sufficiently large that \(\pr>\theta\). The floors
+\(\max(C^{i_j}_n\cap(t+1))\) stabilize for each \(t\). At an equal
+consecutive pair, with value \(\xi\), we have \(\xi\in C^{i_j+1}_n\)
+and \(\xi\le t<s_{C^{i_j}_n}(\xi)\). The interval
+\([\xi,s_{C^{i_j}_n}(\xi))\) contains at most \(\theta\) points of
+\((R^{i_j})_n\). Hence
+\[
+ F_n(t)<s_{C^{i_j}_n}(\xi)\le h_{R^{i_j},n}(t)\le H^T_n(t).
+\]
+This is (D) without any assumption on \(\kappa^{\aleph_0}\), completing
+the proof.\done
+
+\newpage
+\sect{7\quad Scope and verification}
+
+In Theorem 1 the existence of a uniform ultrafilter of small
+character is a hypothesis. In Theorem 2 it is essential to our
+argument that each member be strong. We have not deduced the
+conclusion from an arbitrary unsplittable family of size \(\kappa\)
+in ZFC. The consistency question in \cite[Question 2.9]{GHS}
+and the equivalence of the two notions of character are treated
+separately in accompanying manuscripts. Neither is used as an input.
+
+The Lean formalization covers Theorem 1, including the two descents
+and the cardinal-arithmetic argument. The proof of Theorem 2 in
+\S6 is on paper. In the namespace \textsf{Erdos1168}, the definition
+\textsf{LowCharacter} specifies one uniform ultrafilter and an indexed
+almost base. The theorem \textsf{conditional\_1168} has the conclusion
+of the Formal Conjectures statement with this additional hypothesis.
+The theorem \textsf{symmetric\_witness} expands the coloring conclusion.
+Lean indexes level \(\aleph_{n+1}\) by \(n\), starting at zero.
+The ordinal descent uses the least previously attained ranks at limits,
+equivalently the eventual values.
+
+\textbf{Contributions.}
+DotCSV initiated the project and provided the computing resources.
+\mbox{OpenAI} Codex developed the arguments, prepared this manuscript and
+wrote the formal proof. This draft is offered for independent review.
+
+\begingroup
+\normalsize\raggedright
+\renewcommand{\refname}{\sffamily\large\color{pine}References}
+\begin{thebibliography}{GHS}
+\setlength{\itemsep}{3pt}
+\bibitem[EH]{EH} P. Erdős and A. Hajnal.
+\href{https://users.renyi.hu/~p_erdos/1971-28.pdf}{Unsolved problems in set theory}.
+\emph{Proc. Sympos. Pure Math.} \textbf{13}, Part I (1971), 17--48.
+\bibitem[ER]{ER} P. Erdős and R. Rado.
+\href{https://users.renyi.hu/~p_erdos/1960-01.pdf}{A construction of graphs without triangles having pre-assigned order and chromatic number}.
+\emph{J. London Math. Soc.} \textbf{35} (1960), 445--448.
+\bibitem[FS]{FS} V. Fischer and D. T. Soukup.
+\href{https://arxiv.org/pdf/1802.02791v3}{More ZFC inequalities between cardinal invariants}.
+arXiv:1802.02791v3.
+\bibitem[GHS]{GHS} S. Garti, Y. Hayut and S. Shelah.
+\href{https://arxiv.org/pdf/2502.16625v2}{On a problem of Erdős and Hajnal}.
+arXiv:2502.16625v2, 25 June 2026.
+\bibitem[G]{G} M. Gitik.
+\href{https://www.math.tau.ac.il/~gitik/more-ufn.pdf}{More on uniform ultrafilters over a singular cardinal}.
+Manuscript, 7 February 2019.
+\bibitem[Gol]{Gol} M. Golshani.
+\href{https://arxiv.org/pdf/2612.14263v1}{Shelah's bounds at \(\aleph_\omega\)}.
+arXiv:2612.14263v1, 9 December 2026.
+\bibitem[S]{S} Svyable.
+\href{https://github.com/Svyable/erdos-1168/pull/17/files}{Two-product 1168 reduction via Erdős--Rado triples and adjacent PCF generator pairs}
+and \href{https://github.com/Svyable/erdos-1168/pull/25/files}{Exact club-filter cofinality of Rado chromatic ideals}.
+GitHub, erdos-1168, pull requests 17 and 25.
+\bibitem[W]{W} F. Wu.
+\href{https://arxiv.org/pdf/2611.17643v1}{A large ultrafilter number at \(\aleph_\omega\)}.
+arXiv:2611.17643v1.
+\end{thebibliography}
+\endgroup
+\end{document}

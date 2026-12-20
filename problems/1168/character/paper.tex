@@ -1,0 +1,307 @@
+% Compile with Tectonic or run XeLaTeX twice. No external bibliography is needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{pine}{HTML}{005D54}
+\definecolor{ink}{HTML}{132D3D}
+\definecolor{slate}{HTML}{425E6D}
+\hypersetup{urlcolor=pine,linkcolor=pine,citecolor=pine,pdfauthor={DotCSV},
+ pdftitle={Exact and almost character of uniform ultrafilters},
+ pdfsubject={Small errors, singular cardinals and relative cofinality of maximal ideals.}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.0pt plus 1pt minus 1pt}
+\linespread{1.13}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{slate}%
+  DotCSV\hfill Uniform ultrafilters\quad/\quad Manuscript for review}%
+  \def\@oddfoot{\hfill\small\sffamily\color{slate}\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[1]{\section*{\sffamily\large\color{pine}#1}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\non}{\operatorname{non}}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\smallinc}{\subseteq^*}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE
+Exact and almost character\\[3pt]of uniform ultrafilters\par}
+{\sffamily\color{slate}DotCSV\quad\textbar\quad 20 December 2026\par}
+
+\textbf{Abstract.}
+Let \(D\) be a uniform ultrafilter on an infinite set \(S\).
+We prove in ZFC that allowing errors of cardinality less than \(|S|\)
+does not change the minimum size of a base for \(D\).
+This answers Gitik's Question~4 on the character of uniform ultrafilters
+at singular cardinals. The proof uses a partition on which small
+colorings have a full color class in some cell. As a consequence we
+compute the cofinality of a maximal ideal relative to each ideal of
+sets of size below a fixed cardinal. The character theorem and the
+relative cofinality formula are formalized in Lean~4.
+
+\sect{1\quad The two characters}
+
+Write \(\mu=|S|\). Uniformity means that every member of \(D\) has
+cardinality \(\mu\). For \(B,A\subseteq S\), write \(B\smallinc A\)
+if \(|B\setminus A|<\mu\). A family \(\BB\subseteq D\) is an
+\emph{almost base} if for each \(A\in D\) there is a \(B\in\BB\)
+with \(B\smallinc A\). An \emph{exact base} requires \(B\subseteq A\).
+Write \(\chi^*(D)\) and \(\chi(D)\) for the respective minima of
+\(|\BB|\).
+
+\textbf{Theorem 1.} \emph{For every infinite \(\mu\) and every uniform
+ultrafilter \(D\) on a set of cardinality \(\mu\),}
+\[
+                   \chi^*(D)=\chi(D).
+\]
+
+The singular case is the issue in \cite[pp.~1, 5--6, Question~4]{G}.
+There \(\mu\) is a strong limit singular cardinal with
+\(2^\mu>\mu^+\). The theorem needs neither restriction. The notation
+for almost inclusion varies. For example, \cite[p.~6]{BD}
+and \cite[p.~1, note~1]{B} use bounded differences.
+After identifying \(S\) with the initial ordinal \(\mu\), bounded
+errors can be removed by intersecting with tails. At a singular
+cardinal, a set of cardinality less than \(\mu\) can meet every tail.
+
+Indeed, fix a cofinal \(E\subseteq\mu\) of size \(\cf(\mu)<\mu\).
+Adjoining \(E\) to every member of a minimum almost base still gives
+a minimum almost base. No tail of any resulting member is contained
+in \(\mu\setminus E\in D\). We will construct a replacement family.
+
+\newpage
+\sect{2\quad A partition for small colorings}
+
+Call \(D\) \emph{regular} if there are \(X_\xi\in D\), \(\xi<\mu\),
+such that each \(x\in S\) lies in only finitely many \(X_\xi\).
+The word regular applied to a cardinal retains its usual meaning.
+
+\textbf{Lemma 2.} \emph{Suppose \(\mu\) is uncountable and \(D\) is
+not regular. Given any infinite cardinal \(\tau<\mu\), there is a
+partition \(\PP\) of \(S\) into fewer than \(\mu\) nonempty cells with
+the following property. For every \(X\in D\) and every
+\(g:X\to\tau\), there exist \(C\in\PP\) and \(i<\tau\) such that}
+\[
+                 |C\cap g^{-1}\{i\}|=|C|.                 \tag{1}
+\]
+
+\emph{Proof.}
+Suppose that every such partition fails. Start with
+\(\PP_0=\{S\}\). At stage \(\alpha<\mu\) choose witnesses
+\(X_\alpha\in D\) and \(g_\alpha:X_\alpha\to\tau\) to failure
+for \(\PP_\alpha\). Split each \(C\in\PP_\alpha\) into the nonempty
+members of the list
+\[
+         C\setminus X_\alpha,\qquad
+         C\cap g_\alpha^{-1}\{i\}\quad(i<\tau).
+\]
+The first piece is the default choice. All the other pieces have
+cardinality strictly less than \(|C|\). This gives \(\PP_{\alpha+1}\).
+At a limit, two points belong to the same cell exactly when they
+belonged to the same cell at every preceding stage.
+
+We check by induction that the construction can continue.
+Fix \(\beta<\mu\) at which the partition has just been formed.
+For each \(x\in S\), its cell size is nonincreasing through stage
+\(\beta\), and drops strictly from \(\alpha\) to \(\alpha+1\) whenever
+\(\alpha<\beta\) and \(x\in X_\alpha\). Thus
+\[
+       \{(\alpha,g_\alpha(x)):\alpha<\beta,\ x\in X_\alpha\}
+\]
+is finite. Otherwise the first \(\omega\) such stages would give an
+infinite strictly decreasing sequence of cardinals.
+
+This finite record determines the cell of \(x\) at stage \(\beta\).
+Equality of records gives equality of cells by induction, since an
+omitted stage selects the unique default piece and limit stages use the
+common refinement. Consequently
+\[
+         |\PP_\beta|\le\max(\aleph_0,|\beta|,\tau)<\mu .
+\]
+The argument does not require \(\mu\) to be regular. Completing \(\mu\)
+stages produces a point-finite family \((X_\alpha)_{\alpha<\mu}\)
+by the same descent, a contradiction.\done
+
+The finite record argument is inspired by Wu's descent using
+regressive maps at \(\aleph_\omega\) \cite[Lemma~1]{W}.
+Here the decreasing quantities are sizes of cells. The palette
+\(\tau\) stays fixed during each run of the construction.
+
+\newpage
+\sect{3\quad Removing the errors}
+
+\emph{Proof of Theorem~1.}
+We recall the splitting argument of \cite[Claim~1.2]{GS}.
+If an almost base had size at most \(\mu\), list its members in
+\(\mu\) steps with \(\mu\) repetitions of each member. At each step
+choose two fresh points of the listed set. Fewer than \(\mu\) points
+have been used so far. Put the first points on one side of a partition
+of \(S\), the second points on the other, and distribute the remaining
+points arbitrarily. Every listed set has \(\mu\) points on each side.
+One side belongs to \(D\), contradicting almost refinement. Hence
+\(\chi^*(D)>\mu\).
+
+Fix an almost base \(\BB\) of minimum size. It suffices to find
+\(\HH\subseteq D\) of size at most \(|\BB|\) such that every
+\(E\subseteq S\) of size less than \(\mu\) is disjoint from some
+\(H\in\HH\). Indeed, given \(A\in D\), take \(B_0\in\BB\) with
+\(B_0\smallinc A\). Choose \(H\) disjoint from \(B_0\setminus A\).
+Then \(B_0\cap H\subseteq A\). All intersections of this form provide
+the required exact base.
+
+For regular \(\mu\) use tails in a well-order of type \(\mu\).
+For regular \(D\) use the witnessing family, since fewer than \(\mu\)
+points meet fewer than \(\mu\) of its members. Assume now that
+\(\mu\) is singular and \(D\) is not regular.
+
+For each infinite \(\tau<\mu\) fix a partition \(\PP_\tau\) from
+Lemma~2. Well-order each cell in its initial cardinal order type.
+Write \(L_\tau(x)\) for the strict predecessors of \(x\) in its cell.
+For \(B\in\BB\) and infinite cardinals \(\tau,\sigma<\mu\) put
+\[
+        H(\tau,B,\sigma)
+        =\{x\in B:|B\cap L_\tau(x)|\ge\sigma\}.
+\]
+Only the first \(\sigma\) points of \(B\) in each cell can be removed.
+Thus at most \(|\PP_\tau|\cdot\sigma<\mu\) points are lost. Uniformity
+gives \(H(\tau,B,\sigma)\in D\). There are at most
+\(\mu^2\cdot|\BB|=|\BB|\) choices.
+
+Take \(E\subseteq S\) with \(|E|\le\tau\). We claim that
+\(Z=\bigcup_{e\in E}L_\tau(e)\) is outside \(D\).
+Otherwise color each \(x\in Z\) by a witness \(e\in E\) with
+\(x\in L_\tau(e)\), using distinct colors for distinct witnesses.
+In its cell each nonempty color class is contained in one proper
+initial segment, contrary to (1).
+
+Choose \(B\in\BB\) with \(B\smallinc S\setminus Z\).
+Since \(\mu\) is a limit cardinal, choose an infinite
+\(\sigma<\mu\) with \(|B\cap Z|<\sigma\). All predecessors of
+each \(e\in E\) lie in \(Z\). Thus \(H(\tau,B,\sigma)\) misses \(E\).
+This proves the required bound on \(\chi(D)\). The other inequality
+holds by definition.\done
+
+\newpage
+\sect{4\quad Relative cofinality of maximal ideals}
+
+For a maximal proper ideal \(\JJ\) on \(X\) that contains all finite
+subsets of \(X\), let \(\nu=\non(\JJ)=\min\{|A|:A\subseteq X,\ A\notin\JJ\}\).
+For an infinite cardinal \(\kappa\), write
+\(\cof^{[X]^{<\kappa}}(\JJ)\) for the least size of a family
+\(\FF\subseteq\JJ\) such that for every \(Y\in\JJ\) some \(F\in\FF\)
+satisfies \(|Y\setminus F|<\kappa\). Write \(\cof(\JJ)\) for the
+ordinary cofinality under inclusion.
+
+\textbf{Corollary 3.} \emph{For any such maximal ideal,}
+\[
+ \cof^{[X]^{<\kappa}}(\JJ)=
+ \begin{cases}
+      \cof(\JJ),& \aleph_0\le\kappa\le\nu,\\[2pt]
+      1,& \nu<\kappa .
+ \end{cases}
+\]
+
+\emph{Proof.}
+Take \(A\notin\JJ\) of size \(\nu\).
+The second line follows from the single member \(X\setminus A\in\JJ\).
+In the first case the dual ultrafilter \(D\) on \(X\) restricts to
+a uniform ultrafilter \(U\) on \(A\) by minimality of \(\nu\).
+
+Take a family \(\FF\) witnessing the relative cofinality. The sets
+\(A\setminus F\), \(F\in\FF\), belong to \(U\). For \(T\in U\) we
+have \(X\setminus T\in\JJ\). Choosing \(F\) for \(X\setminus T\) gives
+\[
+     |(A\setminus F)\setminus T|
+     \le |(X\setminus T)\setminus F| < \kappa\le\nu.
+\]
+Theorem~1 gives an exact base for \(U\) of size at most \(|\FF|\).
+This is also an exact base for \(D\), since \(A\in D\).
+Taking complements in \(X\) gives an ordinary cofinal family in
+\(\JJ\) of size at most \(|\FF|\). The reverse bound is immediate.\done
+
+Marton and Repický \cite[Lemma~6.1 and Proposition~6.4]{MR} prove
+the second line for \(\kappa\le |X|\) and the first assuming
+\(\nu^{<\kappa}<\cof(\JJ)\). For \(\kappa>|X|\) the second line is immediate from our definition. For singular strong limit \(\nu=\kappa\)
+this assumption cannot hold. Indeed, a subset of \(\nu\) is determined
+by its restrictions to \(\cf(\nu)\) cofinal initial segments.
+There are fewer than \(\nu\) choices at each step, so
+\(\nu^{<\nu}=2^\nu\). On the other hand \(\cof(\JJ)\le 2^\nu\)
+by using all members of \(U\) as a base.
+
+The threshold also explains why uniformity matters in Theorem~1.
+A nonprincipal ultrafilter containing a small set has an almost base
+of size one, while a one-member exact base would imply principality.
+
+\newpage
+\sect{5\quad Scope and verification}
+
+For any fixed class of uniform ultrafilters, Theorem~1 gives equality
+of the spectra of the two characters, and hence equality of the minima
+when the class is nonempty. This applies to the usual ultrafilter
+number and to the strongly uniform class of \cite[Definition~2.1]{G2}.
+For ultrafilters on the initial ordinal \(\mu\) the character obtained
+by allowing bounded errors lies between the two equal cardinals.
+
+The argument compares two measurements of each ultrafilter. It gives
+no upper bound of \(\mu^+\) on either measurement. In particular it
+does not establish the unqualified negative partition relation at
+\(\aleph_{\omega+1}\) in
+\href{https://www.erdosproblems.com/1168}{Erdős problem~1168},
+which motivated the investigation.
+
+\textbf{Formal proof.}
+The accompanying Lean~4 development uses arbitrary types in an
+arbitrary universe. The key results are
+\textsf{stable\_partition}, \textsf{exact\_of\_almost},
+\textsf{character\_eq\_almostCharacter} and
+\textsf{Ideals.dichotomy} in the namespace \textsf{FilterCharacter}.
+The first represents partial colorings by functions into an option
+type, with the absent value for the default piece. The audit module
+also states base replacement and equality with the definitions expanded.
+No external result on ultrafilters is assumed in the formal proof.
+
+\textbf{Contributions.}
+DotCSV initiated the project and provided the computing resources.
+OpenAI Codex developed the argument, prepared the manuscript and wrote
+the formal proofs. This draft is offered for independent review.
+
+\begingroup
+\small
+\renewcommand{\refname}{\sffamily\large\color{pine}References}
+\begin{thebibliography}{MR}
+\setlength{\itemsep}{3pt}
+\bibitem[B]{B} T. Benhamou.
+\href{https://arxiv.org/pdf/2410.06275v2}{On ultrapowers and cohesive ultrafilters}.
+arXiv:2410.06275v2.
+\bibitem[BD]{BD} T. Benhamou and N. Dobrinen.
+\href{https://arxiv.org/pdf/2304.07214v2}{Cofinal types of ultrafilters over measurable cardinals}.
+arXiv:2304.07214v2.
+\bibitem[GS]{GS} S. Garti and S. Shelah.
+\href{https://arxiv.org/pdf/1201.1713v2}{The ultrafilter number for singular cardinals}.
+\emph{Acta Math. Hungar.} \textbf{137} (2012), 296--301.
+\bibitem[G]{G} M. Gitik.
+\href{https://www.math.tau.ac.il/~gitik/str-spectrum2.pdf}{On spectrum of strongly uniform ultrafilters over a singular cardinal}.
+Manuscript, 18 February 2019.
+\bibitem[G2]{G2} M. Gitik.
+\href{https://www.math.tau.ac.il/~gitik/more-ufn.pdf}{More on uniform ultrafilters over a singular cardinal}.
+Manuscript, 7 February 2019.
+\bibitem[MR]{MR} A. Marton and M. Repický.
+\href{https://arxiv.org/pdf/2502.08506}{Relative cofinality of ideals}.
+arXiv:2502.08506v1.
+\bibitem[W]{W} F. Wu.
+\href{https://arxiv.org/pdf/2611.17643}{A large ultrafilter number at \(\aleph_\omega\)}.
+arXiv:2611.17643v1.
+\end{thebibliography}
+\endgroup
+\end{document}

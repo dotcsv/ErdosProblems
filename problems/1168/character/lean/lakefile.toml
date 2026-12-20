@@ -1,0 +1,17 @@
+name = "filtercharacter"
+defaultTargets = ["CharTheorem", "CharAudit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "CharTheorem"
+roots = [
+  "CharBase", "CharPartition", "CharLower", "CharTrim", "CharTheorem",
+  "CharIdeals"
+]
+
+[[lean_lib]]
+name = "CharAudit"

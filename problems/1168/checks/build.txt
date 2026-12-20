@@ -1,0 +1,36 @@
+✔ [2124/2145] Built Base1168 (1.0s)
+✔ [2126/2145] Built Pairs1168 (659ms)
+✔ [2128/2145] Built Floors1168 (755ms)
+✔ [2130/2145] Built Growth1168 (797ms)
+✔ [2132/2145] Built Projection1168 (830ms)
+✔ [2134/2145] Built Triples1168 (578ms)
+✔ [2136/2145] Built Heavy1168 (566ms)
+✔ [2138/2145] Built Split1168 (500ms)
+✔ [2140/2145] Built Criterion1168 (486ms)
+ℹ [2143/2145] Built Audit1168 (453ms)
+info: Audit1168.lean:41:0: 'Erdos1168.erdos_1168_of_low_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit1168.lean:42:0: 'Erdos1168.symmetric_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit1168.lean:43:0: 'Erdos1168.conditional_1168' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2145 jobs).
+'Erdos1168.erdos_1168_of_low_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1168.symmetric_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1168.conditional_1168' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1168.erdos_1168_of_low_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1168.symmetric_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1168.conditional_1168' depends on axioms: [propext, Classical.choice, Quot.sound]
+'External.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Audit1168 with --fresh
+SHA256 5c1509be94d22fa5dac611cfaa40ba458e7ac127588d04961ccbcbee48c5ac60
+Axioms Classical.choice Quot.sound propext
+All requested theorems found
+Erdos1168.conditional_1168
+Erdos1168.countable_patterns
+Erdos1168.cover_of_lowCharacter
+Erdos1168.covers_of_irregular
+Erdos1168.covers_of_power
+Erdos1168.dom_of_regular
+Erdos1168.erdos_1168_of_low_character
+Erdos1168.ground_power_of_smallDom
+Erdos1168.negative_of_cover
+Erdos1168.power_of_smallDom
+Erdos1168.symmetric_witness

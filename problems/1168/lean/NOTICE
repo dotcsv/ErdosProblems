@@ -1,0 +1,11 @@
+Erdős 1168, conditional result. DotCSV project.
+This proof uses the definition of CardinalCountableColorRamsey
+from FormalConjecturesForMathlib/SetTheory/Ordinal/PartitionRelation.lean
+at the revision below. Copyright 2026 The Formal Conjectures Authors,
+Apache License 2.0. Base1168.lean uses the definition in a standalone
+Mathlib project and supplies the universe binder explicitly.
+The accompanying LICENSE reproduces Apache License 2.0.
+The conclusion is that of FormalConjectures/ErdosProblems/1168.lean.
+This development adds the explicit hypothesis LowCharacter.
+No proof term is imported from Formal Conjectures.
+https://github.com/google-deepmind/formal-conjectures/tree/e93ae72c224b7bcab07254724846a14fb5a1ee9e

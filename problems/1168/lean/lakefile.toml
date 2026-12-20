@@ -1,0 +1,17 @@
+name = "erdos1168"
+defaultTargets = ["Criterion1168", "Audit1168"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Criterion1168"
+roots = [
+  "Base1168", "Pairs1168", "Triples1168", "Floors1168", "Heavy1168",
+  "Projection1168", "Growth1168", "Split1168", "Criterion1168"
+]
+
+[[lean_lib]]
+name = "Audit1168"
