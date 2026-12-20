@@ -9,6 +9,8 @@ Si el tamaño de la red es $\aleph_{\omega+1}$, ¿se puede hacer usando los axio
 
 **El problema general sigue abierto en nuestro trabajo.** Lo que hemos obtenido son dos condiciones que permiten construir la red y respuestas a dos preguntas relacionadas. Las tres piezas tienen alcances distintos.
 
+El 20 de diciembre de 2026 [Erdős Problem a Day](https://erdosproblemaday.com/problem/1168) confirmó la entrada en cola del [envío parcial](https://github.com/dotcsv/ErdosProblems/tree/e55e35675b7fb6daad933ed3481658705c70502a/problems/1168) con referencia **6dts3p**. En ese momento aún no había dictamen público.
+
 ## 1. Cuándo sabemos construir la red
 
 Llamemos $\mu$ a $\aleph_\omega$, el límite de la sucesión $\aleph_0,\aleph_1,\aleph_2,\ldots$ El tamaño de la red es el cardinal siguiente, $\mu^+$. Ya se conocía una construcción si el número de subconjuntos de $\mu$ es exactamente $\mu^+$.
