@@ -18,7 +18,7 @@ The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submiss
 
 | Problem | Reviews | Current position |
 |---|---|---|
-| [#919 · When colours run out](problems/919/) | — | Full affirmative answer to the ℵ₁ question in ZFC. Checked locally in Lean. Specialist review pending. |
+| [#919 · When colours run out](problems/919/) | [⏳ Submitted](https://erdosproblemaday.com/problem/919) | Full affirmative answer to the ℵ₁ question in ZFC. Checked locally in Lean. Specialist review pending. |
 | [#839 · Consecutive sums](problems/839/) | 🟢 2 | Two bounds verified. Neither settles whether lower natural density or logarithmic density must vanish. |
 | [#1170 · Two colours and infinite orders](problems/1170/) | 🟢 1 🟡 1 | Proposed full negative answer. Lean checks the colouring argument. Specialist review is pending. |
 | [#25 · Delayed congruences](problems/25/) | ⚪ 4 | Four restricted cases checked locally in Lean. The general question remains open in this work. |
