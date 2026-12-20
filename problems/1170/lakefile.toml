@@ -1,0 +1,14 @@
+name = "erdos1170"
+defaultTargets = ["Solution", "Challenge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Basics1170", "Interfaces1170", "Scheme1170", "Words1170", "Order1170", "Colour1170", "Solution"]
+
+[[lean_lib]]
+name = "Challenge"

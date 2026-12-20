@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos1170.witness_1170"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

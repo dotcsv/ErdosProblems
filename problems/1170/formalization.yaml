@@ -1,0 +1,78 @@
+version: "v0.4"
+project:
+  name: "A negative partition relation at ω₂ for Erdős problem 1170"
+  description: >-
+    Write δ = ω₁ · ω₁ + ω · ω using ordinal arithmetic. We prove δ < ω₂ and
+    construct a two-colouring of unordered pairs from ω₂ with no homogeneous
+    subset of order type δ. Thus the positive partition relations cannot
+    hold simultaneously for all smaller ordinals. Under CH the construction
+    uses coherent finite words and parity tests. When CH fails it uses a
+    comparison of real numbers. Lean checks this obstruction in its ambient
+    universe. The manuscript separately explains the argument in ZFC.
+  authors: ["DotCSV"]
+  responsible_maintainers: ["DotCSV"]
+  license: MIT
+sources:
+  - title: "A negative partition relation at the second uncountable cardinal"
+    authors: ["DotCSV"]
+    id: "https://github.com/dotcsv/ErdosProblems/blob/dcc6c1990afdccfd7a7821337142e60a53f01f01/problems/1170/proof/solution/paper.pdf"
+    type: paper
+    location: "Theorem 1, unconditional partition obstruction"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Companion manuscript produced with OpenAI Codex. The paper and Lean proof were developed together."
+  - title: "Erdős problem 1170"
+    id: "https://www.erdosproblems.com/1170"
+    type: other
+    contributors:
+      - name: Paul Erdős
+        role: problem-proposer
+      - name: András Hajnal
+        role: problem-proposer
+    relationship: background
+    author_endorsement: n/a
+related_formalizations:
+  - id: "https://github.com/dotcsv/ErdosProblems/tree/dcc6c1990afdccfd7a7821337142e60a53f01f01/problems/1170/proof/lean"
+    relationship: adapts
+    note: "Modular port of the original Lean 4.32 proof restricted to the principal obstruction and its dependencies."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/4215"
+    relationship: other
+    note: "Related graph formulation of the question. The registered statement uses unordered pairs directly."
+  - id: "https://github.com/pw/erdosproblemaday-verification/tree/main/1170/dotcsv-negative-relation-lean-checked"
+    relationship: other
+    note: "Independent replay and statement comparison by Erdős Problem a Day on the original development."
+classification:
+  arxiv: [math.LO, math.CO]
+  msc2020: [03E02]
+status:
+  scope: "The unconditional combinatorial obstruction in Theorem 1. The Challenge contains one deliberate placeholder. The proved Solution imports no Challenge."
+  sorry_count: 1
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: Erdos1170.witness_1170
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: "Mathematical research, proof construction, manuscript drafting, Lean implementation, separate critical reviews and port to the module system."
+  notes: "DotCSV directed the project and maintains the code. AI agents performed the substantive mathematical development and formalization."
+fidelity:
+  divergences: >-
+    The statement quantifies over all two-element finsets and uses the inherited
+    order type. It does not encode derivability or consistency in first-order ZFC.
+    It makes no minimality claim for δ. The stronger CH conclusion and the separate
+    countably coloured product result are outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex", "Erdős Problem a Day (two Claude Opus 5.5 readers of the manuscript)"]
+  notes: >-
+    The original proof was separately replayed by Erdős Problem a Day.
+    See https://erdosproblemaday.com/submission/czza6n for its scope.
+    No specialist peer review or determination of priority is claimed.
