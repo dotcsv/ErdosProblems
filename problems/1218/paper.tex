@@ -1,0 +1,616 @@
+% Compile with Tectonic or run XeLaTeX twice. No external bibliography is needed.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{pine}{HTML}{005D54}
+\definecolor{ink}{HTML}{132D3D}
+\definecolor{slate}{HTML}{425E6D}
+\hypersetup{urlcolor=pine,linkcolor=pine,citecolor=pine,pdfauthor={DotCSV},
+ pdftitle={Walks and a partition problem at singular cardinals},
+ pdfsubject={Conditional results on Erdos Problem 1218.}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.0pt plus 1pt minus 1pt}
+\linespread{1.08}
+\setlength{\emergencystretch}{1.8em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{slate}%
+  DotCSV\hfill Erdős 1218\quad/\quad Manuscript for review}%
+  \def\@oddfoot{\hfill\small\sffamily\color{slate}\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+
+\newcommand{\sect}[1]{\section*{\sffamily\large\color{pine}#1}}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\negarr}{\lambda^+\nrightarrow(\lambda,(4)_\theta)^3}
+\newcommand{\mk}[1]{\textbf{\color{pine}#1.}}
+
+
+\newcommand{\acc}{\operatorname{acc}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Seq}{\vec C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\TT}{\mathcal P}
+\newcommand{\st}{\subseteq}
+\begin{document}
+{\sffamily\bfseries\color{ink}\LARGE
+Walks and a partition problem\\[3pt]at singular cardinals\par}
+{\sffamily\color{slate}DotCSV\quad\textbar\quad 20 December 2026\par}
+
+\textbf{Abstract.}
+Let \(\mu\) be singular, \(\theta=\cf\mu\), \(\kappa=\mu^+\), and
+\(\lambda\) singular of cofinality \(\kappa\). We prove
+\(\negarr\) from \(2^\mu=\kappa\) and \(\square_{\lambda,\mu}\).
+An indexed square sequence also suffices. The construction uses two
+tests on the ranks of minimal walks. A hypothetical large zero set
+requires many different restrictions of the ranks to an initial
+segment. Coherence of club traces gives a repeated restriction.
+We isolate a local hypothesis sufficient for the construction and
+show that at a strong limit it implies weak square. The case
+\(\mu=\aleph_\omega\), \(\lambda=\aleph_{\omega_{\omega+1}}\)
+gives a conditional answer to Erdős problem 1218. By a theorem of
+Sargsyan, a counterexample under GCH would imply the existence of
+a non-tame mouse. The question under GCH alone remains open here.
+
+\sect{1\quad The question}
+
+All cardinals are identified with their initial ordinals. A witness to
+\[
+                  \negarr                                            \tag{1}
+\]
+colors the unordered triples of \(\lambda^+\) in \(\theta\) colors.
+Every set of size \(\lambda\) contains a triple whose color is different
+from zero. For each individual nonzero color there is no four-element
+set with all four triples of that color. We refer to nonzero colors as
+positive. Disjoint tags on finitely many or at most \(\theta\) many
+copies of the positive palette are allowed since \(\theta\) is infinite.
+
+Erdős, Hajnal and Rado \cite[Problem 2, p.~131]{EHR} proposed a
+negative answer to a question about the corresponding positive
+relation. The first case in their problem and in Erdős and Hajnal
+\cite[Problem 1, p.~20]{EH} has
+\(\mu=\aleph_\omega\) and \(\lambda=\aleph_{\omega_{\omega+1}}\),
+under GCH. Here \(\theta=\aleph_0\) and
+\(\cf\lambda=\aleph_{\omega+1}\).
+We use the first target \(\lambda\) in (1). Replacing it by the
+larger \(\lambda^+\) would weaken the assertion.
+Theorem 14 of \cite{EHR} gives the negative relation in this case with
+\(\mu\) positive colors. Corollary 8 there allows countably many positive
+colors with one additional color for which only an infinite homogeneous
+set is forbidden.
+
+\mk{Theorem 1} Let \(\mu,\theta,\kappa,\lambda\) be as in the abstract
+and suppose \(2^\mu=\kappa\). Either \(\square_{\lambda,\mu}\) or
+\(\square^{\mathrm{ind}}_{\lambda,\kappa}\) in the sense of
+\cite[Definitions 1.3 and 2.1]{LH} implies (1).
+
+We prove a local version in \S4, using a condition on traces that
+we specify in \S3. Section 5 explains the limitation of this method.
+In the proofs of the partition relations we need no strong limit
+hypothesis on \(\lambda\).
+
+\sect{2\quad A pair coloring and two tests}
+
+\mk{Lemma 2} If \(2^\mu=\kappa\), there is a symmetric
+\(e:\kappa\times\kappa\to\theta\), zero on the diagonal and with no
+positive monochromatic triangle, such that
+\[
+ \forall A\in[\kappa]^\mu\quad\exists t_A<\kappa\quad
+ \forall b\in(t_A,\kappa)\quad\exists a\in A\quad e(a,b)>0 . \tag{2}
+\]
+In particular there is no zero set of size \(\kappa\).
+
+\emph{Proof.} We adapt the construction in the proof of
+\cite[Theorem 10, pp.~117--118]{EHR}. The printed statement there
+assumes uncountable cofinality, but see also \cite[p.~133, Case 1b]{EHR}
+and \cite[p.~21]{EH}. We give a transversal proof following \cite{SQ}
+which works also for \(\theta=\aleph_0\).
+
+Suppose \(\nu\) is infinite, each point \(v\) of a set has a set
+\(B(v)\) of at most \(\nu\) points, and we are given at most \(\nu\)
+subsets, each of size greater than \(\nu^+\). We can choose one point
+from each so that for distinct chosen points \(u,v\) we have
+\(u\notin B(v)\). At each of \(\nu^{++}\) stages take a sample of one
+point per set, avoiding all earlier samples and their images under
+\(B\) (the union of the \(B(v)\)'s). At most \(\nu^+\) points are
+excluded. The samples are disjoint. Each new sample has an image
+meeting at most \(\nu\) earlier samples. Greedily color the stages in
+\(\nu^+\) colors to separate such pairs. Some color occurs
+\(\nu^{++}\) times. Assign a different stage of that color to each
+set and use its sampled point. The construction and the stage colors
+give the two directions of avoidance.
+
+List \([\kappa]^\mu\) as \((A_\xi:\xi<\kappa)\), using
+\(\kappa^\mu=\kappa\). Take infinite cardinals
+\((\nu_j:j<\theta)\) increasing to \(\mu\). At stage \(b<\kappa\)
+distribute the indices \(\xi<b\) with \(A_\xi\st b\) among the
+\(j<\theta\), at most \(\nu_j\) per part. For each part choose a
+transversal \(R_j(b)\) as above with \(B(v)=R_j(v)\) for \(v<b\).
+The sets have size \(\mu>\nu_j^+\). The transversals have size at most
+\(\nu_j\) and may be empty. For \(a<b\) use the positive color
+\(j+1\) of the least \(j\) with \(a\in R_j(b)\), or zero if there is none.
+A triangle in color \(j+1\) would violate avoidance by the transversal
+at its greatest vertex. For \(A_\xi\) take the threshold
+\(\max(\xi,\sup A_\xi)\). A zero set of size \(\kappa\) would have
+a subset of size \(\mu\) and a member above its threshold.\done
+
+Set \(L=\lambda^+\). For any \(q:[L]^2\to\kappa\), writing
+\(q(x,z)\) with \(x<z\), consider the two tests from
+\cite[\S1]{SL} on \(x<y<z\),
+\[
+           e(q(x,y),q(x,z)),\qquad e(q(x,z),q(y,z)).                 \tag{3}
+\]
+Use the first positive value and tag it by the test that supplied
+it. If both vanish, assign zero. In a putative positive monochromatic
+four-set, take the three faces containing the least point for the first
+test, or the greatest point for the second test. They give a positive
+monochromatic triangle in \(e\). The zero diagonal rules out coincidences
+among its vertices.
+
+We spell out the resulting restriction from \cite[\S\S2,4]{SL}. Call a set
+independent for \(e\) if \(e\) vanishes on its square.
+
+\mk{Lemma 3} Let \(e\) be as in Lemma 2. Suppose for each \(i<\kappa\) there is a cardinal
+\(r_i<\lambda\) such that
+\[
+              |\{x<z:q(x,z)\le i\}|\le r_i\quad(z<L).             \tag{4}
+\]
+If \(H\st L\) has size \(\lambda\) and both tests vanish on its triples,
+then \(H\) has order type \(\lambda\).
+Fix an increasing cofinal sequence \(J\st H\) of type \(\kappa\).
+There are increasing cofinal \(x_i\in H\), \(i<\kappa\), such that
+\[
+ F_i=\{q(x_i,z):z\in J,\ x_i<z\},\qquad
+                \sup F_i<\min F_j\quad (i<j).
+\]
+For any \(I\in[\kappa]^\mu\), the vector
+\((q(x_i,z):i\in I)\) cannot be constant on an unbounded part of
+\(J\) above all these rows.
+
+\emph{Proof.} The second test makes the range on \(H\cap z\)
+of each column \(z\in H\) independent. It is bounded in \(\kappa\),
+so by (4) each proper initial segment has size less than \(\lambda\).
+This gives the order type. For any row the first test makes its
+values in later columns independent, hence bounded. Given \(i<\kappa\),
+at most \(\kappa r_i<\lambda\) rows take a value at most \(i\) in
+any column of \(J\). At each step of the recursion, bound the previous
+row ranges using regularity of \(\kappa\), exclude these small values,
+and go beyond the previous rows and the current point of \(J\).
+
+A repeated vector as in the statement has a range \(A\) of \(\mu\)
+distinct values by separation. Choose a later row with minimum
+greater than \(t_A\) from (2). A column repeating the vector above
+this later row now contradicts the second test.\done
+
+\sect{3\quad A condition on traces}
+
+For \(\alpha\) a limit ordinal a club is a closed unbounded subset
+of \(\alpha\). We write \(\acc C\) for the nonzero limit points below
+the ambient ordinal. A set is stationary if it meets every club.
+Fix increasing infinite cardinals \(m_i\), \(i<\kappa\), cofinal in
+\(\lambda\), with \(m_0\ge\kappa\).
+Write \(M_\alpha=\sup_{i<\alpha}m_i\) at nonzero limits \(\alpha<\kappa\).
+
+A sequence \(\Seq\) has a club \(C_t\) of order type at most \(\lambda\)
+at each nonzero limit \(t<L\), and \(C_{s+1}=\{s\}\).
+For a nonzero limit \(\delta<\xi\le L\) and \(\tau<\lambda\), let
+\[
+ \Tr_{\tau}(\delta,\xi;\Seq)
+   =\{C_t\cap\delta:\delta<t<\xi,\
+               \delta\in\acc C_t,\ |C_t\cap\delta|\le\tau\}.
+\]
+Two traces at \(\delta\) are equivalent if they agree above some
+ordinal less than \(\delta\). We count their equivalence classes.
+
+For every \(\xi\in(\lambda,L)\) of cofinality \(\kappa\) fix a
+continuous strictly increasing cofinal \(u_\xi:\kappa\to(\lambda,\xi)\).
+Two such enumerations agree on a club. Indeed, for each index choose
+a larger one at which each sequence has overtaken the other sequence's
+earlier value. Take nonzero limits closed under these choices.
+
+\mk{Condition (T)} There are sequences \(\Seq^j\), \(j<\theta\), as
+above, such that for each such \(\xi\) some \(j<\theta\) works at
+stationarily many nonzero limits \(\alpha<\kappa\) in the following sense,
+\[
+ \Tr_{M_\alpha}(u_\xi(\alpha),\xi;\Seq^j)
+                   \text{ has at most }\mu\text{ classes}.           \tag{5}
+\]
+We may repeat a sequence. Thus a single sequence suffices if it works
+for every \(\xi\).
+
+\mk{Lemma 4} Each square assumption in Theorem 1 implies (T).
+
+\emph{Proof.} In a \(\square_{\lambda,\mu}\)-sequence, at each limit
+there are at most \(\mu\) clubs, each of order type at most \(\lambda\).
+At every proper limit point of any chosen club, the trace is one of
+the clubs there. Choose one club per limit. Even before passing to
+equivalence classes the bound in (5) holds.
+
+For indexed square we use the following features of
+\cite[Definition 2.1]{LH}. At every limit \(t\) the clubs \(C_{t,i}\)
+for \(i(t)\le i<\kappa\) increase by inclusion and have order type at most
+\(\lambda\). For \(\delta\in\acc C_{t,i}\) we have \(i(\delta)\le i\)
+and \(C_{t,i}\cap\delta=C_{\delta,i}\). Every smaller nonzero limit
+is in \(\acc C_{t,i}\) for some \(i\). Choose one available club at
+each \(t\). For \(\delta>\lambda\) limit, the union of its indexed
+clubs has size \(\lambda\) since it contains all smaller nonzero limits.
+For any \(\tau<\lambda\), the indices with
+\(|C_{\delta,i}|\le\tau\) are bounded in \(\kappa\), by monotonicity
+and \(\kappa\cdot\tau<\lambda\). There are at most \(\mu\) such indices.
+Coherence again gives (5).\done
+
+\sect{4\quad Restricting a minimal walk}
+
+\mk{Theorem 5} Assume \(2^\mu=\kappa\) and (T). Then (1) holds.
+
+\emph{Proof.} Work first with one sequence \(\Seq\).
+For a cardinal \(\sigma<\lambda\) let
+\(a(\sigma)=\min\{i<\kappa:\sigma\le m_i\}\).
+For \(x<t<L\), put \(p_t(x)=a(|C_t\cap x|)\). This is defined since
+the intersection is a proper initial segment of a set of order type
+at most \(\lambda\).
+
+For \(x<z\), the minimal walk starts at \(z\), going from \(t>x\) to
+\(\min(C_t\setminus x)\), until reaching \(x\). It is finite by strict
+descent. Write \(W(z,x)\) for its vertices except the destination.
+Define
+\[
+                    q(x,z)=\max_{t\in W(z,x)}p_t(x).
+\]
+This is \(a(|\rho_1(x,z)|)\) for Todorčević's walk function,
+in the notation of \cite[Definition 4.11]{IR}.
+If \(q(x,z)\le i\), each step goes to a point of ordinal position
+less than \(m_i^+\) on its club, as the cardinality of the position
+is at most \(m_i\). A finite sequence of these positions determines
+the endpoint once \(z\) is given. Thus (4) holds with
+\(r_i=m_i^+<\lambda\).
+
+On the interval \((\lambda,L)\) use (3) for each of the sequences
+in (T), taking the first positive answer and tagging it also with
+the sequence index. This defines a coloring on \(L\) by transport
+along the order isomorphism. Positive monochromatic four-sets
+are still impossible. Suppose \(H\st(\lambda,L)\) is a zero set
+of size \(\lambda\).
+Lemma 3 applied to any one sequence gives \(\otp H=\lambda\).
+Consequently \(\xi=\sup H\) is below \(L\) with cofinality \(\kappa\).
+Use the sequence \(\Seq=\Seq^j\) supplied by (T) for this \(\xi\),
+and take \(q,J,(x_i),(F_i)\) from this sequence and Lemma 3.
+
+\mk{Choosing the cut} At a club of nonzero limit indices
+\(\alpha<\kappa\) we have
+\[
+ u_\xi(\alpha)=\sup_{i<\alpha}x_i,\qquad
+                  \sup F_i<\alpha\quad\text{for all }i<\alpha .
+\]
+For the first equality compare \(u_\xi\) to the continuous strictly
+increasing cofinal sequence with term \(x_\beta\) at zero and
+successors \(\beta\), and \(\sup_{i<\beta}x_i\) at nonzero limits.
+For the second,
+take closure points of \(i\mapsto\sup F_i+1\). We can also require
+that \(\alpha=\mu\cdot\gamma\) for some nonzero limit
+\(\gamma<\kappa\), by continuity and cofinality of ordinal
+multiplication on the right argument. Thus every final segment of
+\(\alpha\) has size \(\mu\). Choose such an \(\alpha\) satisfying (5).
+Set \(\delta=u_\xi(\alpha)\). Then
+\(\cf\delta=\cf\alpha<\kappa\).
+
+\mk{Stabilizing the ranks} We will find a cofinal subset of \(J\)
+above \(\delta\), an \(\eta<\delta\), a single function \(Q\)
+on \((\eta,\delta)\) and numbers \(s_z<\kappa\) for these columns
+such that
+\[
+   q(x,z)=\max\{s_z,Q(x)\} \qquad(\eta<x<\delta).                     \tag{6}
+\]
+For \(z\in J\) above \(\delta\), let \(t_z\) be the last vertex in
+\(W(z,\delta)\). At each earlier vertex \(v\) the set
+\(C_v\cap\delta\) is bounded in \(\delta\). Otherwise \(\delta\)
+would lie on the club and be the next step. Hence sufficiently near
+\(\delta\) from below all these steps and their ranks are fixed.
+Retain a cofinal set of columns in one of two cases.
+
+If \(\delta\notin\acc C_{t_z}\), the walk to \(x\) near \(\delta\)
+passes through \(\delta\). In (6) take \(s_z=q(\delta,z)\) and
+\(Q(x)=q(x,\delta)\). The individual lower bounds on \(x\) can
+be replaced by one \(\eta<\delta\) on a cofinal set of columns, since
+\(\cf\delta<\kappa=\cf J\).
+
+Suppose instead that \(\delta\in\acc C_{t_z}\).
+For all sufficiently late \(i<\alpha\), the walk from \(z\) to
+\(x_i\) passes through \(t_z\). Thus
+\[
+              |C_{t_z}\cap x_i|\le m_{q(x_i,z)}\le M_\alpha.
+\]
+Taking the union gives \(|C_{t_z}\cap\delta|\le M_\alpha\), as
+\(|\alpha|=\mu\le M_\alpha\). Since \(t_z\le z<\xi\), (5) applies.
+Keep a cofinal set of columns with equivalent traces, using
+\(\mu<\kappa\), and choose a representative \(D\).
+As before, on a cofinal set of columns there is a single
+\(\eta<\delta\) above all bounds for the earlier steps and such that
+\(C_{t_z}\cap(\eta,\delta)=D\cap(\eta,\delta)=D'\).
+
+For \(\eta<x<\delta\) the next point after \(t_z\) is now
+\(v(x)=\min(D'\setminus x)<\delta\). Put \(q(x,x)=0\) for this
+calculation. With the maximum of an empty set of ranks taken as zero,
+use
+\[
+\begin{aligned}
+ Q(x)&=\max\{a(|D'\cap x|),q(x,v(x))\},\\
+ s_z&=\max\big(\{p_v(\delta):v\in W(z,\delta),\ v\ne t_z\}
+        \cup\{a(|C_{t_z}\cap(\eta+1)|)\}\big).
+\end{aligned}
+\]
+These give (6), since a union of two sets has size at most \(m_i\)
+exactly when both do, for infinite \(m_i\). Only the part through
+\(\eta\) of the last club enters the column term.
+
+\mk{Contradiction} Fix one row \(x_i\in(\eta,\delta)\), \(i<\alpha\).
+Now \(s_z\le q(x_i,z)\) is bounded in \(\kappa\) by the boundedness
+of \(F_i\). Fix \(s_z\) on a cofinal subset of the columns. Equation
+(6) gives a repeated vector on the \(\mu\) rows beyond \(\eta\)
+and below the cut, contrary to Lemma 3. This proves Theorem 5 and,
+with Lemma 4, Theorem 1.\done
+
+\sect{5\quad How much coherence does (T) require?}
+
+\mk{Theorem 6} Suppose in addition to the cardinal parameters of
+the abstract that \(\lambda\) is a strong limit. Then (T) implies
+\(\square^*_\lambda\). This implication does not use \(2^\mu=\kappa\).
+
+Here weak square asks for a nonempty family of at most \(\lambda\)
+clubs of order type at most \(\lambda\) at every nonzero limit below
+\(L\), with closure under initial segments taken at accumulation points.
+
+\emph{Proof.} For \(j<\theta\) and a cardinal \(\tau<\lambda\), put
+\[
+ S^j_\tau=\{\delta<L:\delta\text{ is a nonzero limit and }
+          \Tr_\tau(\delta,L;\Seq^j)\text{ has at most }\mu
+          \text{ classes}\}.
+\]
+At every nonzero limit \(\delta\notin S^j_\tau\) choose \(\kappa\)
+witnesses \(t\) to inequivalent traces. For a given \(\delta\) there
+are at most \(\theta\lambda\kappa=\lambda\) witnesses as \(j,\tau\)
+vary. There is a club \(D\) in \(L\) above \(\lambda\) closed under
+these choices. Indeed, take closure points of a function sending
+\(\delta\) to a strict upper bound for the chosen witnesses there.
+
+\mk{Reflection of the small families} For \(\xi\in D\) of cofinality
+\(\kappa\), choose \(j=j(\xi)\) as in (T). Then \(S^j_\tau\cap\xi\)
+is stationary in \(\xi\) for every \(\tau<\lambda\). For all sufficiently
+large limit \(\alpha<\kappa\), \(M_\alpha\ge\tau\). At each such
+\(\alpha\) satisfying (5) we have \(u_\xi(\alpha)\in S^j_\tau\),
+since all the chosen witnesses to failure would lie below \(\xi\).
+The image of the stationary set of these \(\alpha\)'s under
+\(u_\xi\) is stationary in \(\xi\).
+
+Write \(E=\acc D\). We claim that for every \(\zeta\in E\) of
+cofinality at least \(\kappa\) some \(j\) works simultaneously for
+all \(\tau\), meaning that \(S^j_\tau\cap\zeta\) is stationary in
+\(\zeta\). It remains to consider \(\cf\zeta>\kappa\). The points
+\(\xi\in D\cap\zeta\) of cofinality \(\kappa\) are stationary there,
+by taking limits of strictly increasing sequences of length \(\kappa\)
+in any club intersected with \(D\). On a stationary subset the
+index \(j(\xi)\) is constant, since \(\theta<\cf\zeta\).
+Given a club in \(\zeta\), take such a \(\xi\) among its accumulation
+points. The previous paragraph applied to its restriction to
+\(\xi\) proves the claim.
+
+\mk{Counting projected initial segments}
+For \(\cf t>\theta\) take \(C_t=\bigcap_{j<\theta} C_t^j\), a club
+of order type at most \(\lambda\). At other limits take a club of
+order type \(\cf t\), and use singletons at successors as before.
+Let \(d:L\to E\) be the increasing continuous enumeration. Put
+\[
+ P_{t,\gamma}=\{h<\gamma:d(h)\in C_t\},\qquad
+ \TT_\gamma=\{P_{t,\gamma}:d(\gamma)<t<L\}.
+\]
+These sets need not be clubs. Restrictions from \(\gamma\) to any
+\(\beta<\gamma\) belong to \(\TT_\beta\).
+
+We prove \(|\TT_\gamma|\le\lambda\) by induction. At zero this is
+immediate. At a successor there is one more binary decision.
+At a limit of cofinality \(\nu<\kappa\) use restrictions along a
+cofinal sequence, since \(\lambda^\nu=\lambda\). Indeed every
+\(\nu\)-sequence in \(\lambda\) is bounded, and the strong limit
+assumption bounds the number of sequences for each fixed bound.
+
+Suppose \(\nu=\cf\gamma\ge\kappa\) and set \(\zeta=d(\gamma)\).
+We have \(\cf\zeta=\nu<\lambda\) by singularity of \(\lambda\).
+The bounded members of \(\TT_\gamma\) are covered by the earlier
+levels. For \(P=P_{t,\gamma}\) unbounded we have
+\(\zeta\in\acc C_t\), so \(\cf t>\theta\) by our choice at other
+ordinals. Fix \(j\) as in the claim for \(\zeta\), and count separately
+for each value of \(\tau=|C_t^j\cap\zeta|<\lambda\). This strict bound
+holds by the order type requirement. We have \(C_t\st C_t^j\).
+
+Fix a continuous strictly increasing cofinal map
+\(v:\nu\to\gamma\), independent of \(P\). Write \(\delta_i=d(v(i))\).
+At every \(\delta_i\in S^j_\tau\) fix one representative of each
+class of \(\Tr_\tau(\delta_i,L;\Seq^j)\). Let \(U\) be the union of
+all the sets so chosen, over these \(i<\nu\). Then
+\[
+                      |U|\le\nu\cdot\mu\cdot\tau<\lambda .
+\]
+There are stationarily many nonzero limit \(i<\nu\) with
+\(\delta_i\in S^j_\tau\cap\acc C_t\), since \(\acc C_t\cap\zeta\)
+is club in \(\zeta\) and \(d\circ v\) is continuous and cofinal.
+For these \(i\), the trace \(C_t^j\cap\delta_i\) agrees with one of
+our representatives from some \(\delta_{k_i}\) onwards. Take
+\(k_i<i\) with \(\delta_{k_i}\) strictly above a bound for all
+disagreements. Fodor's lemma on \(\nu\) gives a fixed \(k=k_i\)
+on a stationary subset. For any \(h\in P\setminus v(k)\) take an
+index \(i\) in this subset with \(v(i)>h\). Then \(d(h)\) lies in
+the representative at \(\delta_i\). Hence
+\[
+                        d[P\setminus v(k)]\st U.
+\]
+For fixed \(\gamma,\tau\) the set \(U\) was chosen independently
+of \(t\). Thus there are at most \(2^{|U|}<\lambda\) possible tails,
+and at most \(\lambda\) initial segments through the earlier levels.
+Allowing all \(k,\tau\) gives the desired induction bound.
+
+\mk{Coherence}
+At each nonzero limit \(\gamma\) take all the club members of
+\(\TT_\gamma\) and add one more club. At countable cofinality
+use an increasing cofinal sequence of type \(\omega\). Otherwise
+add \(P_{d(\gamma),\gamma}\), which is club by intersecting the
+two clubs \(C_{d(\gamma)}\) and \(E\cap d(\gamma)\) in \(d(\gamma)\)
+and projecting back. All order types are at most \(\lambda\).
+The countable ladders have no proper accumulation points.
+For all other clubs a trace at an accumulation point
+\(\beta<\gamma\) is \(P_{t,\beta}\) for some \(t\ge d(\gamma)>d(\beta)\),
+so it belongs to the family at \(\beta\). A thread is impossible
+since a club in \(L\) has a proper initial segment of order type
+\(\lambda+\omega\) at an accumulation point.\done
+
+\sect{6\quad The limitation at the cardinal of problem 1218}
+
+\mk{Corollary 7} Relative to ZFC with GCH and a supercompact cardinal,
+it is consistent with GCH that (T) fails at
+\(\mu=\aleph_\omega,\ \kappa=\aleph_{\omega+1},\
+\lambda=\aleph_\kappa\).
+
+We detail the standard scale argument to clarify the role of the
+consistency result. For the more general implication concerning
+pseudoscales see \cite[Fact 2.22]{L}. Let \((\lambda_i:i<\kappa)\)
+be increasing infinite regular cardinals cofinal in \(\lambda\).
+A scale is an increasing cofinal sequence \((f_\alpha:\alpha<L)\)
+in \(\prod_{i<\kappa}\lambda_i\) under eventual strict domination
+\(<^*\). A point \(\delta<L\) of cofinality greater than \(\kappa\)
+is good if, on some unbounded \(A\st\delta\), there is a single
+\(j<\kappa\) such that for every \(i\ge j\) the values
+\(f_\beta(i)\), \(\beta\in A\), are strictly increasing in \(\beta\).
+
+\emph{Proof.} Under weak square every scale is good at club many
+points in the sense that some club contains no nongood point of
+cofinality greater than \(\kappa\). Indeed, for each club \(B\)
+of size less than \(\lambda\) in the square family at \(\alpha\), put
+\[
+ h_B(i)=\begin{cases}
+ \sup_{\beta\in B}(f_\beta(i)+1)&\text{if }|B|<\lambda_i,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+By regularity this belongs to the product. Choose \(r(\alpha,B)>\alpha\)
+with \(h_B<^* f_{r(\alpha,B)}\). Take a club of ordinals closed under
+all these choices, using the width bound \(\lambda\) at each level.
+
+Let \(\delta\) in this club have cofinality \(\nu>\kappa\), and take
+a square club \(C\) at \(\delta\). Its order type is strictly less
+than \(\lambda\), since equality would force \(\cf\delta=\kappa\).
+Choose cofinally in \(\delta\), for \(\xi<\nu\),
+\[
+ \sup_{\eta<\xi}b_\eta<\alpha_\xi<r(\alpha_\xi,C\cap\alpha_\xi)
+                <b_\xi<\delta,\quad
+          \alpha_\xi\in\acc C,\quad b_\xi\in C .
+\]
+This uses coherence and closure, and one may require \(\alpha_\xi\)
+to exceed the \(\xi\)-th term of a fixed cofinal sequence.
+For each \(\xi\), eventually
+\(|C|<\lambda_i\) and \(h_{C\cap\alpha_\xi}(i)<f_{b_\xi}(i)\).
+By regularity of \(\nu>\kappa\), fix a common threshold on a cofinal
+set of \(\xi\)'s. The corresponding \(b_\xi\)'s witness goodness
+because each earlier \(b_\eta\) belongs to \(C\cap\alpha_\xi\).
+
+Start with GCH and a supercompact cardinal \(\chi\). Apply
+Shelah and Väisänen \cite[Lemma 6.6, pp.~171--172]{SV}
+with regular \(\kappa=\aleph_{\omega+1}<\chi\) and
+\(\kappa<\aleph_\kappa\). Their extension satisfies GCH and preserves
+\(\kappa\) and the cardinals below it. The singular cardinal
+\(\chi^{+\kappa}\) of the ground model becomes \(\aleph_\kappa\).
+The second hypothesis of their Proposition 6.3, ensured by that
+lemma, gives a scale there with a stationary set of nongood points
+of cofinality greater than \(\kappa\), in their Definition 6.2.
+Their symbols \(\mu,\lambda\) here correspond to our \(\lambda,L\).
+Hence weak square fails. GCH makes \(\lambda\) strong limit, so
+Theorem 6 excludes (T).\done
+
+The corollary concerns only the hypothesis of Theorem 5. It leaves
+open whether the negative partition relation holds in this extension.
+
+\sect{7\quad A lower bound for a counterexample}
+
+\mk{Corollary 8} Let \(\mu\) be singular, \(\theta=\cf\mu\),
+\(2^\mu=\mu^+=\cf\lambda<\lambda\), and let \(\lambda\) be a strong
+limit. If \(\lambda^+\to(\lambda,(4)_\theta)^3\), then there is a
+non-tame mouse. In particular, under GCH the nonexistence of such
+a mouse implies the negative relation asked for in problem 1218.
+
+\emph{Proof.} Jensen's \(\square_\lambda\) gives
+\(\square_{\lambda,\mu}\) by using families of size one. Thus
+Theorem 1 shows that the positive relation implies failure of
+\(\square_\lambda\). The cardinal \(\lambda\) is singular and
+strong limit, so Sargsyan's theorem \cite[Theorem 0.1]{S} applies.
+It gives a model containing all reals and ordinals and satisfying
+\(\mathrm{AD}^++\theta_0<\Theta\), and in particular a non-tame
+mouse. Here \(\theta_0\) denotes the first member of the Solovay
+sequence in that model.\done
+
+This is an application of the cited inner model theorem. It provides
+a necessary condition for a positive partition relation. We do not
+know if that relation is consistent at the stated cardinals.
+
+\clearpage
+\sect{Acknowledgements and scope}
+
+The pair construction, the two tests, and elementary obstructions
+on their rows are prior work \cite{EHR,SQ,SL}. For the method of
+minimal walks see \cite{T}. The proposed contribution is the use of
+ranks of club initial segments with the trace bound (5), together
+with the weak square implication. The mathematical work and writing
+were carried out by OpenAI Codex. DotCSV initiated the investigation
+and provided computing resources. This is a manuscript for review.
+
+\begingroup
+\small
+\begin{thebibliography}{EHR}
+\raggedright
+\bibitem[EH]{EH}
+P.~Erdős and A.~Hajnal.
+\href{https://users.renyi.hu/~p_erdos/1971-28.pdf}{Unsolved problems in set theory}
+(1971), Problem 1, p.~20.
+\bibitem[EHR]{EHR}
+P.~Erdős, A.~Hajnal and R.~Rado.
+\href{https://doi.org/10.1007/BF01886396}{Partition relations for cardinal numbers}.
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{16} (1965), 93--196.
+\bibitem[IR]{IR}
+T.~Inamdar and A.~Rinot.
+\href{https://arxiv.org/abs/2410.08757v1}{Walks on uncountable ordinals and non-structure theorems for higher Aronszajn lines}.
+arXiv:2410.08757v1 (2024).
+\bibitem[LH]{LH}
+C.~Lambie-Hanson.
+\href{https://arxiv.org/abs/1605.05489v2}{Aronszajn trees, square principles, and stationary reflection}.
+arXiv:1605.05489v2 (2016).
+\bibitem[L]{L}
+M.~Levine.
+\href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/on-compactness-of-weak-square-at-singulars-of-uncountable-cofinality/C209B5AB787C91931422FE4E24B6788F}{On compactness of weak square at singulars of uncountable cofinality}.
+\emph{J. Symbolic Logic}, Fact 2.22.
+\bibitem[S]{S}
+G.~Sargsyan.
+\href{https://sites.math.rutgers.edu/~gs481/square.pdf}{Non-tame mouse from the failure of square at a singular strong limit cardinal}.
+Manuscript dated 6 February 2014, Theorem 0.1, p.~2.
+\bibitem[SV]{SV}
+S.~Shelah and P.~Väisänen.
+\href{https://shelah.logic.at/files/95393/787.pdf}{Almost free groups and Ehrenfeucht--Fraïssé games for successors of singular cardinals}.
+\emph{Ann. Pure Appl. Logic} \textbf{118} (2002), 147--173.
+\bibitem[SQ]{SQ}
+Svyable.
+\href{https://github.com/Svyable/erdos-1168/blob/19215ff4855a5f19d3471f49394da6b198b1f026/Erdos1218/EHR1168.lean}{EHR1168.lean},
+acknowledging the earlier
+\href{https://github.com/lefttosolve2/open-math-agents/pull/3357}{Lean proof by Ian Qvist}.
+\bibitem[SL]{SL}
+Svyable.
+\href{https://github.com/Svyable/erdos-1218-palomar/blob/5c9206a6beba3cfcb5aa749a6cde6359222a909f/research/SEPARATED-LIST-COMPACTNESS.md}{Separated-list transversal compactness}.
+Research note, 5 December 2026.
+\bibitem[T]{T}
+S.~Todorčević.
+\href{https://doi.org/10.1007/978-3-7643-8529-3}{Walks on ordinals and their characteristics}.
+Birkhäuser, 2007.
+\end{thebibliography}
+\endgroup
+\end{document}

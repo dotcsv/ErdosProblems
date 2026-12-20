@@ -1,0 +1,60 @@
+✔ [2026/2051] Built Walk1218 (2.8s)
+✔ [2028/2051] Built Trace1218 (670ms)
+✔ [2030/2051] Built Rows1218 (740ms)
+✔ [2032/2051] Built Diagonal1218 (692ms)
+✔ [2034/2051] Built Transversal1218 (730ms)
+✔ [2036/2051] Built Pairs1218 (601ms)
+✔ [2038/2051] Built Triples1218 (671ms)
+✔ [2040/2051] Built Club1218 (802ms)
+✔ [2042/2051] Built Convention1218 (788ms)
+✔ [2044/2051] Built Square1218 (662ms)
+✔ [2046/2051] Built Bloom1218 (525ms)
+ℹ [2049/2051] Built Audit1218 (505ms)
+info: Audit1218.lean:33:0: 'Erdos1218.negative_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit1218.lean:34:0: 'Erdos1218.negative_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit1218.lean:35:0: 'Erdos1218.negative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit1218.lean:36:0: 'Erdos1218.SquareWidth.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit1218.lean:37:0: 'Erdos1218.IndexedSquare.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit1218.lean:38:0: 'Erdos1218.BoundedIndexed.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit1218.lean:39:0: 'Erdos1218.bloom_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit1218.lean:40:0: 'Erdos1218.bloom_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit1218.lean:41:0: 'Erdos1218.finset_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit1218.lean:42:0: 'Erdos1218.finset_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2051 jobs).
+'Erdos1218.negative_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.negative_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.negative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.SquareWidth.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.IndexedSquare.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.BoundedIndexed.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.bloom_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.bloom_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.finset_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.finset_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.negative_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.negative_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.negative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.SquareWidth.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.IndexedSquare.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.BoundedIndexed.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.bloom_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.bloom_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.finset_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.finset_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.catalogue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.erdos_1218_of_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1218.erdos_1218_of_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Audit1218 with --fresh
+SHA256 0ade39d8eb3b45446c3ba211a154e33e981dc57a07b622f12507b9a9dcf9522b
+Axioms Classical.choice Quot.sound propext
+All requested theorems found
+Erdos1218.BoundedIndexed.traces
+Erdos1218.IndexedSquare.traces
+Erdos1218.SquareWidth.traces
+Erdos1218.bloom_of_square
+Erdos1218.bloom_of_traces
+Erdos1218.finset_of_square
+Erdos1218.finset_of_traces
+Erdos1218.negative_iff
+Erdos1218.negative_of_square
+Erdos1218.negative_of_traces

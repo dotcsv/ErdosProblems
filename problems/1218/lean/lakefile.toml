@@ -1,0 +1,17 @@
+name = "erdos1218"
+defaultTargets = ["Bloom1218", "Audit1218"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Bloom1218"
+roots = [
+  "Walk1218", "Trace1218", "Rows1218", "Diagonal1218", "Transversal1218",
+  "Pairs1218", "Triples1218", "Club1218", "Square1218", "Bloom1218", "Convention1218"
+]
+
+[[lean_lib]]
+name = "Audit1218"

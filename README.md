@@ -4,7 +4,7 @@ What happens if you build a list of numbers and ban every sum of consecutive ear
 
 We use AI to develop proofs, test arguments and formalize selected results in Lean. Each page explains the question, what we tried and what still needs checking.
 
-[Español](README.es.md) · **20 December 2026 · 16 problems · 27 public reviews listed** · [1 erratum](https://erdosproblemaday.com/submission/stgcnu)
+[Español](README.es.md) · **20 December 2026 · 17 problems · 27 public reviews listed** · [1 erratum](https://erdosproblemaday.com/submission/stgcnu)
 
 ## How to read the colours
 
@@ -21,6 +21,7 @@ The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submiss
 | [#918 · An infinite palette](problems/918/) | [⏳ Submitted](https://erdosproblemaday.com/problem/918) | Full affirmative answer to the second question in ZFC, at ℵ<sub>ω+1</sub> vertices. Checked locally in two Lean versions. Specialist review pending. |
 | [#919 · When colours run out](problems/919/) | [⏳ Submitted](https://erdosproblemaday.com/problem/919) | Full affirmative answer to the ℵ₁ question in ZFC. Checked locally in Lean. Specialist review pending. |
 | [#1168 · Avoiding triangles](problems/1168/) | [⏳ Submitted](https://erdosproblemaday.com/problem/1168) | Two sufficient criteria. Lean checks the first and a result on ultrafilters. The consistency proof is on paper. The ZFC question remains open. |
+| [#1218 · Coloring triples](problems/1218/) | Local review | Under GCH, either of two square principles gives the required coloring. Lean verifies both implications. The question under GCH alone remains open here. |
 | [#839 · Consecutive sums](problems/839/) | 🟢 2 | Two bounds verified. Neither settles whether lower natural density or logarithmic density must vanish. |
 | [#1170 · Two colours and infinite orders](problems/1170/) | 🟢 1 🟡 1 | Proposed full negative answer. Lean checks the colouring argument. Specialist review is pending. |
 | [#25 · Delayed congruences](problems/25/) | ⚪ 4 | Four restricted cases checked locally in Lean. The general question remains open in this work. |
@@ -40,6 +41,7 @@ The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submiss
 - **#918** · [Paper](problems/918/paper.pdf) · [Lean 4.37.1](problems/918/lean/) · [Lean 4.34.1 with Formal Conjectures](problems/918/checks/compat-4.34.1/) · [Checks](problems/918/checks/) · [Summary in Spanish](problems/918/RESUMEN.pdf)
 - **#919** · [Paper](problems/919/paper.pdf) · [Lean 4.37.1](problems/919/lean/) · [Checks](problems/919/checks/) · [Summary in Spanish](problems/919/RESUMEN.pdf)
 - **#1168** · [Criteria](problems/1168/paper.pdf) · [Lean 4.37.1](problems/1168/lean/) · [Ultrafilters](problems/1168/character/) · [Consistency](problems/1168/forcing/) · [Summary in Spanish](problems/1168/RESUMEN.md)
+- **#1218** · [Paper](problems/1218/paper.pdf) · [Lean 4.37.1](problems/1218/lean/) · [Catalogue comparison](problems/1218/checks/Compare1218.lean) · [Summary in Spanish](problems/1218/RESUMEN.md)
 - **#1170** · [Paper](problems/1170/proof/solution/paper.pdf) · [Lean 4.32](problems/1170/proof/lean/) · [Additional checks](problems/1170/#additional-checks)
 - **#25** · [Four Lean 4.37 projects](problems/25/lean/) · [Erratum](problems/25/lean/9sdnbe/erratum.md)
 - **#839** · [Construction](problems/839/7beev2/submission.md) · [Bounds](problems/839/u73rwx/submission.md) · [Certificate checker](problems/839/u73rwx/verify.py)
