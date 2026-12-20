@@ -18,7 +18,7 @@ Cada color resume la revisión por IA de **un envío** en [Erdős Problem a Day]
 
 | Problema | Dictámenes | Estado actual |
 |---|---|---|
-| [#918 · Una paleta infinita](problems/918/README.es.md) | [Sin dictamen](https://erdosproblemaday.com/problem/918) | Respuesta afirmativa completa a la segunda pregunta en ZFC, con ℵ<sub>ω+1</sub> vértices. Comprobada en dos versiones de Lean. Falta revisión humana. |
+| [#918 · Una paleta infinita](problems/918/README.es.md) | [⏳ En cola](https://erdosproblemaday.com/problem/918) | Respuesta afirmativa completa a la segunda pregunta en ZFC, con ℵ<sub>ω+1</sub> vértices. Comprobada en dos versiones de Lean. Falta revisión humana. |
 | [#919 · Cuándo se agotan los colores](problems/919/README.es.md) | [⏳ En cola](https://erdosproblemaday.com/problem/919) | Respuesta afirmativa completa al apartado ℵ₁ en ZFC. Comprobada localmente en Lean. Falta revisión humana. |
 | [#839 · Sumas consecutivas](problems/839/README.es.md) | 🟢 2 | Dos cotas verificadas. Falta saber si la densidad natural inferior o la logarítmica tienen que ser cero. |
 | [#1170 · Dos colores y órdenes infinitos](problems/1170/README.es.md) | 🟢 1 🟡 1 | Propuesta de respuesta negativa completa. Lean verifica la construcción. Falta revisión de especialistas. |
