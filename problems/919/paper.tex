@@ -1,0 +1,337 @@
+% Compile with XeLaTeX twice or with Tectonic. No external bibliography required.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{pine}{HTML}{006258}
+\definecolor{ink}{HTML}{142F3E}
+\definecolor{slate}{HTML}{44596D}
+\hypersetup{urlcolor=pine,linkcolor=pine,citecolor=pine,pdfauthor={DotCSV},
+ pdftitle={Countable chromatic incompactness for graphs on aleph two vertices},
+ pdfsubject={Erdős problem 919, second question}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}
+\linespread{1.09}
+\setlength{\emergencystretch}{1.7em}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{slate}%
+  DotCSV\hfill Erdős problem 919\quad/\quad Manuscript for review}%
+  \def\@oddfoot{\hfill\small\sffamily\color{slate}\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newcommand{\sect}[1]{\section*{\sffamily\large\color{pine}#1}}
+\newcommand{\ot}{\operatorname{ot}}
+\newcommand{\EH}{\mathrm{EH}}
+\newcommand{\finishproof}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\github}{https://github.com/dotcsv/ErdosProblems/tree/main/problems/919}
+\begin{document}
+{\raggedright\bfseries\LARGE\color{ink} Countable chromatic incompactness\\[3pt]
+for graphs on \(\aleph_2\) vertices\par}
+{\sffamily\color{slate} DotCSV \quad\textbar\quad 20 December 2026\par}
+
+\textbf{Abstract.} We construct in ZFC a graph of chromatic number \(\aleph_1\)
+on \(\aleph_2\) vertices all of whose smaller subgraphs are countably colourable.
+The construction uses binary sequences to label countable sets of ordinals.
+A finite prefix of a label suffices to certify a local colour. In a putative
+global colouring, two applications of stationary-set thinning instead
+produce an edge with endpoints of the same colour. A known transfer then
+gives an affirmative answer to the second question of Erdős problem 919.
+
+\sect{1\quad Two notions of size}
+
+For a graph \(H\), write \(\chi(H)\) for the least cardinality of a proper
+colour palette and \(H[W]\) for the subgraph induced by \(W\). We identify
+cardinals with their initial ordinals and put
+\(\lambda=\omega_1\) and \(\kappa=\omega_2\). In particular, both are regular.
+
+\textbf{Theorem 1.} \emph{There is a graph \(H\) such that}
+\[
+ |V(H)|=\aleph_2,\qquad \chi(H)=\aleph_1,\qquad
+ |W|\le\aleph_1\ \Longrightarrow\ \chi(H[W])\le\aleph_0
+ \quad(W\subseteq V(H)).
+\]
+This gives a negative answer to Problem 8 of Erdős and Hajnal
+\cite[p.~118]{EH61}. It rules out the consistency statement of Dow and
+Komjáth recorded as Conjecture 3 in \cite[p.~440]{K}. Their proposed model
+would reflect uncountable chromatic number at size \(\aleph_2\) to a subgraph
+of size and chromatic number \(\aleph_1\).
+
+\textbf{Theorem 2.} \emph{There is a graph \(G\) on the ordinal
+\(\omega_2^2=\omega_2\cdot\omega_2\) with \(\chi(G)=\aleph_1\) such that}
+\[
+ \ot(X)<\omega_2^2\ \Longrightarrow\ \chi(G[X])\le\aleph_0
+ \qquad (X\subseteq\omega_2^2).
+\]
+Here \(\ot\) is order type in the inherited order. This includes sets of
+cardinality \(\aleph_2\). The local bound applies to every subgraph on \(X\),
+since deleting edges preserves any proper colouring.
+This is the second question on p.~29 of \cite{E69}, numbered
+\href{https://www.erdosproblems.com/919}{919} in Bloom's collection.
+The first question asks for \(\chi(G)=\aleph_2\) and has a separate relative
+independence result, recalled in Section~6.
+
+Under the continuum hypothesis (CH), shift graphs supply the cardinal
+example \cite[pp.~86--88]{EH68}. The point here is to keep exactly
+\(\aleph_2\) vertices with no assumption on the continuum. We use only
+\(\aleph_1\) binary sequences, even when far more are available.
+
+\newpage
+\sect{2\quad Sets and binary labels}
+
+For each \(a<\kappa\) fix an injection \(e_a:a\to\lambda\). Call \((a,c)\)
+a cell, with row \(a<\kappa\) and height \(c<\lambda\). The set
+\[
+ X_{a,c}=\{x<a:e_a(x)<c\}
+\]
+is countable. The cell is \emph{good} if \(X=X_{a,c}\) is nonempty and
+\begin{equation}
+ y\in X,\quad z<y,\quad e_y(z)<c\quad\Longrightarrow\quad z\in X.
+ \label{eq:closed}
+\end{equation}
+For each \(a>0\), good heights contain a closed unbounded set (a club) in
+\(\lambda\). Indeed, define a function \(F_a:\lambda\times\lambda\to\lambda\) by
+\(F_a(e_a(y),e_y(z))=e_a(z)\) for \(z<y<a\), putting it equal to zero
+elsewhere. Both indices can be inverted in turn. The ordinals \(c\) closed
+under \(F_a\) form a club. Closure under increasing limits is immediate,
+and to obtain such a \(c\) above any bound, iterate countably often the
+operation of increasing a countable ordinal past all the values on its
+square, then take the supremum. Also require \(c>e_a(0)\).
+
+Fix one surjection \(b_{a,c}:\omega\to X_{a,c}\) at each good cell.
+Fix distinct \(p_\xi:\omega\to\{0,1\}\) for \(\xi<\lambda\), possible by Cantor's
+theorem and choice. The graph \(H\) has all triples \((a,c,p_\xi)\) as
+vertices. Bad cells contribute isolated vertices. For good cells write
+\(X,b\) and \(Y,b'\) for the data of \((a,c,p)\) and \((a',d,q)\).
+Join the vertices if in one of the two orientations
+\begin{align}
+ &c<d,\qquad (\exists y\in Y)(\forall z\in X)\ z<y,\qquad X\nsubseteq Y,
+ \label{eq:cross}\\
+ &(\exists \ell<\omega)\quad p(\ell)\ne q(\ell)
+ \quad\text{and}\quad b(i)=b'(i)\ \text{for every } i<\ell .
+ \label{eq:bits}
+\end{align}
+There is no restriction on which label difference witnesses \eqref{eq:bits}.
+Clearly \(|V(H)|=\aleph_2\), and the height is a proper \(\aleph_1\)-colouring.
+
+\sect{3\quad A countable palette on every small set}
+
+Take at most \(\aleph_1\) vertices. By regularity of \(\kappa\), some
+\(\gamma<\kappa\) strictly bounds their rows. Order the points below
+\(\gamma\) by their \(e_\gamma\)-indices. Each point has only countably many
+predecessors in this enumeration. Choose \(h(x)<\lambda\) above every
+\(e_{\max(x,y)}(\min(x,y))\) with \(y\) preceding \(x\) in the enumeration.
+Thus in the \emph{ordinal} order,
+\begin{equation}
+ z<y<\gamma\quad\Longrightarrow\quad e_y(z)<\max\{h(y),h(z)\}.
+ \label{eq:threshold}
+\end{equation}
+
+\newpage
+For each \(t<\lambda\) fix an injection \(j_t:t+1\to\omega\).
+Give isolated vertices from bad cells colour \(*\). At a good cell,
+use \(*\) when \(h(x)<c\) for every \(x\in X\). Otherwise choose any
+\(i<\omega\) with \(x=b(i)\) and \(c\le h(x)\). Give the vertex colour
+\begin{equation}
+ \bigl(i,\ p\!\upharpoonright(i+1),\ j_{h(x)}(c)\bigr).
+ \label{eq:colour}
+\end{equation}
+This is a countable palette. For an edge oriented as in
+\eqref{eq:cross}--\eqref{eq:bits}, equality in \eqref{eq:colour} means the
+labels agree through position \(i\). Hence the differing bit \(\ell\) in
+\eqref{eq:bits} satisfies \(\ell>i\). Thus \(b(i)=b'(i)=x\), so the two
+injections in the last coordinate are the same, forcing \(c=d\).
+
+If both endpoints have colour \(*\), take \(y\in Y\) above every point
+of \(X\). For each \(z\in X\), both \(h(z)<c<d\) and \(h(y)<d\).
+By \eqref{eq:threshold}, \(e_y(z)<d\), so \eqref{eq:closed} at the second
+cell gives \(z\in Y\). This contradicts \(X\nsubseteq Y\).
+
+\sect{4\quad Why no countable palette works globally}
+
+Suppose \(f:V(H)\to\omega\) is proper. At each good cell two distinct
+labels give the same colour \(k\). Choose one such pair and a position
+\(\ell\) at which the labels differ. Put the label with bit zero first.
+The record \((k,\ell)\) has only countably many possibilities.
+
+Recall that a stationary subset of a regular uncountable cardinal meets
+every club. A countable partition of a stationary set has a stationary
+part, by closure of the club filter under countable intersections. We
+also use Fodor's lemma. A function taking each ordinal in a stationary
+set to a strictly smaller ordinal is constant on some stationary subset.
+Indeed, otherwise choose a club avoiding each fibre. Their diagonal
+intersection is a club, and a point of the stationary set in that
+intersection would miss its own fibre.
+
+\textbf{First thin the heights.} Fix \(a>0\). On a stationary subset of
+the good heights in \(\lambda\), the record \((k,\ell)\) is constant.
+For each \(i<\ell\), the function
+\(c\mapsto e_a(b_{a,c}(i))\) is regressive there. Press down once for
+each of these finitely many functions. Since \(e_a\) is injective, on
+the resulting stationary set \(C_a\) the actual list
+\((b_{a,c}(i):i<\ell)\) is constant.
+
+\textbf{Then thin the rows.} On a stationary set of nonzero rows in
+\(\kappa\) the records agree. Each entry of the list in row \(a\) is
+strictly below \(a\). Press down finitely many times again to get a
+stationary \(J\subseteq\kappa\) with the same list in all its rows.
+The argument also works when \(\ell=0\), with an empty list.
+
+\newpage
+\textbf{Find two crossing cells.} For \(c<\lambda\), put
+\[
+ U_c=\bigcup\{ X_{a,c}: a\in J,\ c\in C_a\}.
+\]
+Every \(x<\kappa\) belongs to some \(U_c\). Choose \(a\in J\) above \(x\)
+and then \(c\in C_a\) above \(e_a(x)\). Since \(\lambda<\operatorname{cf}(\kappa)\),
+some \(U_c\) is unbounded. Fix such a \(c\) and an \(\aleph_1\)-element
+subset \(A\subseteq U_c\). For each \(x\in A\) choose a witnessing row
+\(a_x\in J\) with \(c\in C_{a_x}\) and \(x\in X_{a_x,c}\).
+
+Take \(y<\kappa\) strictly above all \(a_x\), then \(a'\in J\) above \(y\),
+and \(d\in C_{a'}\) above both \(c\) and \(e_{a'}(y)\). The countable set
+\(Y=X_{a',d}\) contains \(y\) but misses some \(x\in A\).
+Now \(X=X_{a_x,c}\) contains \(x\) and lies strictly below \(y\).
+This gives \eqref{eq:cross}. Use the chosen label with bit zero at
+\(\ell\) in the first cell and the one with bit one in the second.
+The common list gives \eqref{eq:bits}. Both vertices have colour \(k\),
+a contradiction. Together with Section~3 this proves Theorem~1.\finishproof
+
+\sect{5\quad Passing to the ordinal square}
+
+We include the transfer of Gupta \cite{G}, also discussed in \cite{D}.
+Relabel \(H\) on \(\kappa\). On \(\kappa\times\kappa\) in lexicographic order
+with the first coordinate primary, put an edge between \((a,s)\) and
+\((b,t)\), for \(a<b\), exactly when
+\[
+              \{a,b\}\in E(H) \quad\text{and}\quad b\le s .
+\]
+This order has type \(\kappa^2\). Projection onto the first coordinate
+gives the upper bound \(\aleph_1\). In any proper countable colouring
+each row has a colour recurring unboundedly often, by regularity.
+Choose one such colour for each row. Adjacent rows \(a<b\) in \(H\)
+must receive distinct choices, since the occurrence in row \(a\) can
+be taken at \(s\ge b\). This would countably colour \(H\).
+
+Let \(X\) have type below \(\kappa^2\), and put \(X_a=\{s:(a,s)\in X\}\).
+A row is heavy if \(|X_a|=\aleph_2\). There are at most \(\aleph_1\) heavy
+rows, since otherwise their indices and each of their sections would
+have type \(\kappa\), yielding a copy of \(\kappa^2\) in \(X\). Colour the
+heavy rows by projecting onto their indices and using Theorem~1.
+
+For the other rows use a disjoint countable palette. From an index \(a\)
+allow a step to every index \(\le a\) and, if \(a\) is light, to every
+index \(\le s\) for any \(s\in X_a\). The set \(R(a)\) reachable in finitely
+many steps, including zero steps, has size at most \(\aleph_1\), by induction
+on the length and countable union. Fix one countable colouring of \(H[R]\)
+for each distinct such set \(R\). Colour \((a,s)\) in a light row by
+the colour of \(a\) in the colouring for \(R(a)\). At an edge between
+light rows \(a<b\), each index reaches the other in one step, so
+\(R(a)=R(b)\). This proves properness and Theorem~2.\finishproof
+
+\newpage
+\sect{6\quad Scope and related results}
+
+\textbf{The other chromatic number.} The same transfer works for
+\(\chi(H)=\aleph_2\), since even a palette of size \(\aleph_1\) has a
+cofinally recurring colour in each row. Conversely, every subset of
+\(\omega_2^2\) of cardinality at most \(\aleph_1\) has order type below
+\(\omega_2\). Forgetting the order thus proves the reverse implication.
+For this larger chromatic number, Baumgartner \cite{B} obtained consistency
+of existence. Foreman and Laver \cite{FL}, starting from a huge cardinal,
+obtained consistency of nonexistence. This explains the separate status of
+the first question. Neither consistency result is used in Theorems~1 or~2.
+
+\textbf{The Erdős--Hajnal graph.}
+In \(\EH(\kappa)\) the vertices are functions \(\kappa\to\omega\).
+Two functions are adjacent if they disagree on a tail.
+As an immediate consequence of Theorem~1, the least size of an
+uncountably chromatic subgraph of \(\EH(\omega_2)\) is \(\aleph_2\).
+Indeed, for each \(\gamma<\kappa\) choose a countable colouring of
+\(H[\gamma]\). Map \(a<\kappa\) to the function whose value at
+\(\gamma>a\) is its colour there and which is zero elsewhere.
+This is a homomorphism, so its image cannot be countably coloured.
+Conversely, for fewer than \(\kappa\) functions, a single coordinate
+beyond all the thresholds for adjacent pairs gives a countable colouring
+by evaluation. These observations go back to Erdős and Hajnal
+\cite[Theorem 3(A),(B)]{EH68}. See also \cite[Theorems 8.1 and 8.2]{T}.
+
+\textbf{Size and priority.}
+Todorčević \cite[Sections 6 and 8]{T} uses injections on initial segments
+and associated countable closed sets. His Proposition 4 in \cite{T97}, restated as Theorem 8.16 in \cite{T}, gives uncountable
+chromatic number for the full graph \(\EH(\omega_2)\), which has
+\(2^{\aleph_2}\) vertices. The distinction between that assertion and the
+minimum-size conclusion matters here. Honzík \cite[Remark 3.16]{Ho}
+explicitly states that chromatic compactness fails at \(\omega_2\) in
+ZFC. With the size restriction of his Definition 4.34, this asserts
+the existence of a witness of size \(\aleph_2\) with uncountable chromatic
+number. His discussion after Theorem 4.35 cites a lower bound of
+\(\beth_\omega\). The compactness bound in
+\cite[Definition 1.4 and Theorem 2.2]{T} quantifies over graphs of
+arbitrary size, as also noted in the discussion in \cite{D}.
+We give a direct construction at the specified size and
+make no claim of absolute priority.
+
+\textbf{Formal verification and authorship.}
+The \href{\github/lean}{Lean 4 project} proves Theorems~1 and~2 and
+an explicit version for arbitrary subgraphs. The statement of Theorem~2
+matches the \href{https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/ErdosProblems/919.lean\#L75-L80}{\(\aleph_1\) variant in Formal Conjectures}.
+The project also proves the minimum-size assertion for \(\EH(\kappa)\)
+and the known graph equivalence for the first question. The consistency
+results are taken from the literature.
+DotCSV directed this project. OpenAI Codex developed the construction,
+wrote the proof and formalization, and assisted with checks. This
+manuscript is offered for independent review.
+
+\newpage
+\renewcommand{\refname}{\sffamily\large\color{pine}References}
+\begin{thebibliography}{EH68}
+\setlength{\itemsep}{9pt}
+\bibitem[B]{B} J. E. Baumgartner.
+\href{https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/generic-graph-construction/9883F84947C0A2E8503887D1848EE57A}{Generic graph construction}.
+\emph{Journal of Symbolic Logic} \textbf{49} (1984), 234--240.
+\bibitem[D]{D} C. Davis and OpenAI Codex.
+\href{https://itsdavis.com/solved-conjectures/results/erdos-hajnal-ordinal-square-chromatic/}{Erdős--Hajnal's ordinal-square chromatic problem}.
+\emph{Solved Conjectures}, 2026.
+See the \href{https://itsdavis.com/solved-conjectures/results/erdos-hajnal-ordinal-square-chromatic/proof/}{proof of the transfer} and
+\href{https://github.com/1337isnot1337/solved-conjectures/issues/975\#issuecomment-7211754861}{discussion of the size restriction}.
+\bibitem[E69]{E69} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1969-13.pdf\#page=3}{Problems and results in chromatic graph theory}.
+In \emph{Proof Techniques in Graph Theory}, Academic Press, 1969, 27--35.
+See p.~29.
+\bibitem[EH61]{EH61} P. Erdős and A. Hajnal.
+\href{https://users.renyi.hu/~p_erdos/1961-11.pdf\#page=32}{On a property of families of sets}.
+\emph{Acta Mathematica Academiae Scientiarum Hungaricae}
+\textbf{12} (1961), 87--123. See Problem 8 on p.~118.
+\bibitem[EH68]{EH68} P. Erdős and A. Hajnal.
+\href{https://users.renyi.hu/~p_erdos/1968-04.pdf\#page=4}{On chromatic number of infinite graphs}.
+In \emph{Theory of Graphs}, Proceedings of the Colloquium, Tihany, 1966,
+Academic Press, 1968, 83--98.
+\bibitem[FL]{FL} M. Foreman and R. Laver.
+\href{https://doi.org/10.1016/0001-8708(88)90041-2}{Some downwards transfer properties for \(\aleph_2\)}.
+\emph{Advances in Mathematics} \textbf{67} (1988), 230--238.
+\bibitem[G]{G} M. Gupta.
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000003}{Reductions for Erdős Problem 919}.
+Palomar Registry, 1 November 2026.
+See the \href{https://github.com/mnn31/erdos-919-palomar/tree/b1aababb75cd555fab236a2217ec8ada6ce047cf}{Lean sources}
+and \href{https://github.com/google-deepmind/formal-conjectures/pull/7250}{Formal Conjectures PR 7250}.
+\bibitem[Ho]{Ho} R. Honzík.
+\emph{Compactness for small cardinals in mathematics: principles, consequences, and limitations}.
+\href{https://arxiv.org/pdf/2510.27618v5\#page=20}{arXiv:2510.27618v5}, 2026, pp.~20--21 and 33--35.
+\bibitem[K]{K} P. Komjáth.
+\href{https://korandi.org/docs/misc/setsgraphsnumbers/setsgraphsnumbers30.pdf\#page=2}{The chromatic number of some uncountable graphs}.
+In \emph{Sets, Graphs and Numbers}, Colloquia Mathematica Societatis
+János Bolyai \textbf{60}, North-Holland, 1992, 439--444. See Conjecture 3.
+\bibitem[T97]{T97} S. Todorčević.
+\href{https://doi.org/10.1007/978-94-017-0487-8_8}{Comparing the continuum with the first two uncountable cardinals}.
+In \emph{Logic and Scientific Methods}, 1997. See
+\href{https://www.math.toronto.edu/~stevo/continuum.ps}{Proposition 4}.
+\bibitem[T]{T} S. Todorčević.
+\href{https://doi.org/10.2178/bsl/1294186662}{Combinatorial dichotomies in set theory}.
+\emph{Bulletin of Symbolic Logic} \textbf{17} (2011), 1--72.
+Numbering follows the \href{https://www.math.toronto.edu/~stevo/dichotomies4.pdf}{author's text}.
+\end{thebibliography}
+\end{document}

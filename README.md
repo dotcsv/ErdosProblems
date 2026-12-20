@@ -4,7 +4,7 @@ What happens if you build a list of numbers and ban every sum of consecutive ear
 
 We use AI to develop proofs, test arguments and formalize selected results in Lean. Each page explains the question, what we tried and what still needs checking.
 
-[Español](README.es.md) · **19 December 2026 · 13 problems · 27 submissions** · [1 erratum](https://erdosproblemaday.com/submission/stgcnu)
+[Español](README.es.md) · **20 December 2026 · 14 problems · 27 public reviews listed** · [1 erratum](https://erdosproblemaday.com/submission/stgcnu)
 
 ## How to read the colours
 
@@ -18,6 +18,7 @@ The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submiss
 
 | Problem | Reviews | Current position |
 |---|---|---|
+| [#919 · When colours run out](problems/919/) | — | Full affirmative answer to the ℵ₁ question in ZFC. Checked locally in Lean. Specialist review pending. |
 | [#839 · Consecutive sums](problems/839/) | 🟢 2 | Two bounds verified. Neither settles whether lower natural density or logarithmic density must vanish. |
 | [#1170 · Two colours and infinite orders](problems/1170/) | 🟢 1 🟡 1 | Proposed full negative answer. Lean checks the colouring argument. Specialist review is pending. |
 | [#25 · Delayed congruences](problems/25/) | ⚪ 4 | Four restricted cases checked locally in Lean. The general question remains open in this work. |
@@ -34,6 +35,7 @@ The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submiss
 
 ## Reproduce the results
 
+- **#919** · [Paper](problems/919/paper.pdf) · [Lean 4.37.1](problems/919/lean/) · [Checks](problems/919/checks/) · [Summary in Spanish](problems/919/RESUMEN.pdf)
 - **#1170** · [Paper](problems/1170/proof/solution/paper.pdf) · [Lean 4.32](problems/1170/proof/lean/) · [Additional checks](problems/1170/#additional-checks)
 - **#25** · [Four Lean 4.37 projects](problems/25/lean/) · [Erratum](problems/25/lean/9sdnbe/erratum.md)
 - **#839** · [Construction](problems/839/7beev2/submission.md) · [Bounds](problems/839/u73rwx/submission.md) · [Certificate checker](problems/839/u73rwx/verify.py)

@@ -1,0 +1,15 @@
+name = "erdos919"
+defaultTargets = ["Solution", "All919"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Chromatic919", "Basics919", "Graph919", "Local919", "Thinning919", "Global919", "Transfer919", "Solution"]
+
+[[lean_lib]]
+name = "All919"
+roots = ["Audit919", "Original919", "EH919", "First919", "All919"]

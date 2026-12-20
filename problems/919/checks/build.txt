@@ -1,0 +1,32 @@
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 1078 file(s)
+✔ [2182/2209] Built Chromatic919 (2.0s)
+✔ [2184/2209] Built Basics919 (755ms)
+✔ [2186/2209] Built Transfer919 (872ms)
+✔ [2188/2209] Built Graph919 (583ms)
+✔ [2190/2209] Built Local919 (671ms)
+✔ [2192/2209] Built Thinning919 (715ms)
+✔ [2194/2209] Built Global919 (578ms)
+✔ [2196/2209] Built Solution (525ms)
+ℹ [2199/2209] Built Audit919 (758ms)
+info: Audit919.lean:22:0: 'Erdos919.cardinal_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit919.lean:23:0: 'Erdos919.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit919.lean:24:0: 'Erdos919.erdos_919.variants.aleph_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2201/2209] Built Original919 (789ms)
+info: Original919.lean:28:0: 'Erdos919.all_subgraphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2203/2209] Built EH919 (811ms)
+info: EH919.lean:72:0: 'Erdos919.EH_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EH919.lean:73:0: 'Erdos919.EH_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2205/2209] Built First919 (800ms)
+info: First919.lean:84:0: 'Erdos919.erdos_919.variants.iff_erdos_918_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2207/2209] Built All919 (495ms)
+Build completed successfully (2209 jobs).
+'Erdos919.cardinal_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos919.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos919.erdos_919.variants.aleph_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos919.all_subgraphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos919.EH_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos919.EH_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos919.erdos_919.variants.iff_erdos_918_i' depends on axioms: [propext, Classical.choice, Quot.sound]

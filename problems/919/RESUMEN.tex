@@ -1,0 +1,73 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,microtype,xcolor}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{pine}{HTML}{006258}
+\definecolor{ink}{HTML}{142F3E}
+\definecolor{slate}{HTML}{44596D}
+\hypersetup{urlcolor=pine,linkcolor=pine,pdfauthor={DotCSV},
+ pdftitle={Cuando una lista infinita de colores se queda corta},
+ pdfsubject={El segundo apartado del problema de Erdős 919}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.09}
+\newcommand{\apartado}[1]{\par\smallskip{\large\sffamily\bfseries\color{pine}#1\par}}
+\begin{document}
+{\sffamily\color{slate} DotCSV\hfill Problema de Erdős 919\quad/\quad 20 de diciembre de 2026\par}
+{\color{pine}\rule{\linewidth}{1.2pt}\par}
+{\raggedright\bfseries\LARGE\color{ink} Cuando una lista infinita de colores\\[2pt]se queda corta\par}
+
+Imagina una red de puntos unidos por líneas. Tienes una lista infinita de colores,
+uno por cada número natural. Puedes repetirlos cuanto quieras, con una sola regla.
+Los extremos de cada línea deben tener colores distintos.
+
+Ahora imagina que \textbf{cualquier parte de la red con menos puntos que el total
+se puede colorear con esa lista}. Puedes empezar de cero cada vez. ¿Tiene que
+bastar la misma lista para colorear la red entera?
+
+\apartado{El salto entre dos infinitos}
+
+La respuesta es \textbf{no} para el tamaño por el que preguntaron
+\href{https://users.renyi.hu/~p_erdos/1961-11.pdf\#page=32}{Erdős y Hajnal en 1961}.
+La red que construimos tiene \(\aleph_2\) puntos. Hasta con \(\aleph_1\) puntos,
+que ya son demasiados para enumerarlos con los números naturales, la lista
+siempre basta. La red completa necesita exactamente \(\aleph_1\) colores.
+
+\href{https://users.renyi.hu/~p_erdos/1969-13.pdf\#page=3}{En 1969, Erdős}
+preguntó qué pasa si también importa el orden. Imagina \(\omega_2\) filas de
+longitud \(\omega_2\), leídas una tras otra. Si conservas sólo el primer punto
+de cada fila, quedan tantos puntos como antes, pero el orden es más corto.
+Una transformación de
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000003}{Manan Gupta}
+mantiene los \(\aleph_1\) colores necesarios para la red entera y permite
+colorear con la lista \textbf{cualquier selección de orden más corto}.
+Eso responde afirmativamente a la segunda pregunta del
+\href{https://www.erdosproblems.com/919}{problema 919}.
+
+\apartado{Para qué sirven los ceros y los unos}
+
+Cada punto de la primera red lleva una etiqueta binaria infinita. En una parte
+pequeña, los datos de cada punto y los primeros dígitos de su etiqueta
+bastan para elegir su color. La cantidad de dígitos que hay que leer es
+finita y puede variar de un punto a otro.
+En la red completa, cualquier intento de colorear con la lista obliga a repetir
+ciertos patrones. La construcción aprovecha esas repeticiones para encontrar
+dos puntos unidos que han recibido el mismo color.
+
+\apartado{Qué se ha comprobado}
+
+La demostración prescinde de la hipótesis del continuo. Lean 4 comprueba
+el resultado cardinal y el ordinal. La otra pregunta, que exige \(\aleph_2\)
+colores, ya tenía un resultado de independencia relativa. La IA desarrolló
+la prueba bajo la dirección de DotCSV. Quedan pendientes la revisión de
+especialistas y la confirmación de prioridad.
+
+{\sffamily\small
+\href{https://github.com/dotcsv/ErdosProblems/blob/main/problems/919/paper.pdf}{Artículo en inglés}
+\quad\textbar\quad
+\href{https://github.com/dotcsv/ErdosProblems/tree/main/problems/919/lean}{Prueba en Lean 4}
+\quad\textbar\quad
+\href{https://github.com/dotcsv/ErdosProblems/tree/main/problems/919}{Fuentes y comprobaciones}\par}
+\end{document}
