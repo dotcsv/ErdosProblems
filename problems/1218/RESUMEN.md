@@ -4,6 +4,8 @@
 
 **20 de diciembre de 2026 · Avance parcial.** Hemos obtenido la coloración pedida con una hipótesis adicional sobre cómo se organizan ciertos conjuntos infinitos. Queda abierta la pregunta de si basta con la hipótesis generalizada del continuo, abreviada GCH.
 
+El 21 de diciembre de 2026, Erdős Problem a Day calificó este envío como [PARTIAL](https://erdosproblemaday.com/submission/wzv9xk). Su revisión por IA verificó en Lean las dos implicaciones condicionales. El teorema 6 y los corolarios 7 y 8 quedaron fuera de esa comprobación.
+
 ## El reto
 
 Imagina una colección de puntos tan grande que hay varios tamaños de infinito en juego. Cada tres puntos forman una cara. Puedes dejarla en blanco o pintarla de uno de los colores de una lista numerada. Hay dos reglas.

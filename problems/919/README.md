@@ -28,7 +28,7 @@ An additional [Lean result](lean/EH919.lean) finds the least size of an uncounta
 
 **20 December 2026 · Lean checked locally · specialist review and priority pending.**
 
-Submitted to [Erdős Problem a Day](https://erdosproblemaday.com/problem/919) on 20 December 2026. Receipt confirmed. Verdict pending.
+Submitted to [Erdős Problem a Day](https://erdosproblemaday.com/problem/919) on 20 December 2026. The AI review on 21 December marked it [VERIFIED](https://erdosproblemaday.com/submission/jhvjxb) after checking the ℵ₁ statement in Lean and reading the paper.
 
 Shift graphs already give the cardinal example under the continuum hypothesis. [Honzík, Remark 3.16](https://arxiv.org/pdf/2510.27618v5#page=20) explicitly states failure of chromatic compactness at ω₂. The distinction between graphs of size exactly ℵ₂ and arbitrarily large graphs is discussed in [Section 6](paper.pdf#page=5) and [Davis's research discussion](https://github.com/1337isnot1337/solved-conjectures/issues/975#issuecomment-7211754861). We have not located an earlier unconditional proof at the specified size. We make no claim of absolute priority.
 

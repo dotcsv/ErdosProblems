@@ -13,7 +13,7 @@ Write $\mu=\aleph_\omega$ and $\kappa=\mu^+$. The target is $\kappa\nrightarrow(
 | The exact and almost characters agree for each uniform ultrafilter on an infinite set, including singular sizes. This answers [Gitik's Question 4](https://www.math.tau.ac.il/~gitik/str-spectrum2.pdf#page=6) in the sense of character. | [Companion paper](character/paper.pdf) · [TeX](character/paper.tex) · [Lean](character/FilterCharacter.lean) | [Six local checkers](character/checks/kernels.json), including a corollary for maximal ideals |
 | The consistency strength of the target together with $\mu$ strong limit and $2^\mu>\mu^+$ is that of a measurable cardinal $\rho$ with $o(\rho)=\rho^{++}$. This addresses [Garti, Hayut and Shelah, Question 2.9, part 2](https://arxiv.org/pdf/2502.16625v2#page=19). | [Companion paper](forcing/paper.pdf) · [TeX](forcing/paper.tex) · [Antecedents and scope](forcing/) | Written forcing proof, including a variable block construction |
 
-Erdős Problem a Day acknowledged the [partial submission](https://github.com/dotcsv/ErdosProblems/tree/e55e35675b7fb6daad933ed3481658705c70502a/problems/1168) on 20 December 2026 under reference **6dts3p**. The receipt confirms that it entered the queue. No public verdict was available at the time.
+Erdős Problem a Day acknowledged the [partial submission](https://github.com/dotcsv/ErdosProblems/tree/e55e35675b7fb6daad933ed3481658705c70502a/problems/1168) on 20 December 2026 under reference **6dts3p**. The AI review on 21 December marked it [PARTIAL](https://erdosproblemaday.com/submission/6dts3p). It checked Theorem 1 in Lean. Theorem 2 and the two companion papers were outside its scope.
 
 ## How the parts fit together
 

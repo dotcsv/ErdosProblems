@@ -8,6 +8,8 @@ Imagine an ordered line of points. Colour the link between each pair red or blue
 
 Proposed full negative answer. Lean checks the colouring argument. Specialist review is pending.
 
+On 21 December 2026, [Erdős Problems](https://www.erdosproblems.com/1170) linked the [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000132&version=1) record under recent developments. The link carries no endorsement from the catalogue.
+
 ### Attempts and reviews
 
 | Reviewed | Submission | EPAD verdict |

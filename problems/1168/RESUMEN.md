@@ -9,7 +9,7 @@ Si el tamaño de la red es $\aleph_{\omega+1}$, ¿se puede hacer usando los axio
 
 **El problema general sigue abierto en nuestro trabajo.** Lo que hemos obtenido son dos condiciones que permiten construir la red y respuestas a dos preguntas relacionadas. Las tres piezas tienen alcances distintos.
 
-El 20 de diciembre de 2026 [Erdős Problem a Day](https://erdosproblemaday.com/problem/1168) confirmó la entrada en cola del [envío parcial](https://github.com/dotcsv/ErdosProblems/tree/e55e35675b7fb6daad933ed3481658705c70502a/problems/1168) con referencia **6dts3p**. En ese momento aún no había dictamen público.
+El 20 de diciembre de 2026 [Erdős Problem a Day](https://erdosproblemaday.com/problem/1168) confirmó la entrada en cola del [envío parcial](https://github.com/dotcsv/ErdosProblems/tree/e55e35675b7fb6daad933ed3481658705c70502a/problems/1168) con referencia **6dts3p**. La revisión por IA del 21 de diciembre lo calificó como [PARTIAL](https://erdosproblemaday.com/submission/6dts3p). Comprobó el teorema 1 en Lean. Quedan sin revisar el teorema 2 y los dos artículos complementarios.
 
 ## 1. Cuándo sabemos construir la red
 

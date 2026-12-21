@@ -28,7 +28,7 @@ También demostramos en [Lean](lean/EH919.lean) que el tamaño mínimo de un sub
 
 **20 de diciembre de 2026 · Lean comprobado localmente · pendientes el arbitraje humano y la confirmación de prioridad.**
 
-Enviado a [Erdős Problem a Day](https://erdosproblemaday.com/problem/919) el 20 de diciembre de 2026. El sitio confirmó la recepción. Dictamen pendiente.
+Enviado a [Erdős Problem a Day](https://erdosproblemaday.com/problem/919) el 20 de diciembre de 2026. El 21 de diciembre la revisión por IA calificó el envío como [VERIFIED](https://erdosproblemaday.com/submission/jhvjxb) tras comprobar en Lean la versión de ℵ₁ y leer el artículo.
 
 Bajo la hipótesis del continuo ya se conocía el ejemplo cardinal mediante grafos de desplazamiento. [Honzík, observación 3.16](https://arxiv.org/pdf/2510.27618v5#page=20) afirma explícitamente el fallo de la compacidad cromática en ω₂. La [sección 6 del artículo](paper.pdf#page=5) y [la discusión de Davis](https://github.com/1337isnot1337/solved-conjectures/issues/975#issuecomment-7211754861) explican la diferencia entre tamaño exacto y tamaño arbitrario. No hemos localizado una prueba anterior incondicional del tamaño exigido. La prioridad sigue abierta.
 

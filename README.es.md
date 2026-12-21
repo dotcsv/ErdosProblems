@@ -4,13 +4,13 @@ Imagina que escribes una lista de números y te prohíben añadir cualquier suma
 
 Usamos IA para desarrollar demostraciones, buscar errores y formalizar resultados en Lean. En cada ficha explicamos la pregunta, qué hemos intentado y qué queda por comprobar.
 
-[English](README.md) · **20 de diciembre de 2026 · 17 problemas · 27 dictámenes públicos recogidos** · [1 fe de erratas](https://erdosproblemaday.com/submission/stgcnu)
+[English](README.md) · **21 de diciembre de 2026 · 17 problemas · 31 dictámenes públicos recogidos** · [1 fe de erratas](https://erdosproblemaday.com/submission/stgcnu)
 
 ## Cómo leer los colores
 
 Cada color resume la revisión por IA de **un envío** en [Erdős Problem a Day](https://erdosproblemaday.com/submissions). Un verde puede corresponder a un caso particular. Lean comprueba el enunciado preciso de cada archivo. La revisión científica y la prioridad se evalúan por separado.
 
-| 🟢 4 verificados | 🟡 9 parciales | ⚪ 13 sin verificar | 🔴 1 refutado |
+| 🟢 6 verificados | 🟡 11 parciales | ⚪ 13 sin verificar | 🔴 1 refutado |
 |---|---|---|---|
 | Argumento comprobado | Parte comprobada | Pasos clave sin comprobar | Error en la prueba |
 
@@ -18,10 +18,10 @@ Cada color resume la revisión por IA de **un envío** en [Erdős Problem a Day]
 
 | Problema | Dictámenes | Estado actual |
 |---|---|---|
-| [#918 · Una paleta infinita](problems/918/README.es.md) | [⏳ En cola](https://erdosproblemaday.com/problem/918) | Respuesta afirmativa completa a la segunda pregunta en ZFC, con ℵ<sub>ω+1</sub> vértices. Comprobada en dos versiones de Lean. Falta revisión humana. |
-| [#919 · Cuándo se agotan los colores](problems/919/README.es.md) | [⏳ En cola](https://erdosproblemaday.com/problem/919) | Respuesta afirmativa completa al apartado ℵ₁ en ZFC. Comprobada localmente en Lean. Falta revisión humana. |
-| [#1168 · Redes sin triángulos de color](problems/1168/RESUMEN.md) | [⏳ En cola](https://erdosproblemaday.com/problem/1168) | Dos criterios suficientes. Lean verifica el primero y un resultado sobre ultrafiltros. La prueba de consistencia está en papel. Sigue abierto en ZFC. |
-| [#1218 · Colorear ternas](problems/1218/RESUMEN.md) | [⏳ En cola](https://erdosproblemaday.com/problem/1218) | Con GCH, cualquiera de dos principios de cuadrado da la coloración buscada. Lean verifica ambas implicaciones. Sigue abierto si basta GCH. |
+| [#918 · Una paleta infinita](problems/918/README.es.md) | [🟢 1](https://erdosproblemaday.com/submission/w7bjbd) | Respuesta afirmativa completa a la segunda pregunta en ZFC, con ℵ<sub>ω+1</sub> vértices. Comprobada en dos versiones de Lean. Falta revisión humana. |
+| [#919 · Cuándo se agotan los colores](problems/919/README.es.md) | [🟢 1](https://erdosproblemaday.com/submission/jhvjxb) | Respuesta afirmativa completa al apartado ℵ₁ en ZFC. Honzík ya enunció el fallo de compacidad en ω₂. Falta revisión humana. |
+| [#1168 · Redes sin triángulos de color](problems/1168/RESUMEN.md) | [🟡 1](https://erdosproblemaday.com/submission/6dts3p) | Dos criterios suficientes. Lean verifica el primero y un resultado sobre ultrafiltros. La prueba de consistencia está en papel. Sigue abierto en ZFC. |
+| [#1218 · Colorear ternas](problems/1218/RESUMEN.md) | [🟡 1](https://erdosproblemaday.com/submission/wzv9xk) | Con GCH, cualquiera de dos principios de cuadrado da la coloración buscada. Lean verifica ambas implicaciones. Sigue abierto si basta GCH. |
 | [#839 · Sumas consecutivas](problems/839/README.es.md) | 🟢 2 | Dos cotas verificadas. Falta saber si la densidad natural inferior o la logarítmica tienen que ser cero. |
 | [#1170 · Dos colores y órdenes infinitos](problems/1170/README.es.md) | 🟢 1 🟡 1 | Propuesta de respuesta negativa completa. Lean verifica la construcción. Falta revisión de especialistas. |
 | [#25 · Reglas que se activan al contar](problems/25/README.es.md) | ⚪ 4 | Cuatro casos restringidos comprobados en Lean. Queda el caso general. |

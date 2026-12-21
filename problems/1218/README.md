@@ -4,6 +4,8 @@
 
 **Partial result, 20 December 2026.** We obtain the requested coloring assuming GCH and either of two square principles. Whether GCH alone suffices remains open here.
 
+On 21 December 2026, Erdős Problem a Day marked this submission [PARTIAL](https://erdosproblemaday.com/submission/wzv9xk). Its AI review checked the two conditional implications in Lean. Theorem 6 and Corollaries 7 and 8 were outside its scope.
+
 ## Why four points matter
 
 Color all triples of a very large set with the nonnegative integers. Every four points determine four triples. If those four triples have the same color, it must be zero. At the same time, every subset of a specified infinite size must contain a triple of positive color. Can both requirements be met?

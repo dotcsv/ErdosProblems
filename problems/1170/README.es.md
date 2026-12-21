@@ -8,6 +8,8 @@ Imagina una fila ordenada de puntos. Pinta de rojo o azul la unión entre cada p
 
 Propuesta de respuesta negativa completa. Lean verifica la construcción. Falta revisión de especialistas.
 
+El 21 de diciembre de 2026, [Erdős Problems](https://www.erdosproblems.com/1170) enlazó la entrada de [Palomar](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000132&version=1) en su apartado de novedades. El enlace no implica que los responsables del catálogo avalen la solución.
+
 ### Intentos y revisiones
 
 | Revisión | Envío | Dictamen EPAD |
