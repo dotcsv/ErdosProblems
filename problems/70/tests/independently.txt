@@ -1,0 +1,3 @@
+decreasing {'schemes': 23, 'triple': 33810, 'families': 1127}
+blocks {'total orders': 226, 'triples': 131450, 'dec': 99825, 'R': 17435, 1: 4290, 2: 4950, 3: 4950}
+descent {'valid': 815774, 'fixed': 9328, 'z overlap': 765370, 'same first rows': 584013, 'remaining': 175666, 'replacement': 46767}

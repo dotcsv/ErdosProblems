@@ -4,7 +4,7 @@ What happens if you build a list of numbers and ban every sum of consecutive ear
 
 We use AI to develop proofs, test arguments and formalize selected results in Lean. Each page explains the question, what we tried and what still needs checking.
 
-[Español](README.es.md) · **21 December 2026 · 17 problems · 31 public reviews listed** · [1 erratum](https://erdosproblemaday.com/submission/stgcnu)
+[Español](README.es.md) · **21 December 2026 · 18 problems · 31 public reviews listed** · [1 erratum](https://erdosproblemaday.com/submission/stgcnu)
 
 ## How to read the colours
 
@@ -20,6 +20,7 @@ The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submiss
 |---|---|---|
 | [#918 · An infinite palette](problems/918/) | [🟢 1](https://erdosproblemaday.com/submission/w7bjbd) | Full affirmative answer to the second question in ZFC, at ℵ<sub>ω+1</sub> vertices. Checked locally in two Lean versions. Specialist review pending. |
 | [#919 · When colours run out](problems/919/) | [🟢 1](https://erdosproblemaday.com/submission/jhvjxb) | Full affirmative answer to the ℵ₁ question in ZFC. Honzík already stated the failure of compactness at ω₂. Specialist review pending. |
+| [#70 · Triples of real numbers](problems/70/) | No verdict | Partial result for all β < ω³ and finite blue sizes ≥ 2. Lean checks the final selection under explicit hypotheses. |
 | [#1168 · Avoiding triangles](problems/1168/) | [🟡 1](https://erdosproblemaday.com/submission/6dts3p) | Two sufficient criteria. Lean checks the first and a result on ultrafilters. The consistency proof is on paper. The ZFC question remains open. |
 | [#1218 · Coloring triples](problems/1218/) | [🟡 1](https://erdosproblemaday.com/submission/wzv9xk) | Under GCH, either of two square principles gives the required coloring. Lean verifies both implications. The question under GCH alone remains open here. |
 | [#839 · Consecutive sums](problems/839/) | 🟢 2 | Two bounds verified. Neither settles whether lower natural density or logarithmic density must vanish. |
@@ -40,6 +41,7 @@ The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submiss
 
 - **#918** · [Paper](problems/918/paper.pdf) · [Lean 4.37.1](problems/918/lean/) · [Lean 4.34.1 with Formal Conjectures](problems/918/checks/compat-4.34.1/) · [Checks](problems/918/checks/) · [Summary in Spanish](problems/918/RESUMEN.pdf)
 - **#919** · [Paper](problems/919/paper.pdf) · [Lean 4.37.1](problems/919/lean/) · [Checks](problems/919/checks/) · [Summary in Spanish](problems/919/RESUMEN.pdf)
+- **#70** · [Paper](problems/70/paper.pdf) · [Lean 4.37.1](problems/70/FORMALIZATION.md) · [Finite checks](problems/70/tests/) · [Summary in Spanish](problems/70/RESUMEN.md)
 - **#1168** · [Criteria](problems/1168/paper.pdf) · [Lean 4.37.1](problems/1168/lean/) · [Ultrafilters](problems/1168/character/) · [Consistency](problems/1168/forcing/) · [Summary in Spanish](problems/1168/RESUMEN.md)
 - **#1218** · [Paper](problems/1218/paper.pdf) · [Lean 4.37.1](problems/1218/lean/) · [Catalogue comparison](problems/1218/checks/Compare1218.lean) · [Summary in Spanish](problems/1218/RESUMEN.md)
 - **#1170** · [Paper](problems/1170/proof/solution/paper.pdf) · [Lean 4.32](problems/1170/proof/lean/) · [Additional checks](problems/1170/#additional-checks)

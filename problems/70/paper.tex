@@ -1,0 +1,1076 @@
+% Self-contained bibliography. Run XeLaTeX twice, or use Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[unicode,colorlinks]{hyperref}
+\definecolor{pine}{HTML}{005D54}
+\definecolor{ink}{HTML}{132D3D}
+\definecolor{slate}{HTML}{425E6D}
+\hypersetup{urlcolor=pine,linkcolor=pine,citecolor=pine,
+ pdfauthor={DotCSV and OpenAI Codex},
+ pdftitle={Triple colourings of the real line and the first uncountable ordinal},
+ pdfsubject={Red order types below omega cubed and finite blue sets}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt plus 1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\makeatletter
+\def\ps@paper{\def\@oddhead{\small\sffamily\color{slate}%
+  DotCSV\hfill Triple colourings\quad/\quad Manuscript for review}%
+  \def\@oddfoot{\hfill\small\sffamily\color{slate}\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\blue}{\mathrm{blue}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\lex}{<_{\mathrm{lex}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\begin{document}
+
+\noindent{\sffamily\bfseries\color{ink}\LARGE
+Triple colourings of the real line and \(\boldsymbol{\omega_1}\)\par}
+\smallskip
+\noindent{\sffamily\large\color{pine}Red order types below \(\omega^3\) and finite blue sets\par}
+\medskip
+\noindent{\sffamily\color{slate}21 December 2026 (UTC)\par}
+\smallskip
+\noindent{\small DotCSV initiated and funded the project.
+OpenAI Codex developed the mathematical argument and wrote this manuscript.\par}
+\medskip
+
+\noindent\textbf{Abstract.}
+For each ordinal \(\beta<\omega^3\) and each integer \(2\le n<\omega\),
+we prove in ZFC that
+\[
+  \omega_1\longrightarrow(\beta,n)^3
+  \qquad\text{and}\qquad
+  L\longrightarrow(\beta,n)^3
+  \quad\text{for every uncountable }L\subseteq\R .
+\]
+There are no regularity assumptions on the colouring. The argument
+works on the triangles of certain graphs and uses proper forcing
+locally. We construct a clique indexed by increasing tuples of
+integers. For suitable triples of indices, the colour depends only
+on the first two tuples and the position where the third leaves the
+second. A finite Ramsey argument then allows us to concatenate any
+prescribed finite number of red copies of \(\omega^2\).
+
+\section{The problem and the result}
+
+For a linearly ordered set \(L\), write \([L]^d\) for its
+\(d\)-element subsets. The relation \(L\longrightarrow(\beta,n)^3\)
+means that for every \(h:[L]^3\to\{\red,\blue\}\) there is a subset
+of order type \(\beta\) all of whose triples are red, or an
+\(n\)-element subset all of whose triples are blue. Order type refers
+to the induced order alone. We impose no closure condition.
+
+Erd\H{o}s and Rado \cite[Theorem~31, (30)]{ER} obtained the relation
+with \(n=4\) and \(\beta<\omega\cdot2\) for uncountable linear orders
+containing neither \(\omega_1\) nor its reverse. In particular their
+theorem applies to the real line. Erd\H{o}s
+\cite[p.~223, Problem~3]{E} asked whether the red target could be any
+countable ordinal and the blue target any finite size. This is
+Problem~70 in Bloom's catalogue \cite{Bloom}. We give a partial answer
+that covers both the usual order of the reals and the initial ordinal
+of cardinality \(2^{\aleph_0}\).
+
+\begin{theorem}\label{thm:main}
+For every \(\beta<\omega^3\) and every integer \(2\le n<\omega\),
+\[
+                       \omega_1\longrightarrow(\beta,n)^3.
+\]
+The same relation holds for every uncountable subset of the real line
+with its usual order, and hence for the line itself. It also holds
+for the initial ordinal of cardinality \(2^{\aleph_0}\).
+\end{theorem}
+
+\paragraph{Earlier bounds.}
+Jones \cite[p.~9, Questions~2 and~3]{J00} singled out the cases
+\(\R\longrightarrow(\omega\cdot2,4)^3\) and
+\(\omega_1\longrightarrow(\omega\cdot2+2,4)^3\).
+He proved the ordinal relation in \cite{J07} for
+\(\beta=\omega+m\) and arbitrary finite \(m,n\).
+His results for partially ordered sets \cite{J08} give, in particular,
+the same bounds on every uncountable set of reals, as well as
+\((\omega\cdot2+1,4)^3\) there.
+Indeed, his point-partition hypothesis holds since every uncountable
+set of reals contains an increasing sequence of type \(\omega\).
+Otherwise its reverse order would be a well-order, necessarily
+countable by separability.
+Jones \cite{J18} subsequently obtained
+\(\omega_1\longrightarrow(\omega\cdot2+1,n)^3\) for all finite \(n\).
+For the special case of four blue points, Komj\'ath
+\cite[end of 10/A]{K} attributes the stronger ordinal relation
+\(\omega_1\longrightarrow(\omega^2+1,4)^3\) to unpublished work of
+Schipperus.
+
+A note by Rusakiewicz \cite[Theorems~1 and~5]{R}
+gives the bound \(\omega\cdot2+1\) for all finite \(n\)
+on uncountable sets of reals and, more generally, on the class of
+orders in the theorem of Erd\H{o}s and Rado. On the full line, when the red class of increasing triples
+has the Baire property or is Lebesgue measurable,
+\cite[Theorem~4]{R} gives a perfect red set or blue sets of
+every finite size. This covers all countable red targets
+under those regularity hypotheses.
+The increasing-pairs graph used in our application to the line
+appears explicitly in \cite[\S4.3]{R}, in the context of Jones's
+graph method. Our proof below does not invoke any of these triple
+partition relations.
+
+\paragraph{Outline.}
+We work on a graph whose lack of an uncountable independent set
+survives proper forcing. A local form of a partition principle of
+Todor\v{c}evi\'c gives a supply of finite sets, each meeting the
+neighbourhoods of many earlier vertices. They allow us to construct
+a common uncountable set of neighbours at the end of a countable
+recursion. Induction on \(n\) controls the blue links of single
+vertices and certain limits of these links. We then build a
+finite-height tree of labels. Its first-difference positions
+determine which of two finite arguments applies to a triple.
+Finally we choose nested initial segments of one branch to arrange
+the red blocks in order. Only the countable red witness or the
+finite blue witness has to pass back to the original universe.
+
+\section{Two local uses of proper forcing}\label{sec:forcing}
+
+We use the forcing theorem and the standard facts about proper
+forcing in \cite[Chs.~14 and~31]{Jech}. In particular, ccc forcings
+are proper, proper forcings preserve \(\omega_1\), and countable
+support iterations of proper forcings are proper by Shelah's
+iteration theorem \cite{Shelah}, \cite[Theorem~31.15]{Jech}.
+Throughout, a proper extension means a generic extension by a
+proper forcing, allowing the trivial forcing. Statements about
+all such extensions can equivalently be expressed by the forcing
+relation.
+
+\begin{definition}
+A graph \(E\subseteq[X]^2\) on an uncountable \(X\subseteq\omega_1\)
+is \emph{persistent} if in every proper extension it has no
+uncountable independent set.
+\end{definition}
+
+Persistence is preserved by proper forcing and passes to every
+uncountable induced subgraph, including one on a newly chosen
+subset in a proper extension. Indeed a condition forcing a failure
+in a further extension would, by restriction below a condition and
+two-step iteration, contradict the original persistence.
+
+\subsection{Finite sets of neighbours}
+
+For two sets of ordinals we write \(A<B\) when every element of \(A\)
+is strictly below every element of \(B\), and similarly for finite
+lists of ordinals. The following local form of the finite-set
+alternative in Todor\v{c}evi\'c's partition relation \cite{T}
+suffices. We give the side-condition argument, following the
+method of Miyamoto \cite[\S1]{M}, so the proof can start in an
+arbitrary universe of ZFC.
+
+\begin{lemma}\label{lem:packets}
+If \(E\) is persistent on \(X\), there are an uncountable
+\(A\subseteq X\) and an uncountable family \(\DD\) of pairwise
+disjoint nonempty finite subsets of \(X\) such that
+\[
+  a\in A,\quad D\in\DD,\quad a<\min D
+  \quad\Longrightarrow\quad
+  \text{some }v\in D\text{ satisfies }\{a,v\}\in E .
+  \tag{1}\label{eq:packets}
+\]
+\end{lemma}
+
+\begin{proof}
+By increasing enumeration we may take \(X=\omega_1\).
+Suppose the conclusion fails. For every unbounded
+\(A\subseteq\omega_1\) and every family \(\BB\) of nonempty
+finite sets with unbounded minima, there is a
+\(\delta<\omega_1\) such that
+\[
+    b\in\BB,\quad \min b\ge\delta
+    \quad\Longrightarrow\quad
+    \text{some }\alpha\in A\cap\delta
+       \text{ has no neighbour in }b .
+ \tag{2}\label{eq:avoid}
+\]
+Otherwise, for each \(\delta\) a member of \(\BB\) with minimum
+at least \(\delta\) would meet the neighbourhood of every point
+of \(A\cap\delta\). Recursing for \(\omega_1\) steps, choose
+a point of \(A\) above all earlier choices, a larger cut
+\(\delta\), and such a finite set above the cut. The chosen points
+and finite sets satisfy \eqref{eq:packets}.
+
+Fix a sufficiently large regular \(\kappa>\omega_1\). Write
+\(H_\kappa\) for the sets of hereditary size below \(\kappa\), and
+\(\delta_L=L\cap\omega_1\) for \(L\prec H_\kappa\) countable.
+A condition in \(\PP\) is a pair \((\MM,s)\) with the following
+properties.
+\begin{enumerate}
+\item \(\MM\) is a finite \(\in\)-chain of countable elementary
+submodels of \(H_\kappa\), each containing \(E\).
+\item \(s\) is a finite independent set in \(E\). For consecutive
+\(\alpha<\beta\) in \(s\), there is \(L\in\MM\) with
+\(\alpha<\delta_L\le\beta\).
+\end{enumerate}
+Stronger conditions enlarge both coordinates.
+We use that a countable model belonging to another model in a
+chain is a subset of it, by an enumeration in the larger model.
+Its height \(\delta_L\) belongs to the larger model as well.
+
+We verify properness. Let \(M\prec H_\Theta\) be countable for
+a sufficiently large regular \(\Theta\), containing the parameters,
+including \(H_\kappa\) and \(\PP\). Put \(N=M\cap H_\kappa\).
+Then \(N\prec H_\kappa\) and \(\delta_N=M\cap\omega_1\).
+One can append \(N\) to the chain of any condition in \(M\).
+In fact every condition whose chain contains \(N\) is
+\((M,\PP)\)-generic. To prove this, take a dense set \(D\in M\).
+Given any extension of such a condition, strengthen it to
+\(q\in D\). We shall find a member of \(D\cap M\) compatible
+with \(q\), proving predensity below the original condition.
+
+Write \(s_0=s_q\cap M\), \(\MM_0=\MM_q\cap M\), and
+\(b=s_q\setminus M\), with \(d=|b|\). The finite sets \(s_0,\MM_0\)
+belong to \(M\). If \(d=0\), elementarity gives
+\(q'\in D\cap M\) with \(s_{q'}=s_0\) and
+\(\MM_{q'}\supseteq\MM_0\). Otherwise let \(\BB\) consist of the
+increasing \(d\)-tuples \(b'\) above \(s_0\) for which some
+\(q'\in D\) satisfies
+\[
+                 s_{q'}=s_0\cup b',
+                 \qquad \MM_{q'}\supseteq\MM_0 .
+\]
+We identify an increasing tuple with its range when taking unions.
+The family \(\BB\) belongs to \(M\) by definition, and to
+\(H_\kappa\) by size, so it belongs to \(N\), even if \(D\)
+itself is too large for \(H_\kappa\). It contains \(b\), whose
+minimum is at least \(\delta_N\). A bound on the minima could be
+chosen in \(N\), so the minima must be unbounded.
+
+Write \(b=(\xi_1,\ldots,\xi_d)\). Separation of the points in
+\(s_q\) gives models
+\(N=N_1\in N_2\in\cdots\in N_d\) in its chain with
+\[
+   \delta_{N_i}\le\xi_i<\delta_{N_{i+1}}\quad(i<d),
+   \qquad \delta_{N_d}\le\xi_d .
+\]
+Starting with \(T_d=\BB\), let \(T_{i-1}\) consist of the
+\((i-1)\)-tuples having unboundedly many immediate extensions
+in \(T_i\). These families are in \(N\) and hence in each \(N_i\).
+Backwards induction puts the length-\(i\) prefix of \(b\) in
+\(T_i\) for every \(i\). Indeed the length-\((i-1)\) prefix is in
+\(N_i\), since its entries are below \(\delta_{N_i}\). If its
+successors in \(T_i\) were bounded, a strict bound in \(N_i\)
+would be below \(\delta_{N_i}\), contrary to the successor
+\(\xi_i\). In particular the empty tuple belongs to \(T_0\).
+
+Build a tuple \(b'\in\BB\cap N\) one entry at a time.
+At a prefix in \(T_{i-1}\cap N\), its set \(A\) of possible
+successors in \(T_i\) is unbounded and belongs to \(N\).
+For \(A,\BB\) choose a cut as in \eqref{eq:avoid} in \(N\)
+by elementarity. This cut is below \(\delta_N\le\min b\).
+Thus there is an entry in \(A\) below the cut with no neighbour
+in \(b\). It automatically belongs to \(N\). This completes the
+recursion without requiring \(b\in N\). The definition of \(\BB\)
+and elementarity now supply \(q'\in D\cap M\) as required with
+\(s_{q'}=s_0\cup b'\).
+
+In either case the two conditions are compatible. All the models
+of \(q'\) are below \(N\) in the membership order, and \(q'\)
+retains every model of \(q\) below \(N\). The union of the chains
+is therefore a chain. The points in the union are independent,
+and \(N\) separates the internal points from the external ones.
+This finishes the genericity proof.
+
+Finally let \(\dot U\) name the union of the finite independent
+sets in the generic filter. Fix a name for a countable ordinal
+which strictly bounds \(\dot U\) if it is bounded in \(\omega_1\),
+and is zero otherwise. Choose \(M\) as above containing this name,
+and again put \(N=M\cap H_\kappa\).
+The condition \((\{N\},\{\delta_N\})\) is \((M,\PP)\)-generic.
+It forces the value of the name to be below \(\delta_N\), since
+the conditions in \(M\) deciding it are predense below this
+condition and decide values in \(M\cap\omega_1\). It also forces
+\(\delta_N\in\dot U\). Consequently \(\dot U\) is forced to be
+unbounded below this condition. The proper forcing restricted
+to that condition adds an uncountable independent set, contrary
+to persistence.
+\end{proof}
+
+\subsection{Simultaneous thinning}
+
+For infinite \(V\subseteq\omega\) and \(m<\omega\), let
+\(V_{\ge m}=\{i\in V:i\ge m\}\). A colouring of \([V]^d\)
+is \emph{eventually constant} on \(V\) if it is constant on
+\([V_{\ge m}]^d\) for some \(m\).
+
+\begin{lemma}\label{lem:thin}
+Given an infinite \(W\subseteq\omega\) and at most \(\aleph_1\)
+finite colourings, each of some \([W]^d\) with \(1\le d<\omega\),
+in a proper extension there is an infinite \(V\subseteq W\)
+on which every given colouring is eventually constant.
+\end{lemma}
+
+\begin{proof}
+Process the colourings in a list of length at most \(\omega_1\).
+Choose an infinite homogeneous set for each, decreasing modulo
+finite sets. At each step there are only countably many prior
+sets. Their finite intersections are infinite, so the usual
+diagonal selection gives an infinite subset of \(W\) almost
+contained in each. Apply the infinite Ramsey theorem inside it.
+
+For the resulting family \(\mathcal F\), force with pairs
+\((s,F)\) consisting of a finite increasing list \(s\) from \(W\)
+and a finite \(F\subseteq\mathcal F\). Enlarge \(F\) and end-extend
+\(s\), requiring all new entries to lie in every member of the
+old \(F\). Conditions with the same \(s\) are centred. This
+forcing is \(\sigma\)-centred, hence ccc and proper. Arbitrarily
+long lists and the inclusion of each prescribed member of
+\(\mathcal F\) among the requirements are dense. The generic list
+gives an infinite set almost contained in every member of
+\(\mathcal F\), as desired.
+\end{proof}
+
+We will often have an uncountable set of parameters in
+\(\omega_1\) and a fixed finite list of tests for each parameter,
+each test with a fixed finite range. After Lemma~\ref{lem:thin},
+there are only countably many possible lists of thresholds and
+colours. On an uncountable subset of parameters the list is
+constant. Removing a finite initial part of \(V\) makes all these
+tests constant on the whole remaining domain, with the same
+colours for all retained parameters.
+
+\section{Induction on the finite size}\label{sec:induction}
+
+An \(E\)-clique is a set \(C\) with \([C]^2\subseteq E\). We call
+it red or blue according to the colour of all its triples.
+The following statement is the form in which we prove the theorem.
+
+\begin{proposition}\label{prop:graph}
+Let \(k\ge1\) and \(n\ge2\) be integers. If \(E\) is persistent
+on an uncountable \(X\subseteq\omega_1\), then every colouring
+\(h:[X]^3\to\{\red,\blue\}\) has a red \(E\)-clique of order type
+\(\omega^2\cdot k\) or a blue \(E\)-clique of size \(n\).
+\end{proposition}
+
+Fix \(k\). Let \(\Phi_n\) be the assertion of
+Proposition~\ref{prop:graph} for this \(k,n\), universally
+quantified over \(X,E,h\) in the universe under consideration.
+We prove by induction on \(n\) that every proper forcing forces
+\(\Phi_n\). This includes the trivial forcing. For \(n=2\)
+any edge works, and persistence guarantees an edge.
+
+Suppose \(n\ge3\) and that the assertion holds for \(n-1\).
+Work in a proper extension with a putative counterexample
+\(X,E,h\) to \(\Phi_n\). Two observations allow further local
+uses of forcing.
+
+\paragraph{Fixed witnesses.}
+The failure of both alternatives for these data persists in
+every further forcing extension. A finite blue witness would
+already have been present. For the red witness fix a bijection
+\(e:\omega\to\omega^2\cdot k\), with no monotonicity requirement.
+Consider the tree of finite sequences \((x_0,\ldots,x_{l-1})\)
+of distinct vertices forming a red \(E\)-clique and satisfying
+\[
+               x_i<x_j\quad\Longleftrightarrow\quad e(i)<e(j)
+               \qquad(i,j<l).
+\]
+A branch is exactly an enumeration of a witness in the required
+order. If the tree is well-founded, a ground-model ordinal rank
+decreasing along extensions still witnesses well-foundedness in
+every forcing extension. This argument concerns only the
+countable witness. It makes no assertion about the descent of
+an uncountable set of neighbours.
+
+\paragraph{Links and their limits.}
+In any further proper extension, let \(Y\subseteq X\) be
+uncountable. A point \(p\) adjacent in \(E\) to all of \(Y\)
+is outside \(Y\). Define its blue link on \(Y\) by
+\[
+   L_p=\bigl\{\{v,w\}\in E\cap[Y]^2:
+                    h(p,v,w)=\blue\bigr\},
+\]
+writing \(h\) on a list of distinct points for its value on
+their unordered triple. More generally suppose that
+\(p_s\), \(s\in[W]^d\), are such common neighbours, with
+\(W\subseteq\omega\) infinite and \(d\ge1\) finite. If for each
+pair in \(Y\) membership in \(L_{p_s}\) is eventually constant
+as \(\min s\) increases, let \(L\) be the graph of eventual
+membership. Every finite clique of \(L\) is a clique in one
+\(L_{p_s}\), by taking \(\min s\) above the thresholds for its
+finitely many pairs.
+
+\begin{lemma}\label{lem:link}
+On any uncountable subset of \(Y\), a link \(L_p\) or an eventual
+graph \(L\) as above admits an uncountable independent subset in
+some further proper extension.
+\end{lemma}
+
+\begin{proof}
+If the restricted graph were persistent, \(\Phi_{n-1}\) would
+apply to it and the restriction of \(h\). This use of induction
+is valid because the successive proper forcings compose to a
+proper forcing. A red clique of the prescribed type already
+works for \(E\). A blue clique of size \(n-1\) belongs, as a
+graph clique, to one link. Adjoining that link's point gives a
+blue \(E\)-clique of size \(n\). Both contradict the observation
+on fixed witnesses. Thus the restricted graph is not persistent.
+By definition, some condition in a proper forcing forces the
+required independent subset. Restrict to that condition.
+\end{proof}
+
+In particular we can prepare any finite list of such indexed
+families on a common infinite \(W\). Use Lemma~\ref{lem:thin}
+for membership in their links, one test for each family and
+each pair of \(Y\). Then apply Lemma~\ref{lem:link} successively
+to the resulting eventual graphs, restricting \(Y\) to an
+uncountable independent subset each time. On the final \(Y\),
+for each family and each pair \(e\in[Y]^2\),
+\[
+           e\notin L_{p_s}\quad
+           \text{whenever }\min s\text{ is sufficiently large}
+           \tag{3}\label{eq:zero}
+\]
+on the retained infinite set. The threshold may depend on
+\(e\). We may also remove the links of finitely many fixed
+common neighbours in the same way. All subsequent restrictions
+of the two sets preserve these properties.
+
+\section{A tree of labels}\label{sec:tree}
+
+Throughout this section the counterexample and the induction
+hypothesis of Section~\ref{sec:induction} are in force. We construct
+a clique in a further proper extension.
+
+\subsection{Supports and their order}
+
+For \(V\subseteq\omega\) infinite and \(r\ge1\) finite, identify a
+\emph{support} \(x\in[V]^r\) with its increasing list
+\((x_0,\ldots,x_{r-1})\). Order the supports lexicographically.
+For distinct supports of the same length write
+\[
+                       \delta(x,y)=\min\{i:x_i\ne y_i\}.
+\]
+The \emph{pattern} of several supports records all comparisons
+between their entries, including equalities. If \(x\lex y\)
+and \(a=\delta(x,y)\), we will often require
+\[
+            \{x_i:a\le i<r\}\cap\{y_i:a\le i<r\}=\varnothing .
+            \tag{4}\label{eq:disjoint}
+\]
+We concatenate lists by juxtaposition, using \(mw\) for the
+one-entry list \((m)\) followed by \(w\). When written
+\(s<t\) in a comparison of lists of integers, the inequality
+means separation of the entries, as in Section~\ref{sec:forcing}.
+For example \(u<m<w\) means that all entries of \(u\) are
+below \(m\) and all entries of \(w\) are above \(m\).
+Lists at either end may be empty.
+
+\begin{lemma}[Dependence on the first two supports]\label{lem:endpoint}
+For every positive finite \(r\), in some further proper extension
+there is an increasing map \(v\) from \([V]^r\) in lexicographic
+order into \(X\), for an infinite \(V\subseteq\omega\), with
+range an \(E\)-clique. For \(x\lex y\lex z\) satisfying
+\eqref{eq:disjoint} on \(x,y\), put
+\(a=\delta(x,y)\) and \(b=\delta(y,z)\). Then
+\begin{enumerate}
+\item the colour \(h(v(x),v(y),v(z))\) depends only on the
+pattern of \(x,y\) and the number \(b\),
+\item the colour is red if
+\[
+                 a\le b\qquad\text{and}\qquad
+                 x\cap[y_b,\max y]=\varnothing .
+                 \tag{R}\label{eq:red}
+\]
+\end{enumerate}
+There is no disjointness requirement involving \(z\).
+\end{lemma}
+
+\subsection{Recursive construction}
+
+We first prove a version with the first two supports fixed,
+before imposing invariance under changes of their entries.
+Start with an uncountable set \(Y\subseteq X\), an infinite
+\(W\subseteq\omega\), and a finite list of \emph{external
+families} \((p_s)_{s\in[W]^d}\) of common \(E\)-neighbours
+of \(Y\). Each family has its own fixed positive finite
+arity \(d\) and satisfies \eqref{eq:zero}. At the first call
+the list is empty. When restricting \(W\) we always keep the
+original support names, restricting all label maps and families
+by inclusion.
+
+The recursive claim at height \(r\) is that in some further
+proper extension there are an infinite \(V\subseteq W\) and
+an increasing map \(v:[V]^r\to Y\) with range an \(E\)-clique
+and the following properties.
+\begin{enumerate}
+\item[(i)] There is an uncountable \emph{tail} \(B\subseteq Y\)
+above the range, \(E\)-complete to it. For any two distinct
+labels in the range, the colour they form with a point of \(B\)
+is independent of that point.
+\item[(ii)] For \(x\lex y\lex z\) satisfying
+\eqref{eq:disjoint} on \(x,y\), the colour of their labels is
+independent of \(z\) once \(x,y,\delta(y,z)\) are fixed.
+\item[(iii)] For each external family, \(s\in[V]^d\) and
+\(y\lex z\) in \([V]^r\), assume \(s\cap y=\varnothing\).
+Then \(h(p_s,v(y),v(z))\) is independent of \(z\) once
+\(s,y,b=\delta(y,z)\) are fixed. Under the same disjointness
+assumption this colour is red if \(s<y_b\).
+\end{enumerate}
+All parts are asserted for inputs in any current proper
+extension. We prove the claim by induction on \(r\).
+
+\paragraph{Starting a row.}
+Obtain \(A,\DD\) inside \(Y\) from Lemma~\ref{lem:packets}
+applied to the persistent restriction of \(E\). All labels
+at this node will be chosen inside \(A\). Begin with \(A\)
+as the current uncountable set of available vertices, which
+we call the reservoir. We choose successive increasing first
+coordinates \(m\) from a decreasing supply of infinite subsets
+of \(W\), initially \(W\) itself. A \emph{row} at \(m\) consists
+of the labels with supports \(mw\), with \(w\) of length \(r-1\).
+We finish the whole row on an infinite set of possible remaining
+coordinates before choosing the next first coordinate.
+
+Take \(m\) to be the least integer in the current supply, and
+keep the rest of that supply above \(m\). Write \(F\) for the
+finite set of previously chosen first coordinates. Prepare the
+following finite list on the current reservoir.
+\begin{itemize}
+\item For each incoming family of arity \(d\) and each possible
+increasing list \(s_0\) from \(F\) of length at most \(d\), use
+the points \(p_{s_0s_1}\) as \(s_1\) ranges over the remaining
+supply with \(|s_1|=d-|s_0|\). We allow \(s_0\) to be empty.
+\item For every nonempty increasing list \(s_0\) from \(F\) of
+length at most \(r\), use the earlier row labels \(v(s_0s_1)\)
+with \(|s_1|=r-|s_0|\) and \(s_1\) from the remaining supply.
+\end{itemize}
+In both cases \(s_0<m<s_1\). If \(s_1\) is empty there is a
+single fixed point. All earlier row labels in the second item
+are already defined. After the first entry of \(s_0\) was
+chosen, every later selected coordinate and the entire current
+supply were retained in the domain on which its row was built.
+Moreover all the points in the list are external common
+\(E\)-neighbours of the current reservoir. For earlier rows
+this follows because we always continue inside their tails.
+
+Apply the preparation following Lemma~\ref{lem:link}.
+The fixed points now have empty links on the reduced reservoir,
+and the families of positive remaining arity satisfy
+\eqref{eq:zero} there. In particular the preparation is repeated
+after an initial part of an index has been fixed.
+Eventual vanishing as the minimum of a whole index increases
+would give no such conclusion for a fixed first entry.
+
+\paragraph{Building the row.}
+If \(r>1\), apply the induction hypothesis at height \(r-1\)
+to this reservoir and supply, with the positive-arity families
+just obtained as external families. Prepend \(m\) to the
+supports in its output. Keep its tail from (i). If \(r=1\),
+choose one point of the reservoir with uncountably many later
+\(E\)-neighbours in the reservoir, and use these neighbours as
+the tail. Such a point exists. Otherwise a recursion of length
+\(\omega_1\) could avoid the countable union of the later
+neighbourhoods of all previously chosen points at every step,
+creating an uncountable independent set. Here the list \(w\)
+after \(m\) is empty. This is the base of the height induction.
+
+\paragraph{Preparing for later rows.}
+For each positive-arity family just used, denote its points
+temporarily by \(q_s\), where \(s\) is the remaining index
+\(s_1\). For each \(z'\) in the row's tail, consider
+\[
+                         h(q_s,v(mw),z').
+                         \tag{5}\label{eq:row}
+\]
+For every strict interleaving of \(s,w\), this is a colouring
+of increasing lists of length \(|s|+|w|\) from the row's
+retained supply. The entries of the sorted union specify \(s\)
+and \(w\) uniquely for a fixed interleaving. There are only
+finitely many such tests per \(z'\). Apply
+Lemma~\ref{lem:thin} and the observation following it. On
+a further infinite supply and an uncountable subset of
+the tail, the value in \eqref{eq:row} is constant for each
+family and interleaving, independently of \(z'\).
+For fixed points the corresponding colour is already red
+since the fixed links were removed and \(v(mw),z'\) are
+\(E\)-adjacent. Retain this subset of the tail as the next
+reservoir, and use only the remaining supply for future
+coordinates.
+
+\paragraph{The iteration.}
+Each step above can be carried out by proper forcing over
+the current universe. The lower-height assertion supplies
+a proper forcing for the whole recursive call, including
+names for its output. We retain the supplies, prepared families
+and thresholds from all recursive calls as well. At each step use
+the forcing theorem and the maximum principle to choose
+names for the next forcing and its data, restricting that
+next forcing below a condition if necessary. These choices
+are available in all preceding generic extensions by the
+height induction and Lemmas~\ref{lem:thin} and~\ref{lem:link}.
+Compose the finitely many operations in a row, and take
+the countable support iteration over the \(\omega\) rows.
+Shelah's theorem makes the iteration proper.
+
+Previously chosen reservoirs and families of disjoint finite
+sets remain uncountable. The requirements already obtained on
+fixed labels, pairs of old vertices, finite supports and
+thresholds persist. In particular, even if new infinite
+subsets of an old supply are added, all their finite supports
+are old. At the limit the set of selected first coordinates
+is infinite, and every \(r\)-element subset of it has a
+label in \(A\). The labels increase lexicographically and
+form an \(E\)-clique, since each later row was taken in the
+retained tail of each earlier row.
+
+\paragraph{A tail for the whole node.}
+We now obtain (i) in a further proper extension, without
+intersecting the successive reservoirs. Discard from \(\DD\)
+all sets that fail to lie above every label of the node.
+Only countably many are discarded, since there are countably
+many labels, their supremum is countable, and the members of
+\(\DD\) are disjoint. Retain uncountably many of a common
+finite size. For each such \(D\) colour each support by the
+first position, in the increasing enumeration of \(D\), of
+an \(E\)-neighbour of its label. This is defined by
+\eqref{eq:packets}. By Lemma~\ref{lem:thin} followed by
+uncountable pigeonhole on the position and threshold, we
+obtain an infinite subset of the selected coordinates and
+uncountably many \(D\)'s with a common position working for
+all remaining supports. The representatives in this position
+are distinct. They form an uncountable set \(B_0\subseteq Y\)
+above and \(E\)-complete to all remaining labels.
+
+For \(z'\in B_0\) and each pattern of two distinct supports
+\(x,y\), colour their sorted union by \(h(v(x),v(y),z')\).
+Include patterns with coincidences of entries. Each has
+fixed finite union size, and there are only finitely many
+patterns. A further application of Lemma~\ref{lem:thin} and
+uncountable pigeonhole gives \(V\) and \(B\subseteq B_0\)
+as in (i). This final operation uses the sets \(\DD\)
+chosen at the start of the node. The tail of a parent need
+not be contained in all the tails of its children.
+
+\paragraph{Checking the dependence assertions.}
+For (iii), take \(s\cap y=\varnothing\). Split the index
+\(s=s_0s_1\) at \(m=y_0\). The strict split is possible
+because \(m\notin s\). If \(s_1\) is empty the point was
+fixed and the link was removed. Otherwise, when \(b=0\),
+the label of \(z\) lies in the retained tail at \(m\), and
+\eqref{eq:row} gives independence of that label. In this
+case \(s<y_b\) would have made \(s_1\) empty. When \(b>0\)
+the two labels are in the same row at \(m\). Apply (iii)
+in that row to \(s_1\), which is disjoint from the remainder
+of \(y\), with divergence position \(b-1\). The extra
+inequality in the red clause passes to the child as well.
+This proves (iii).
+
+For (ii), three supports in one row reduce to that row.
+When only the first two are in the same row, independence
+follows from the tail of that row. When \(x\) is in an
+earlier row than \(y\), split \(x=s_0s_1\) at \(m=y_0\).
+The split is strict by \eqref{eq:disjoint}, and \(s_0\)
+is nonempty. Thus its label was handled by the second
+item in the preparation. The fixed case gives red.
+Otherwise \eqref{eq:row} applies if \(z\) is in a later
+row, and (iii) of the row at \(m\) applies if \(y,z\)
+share that row. These cases prove (ii) and complete
+the recursive construction.
+
+\subsection{Passing from fixed supports to patterns}
+
+\begin{proof}[Completion of the proof of Lemma~\ref{lem:endpoint}]
+Apply the construction with \(Y=X\), \(W=\omega\), and no
+external families. Thin the final infinite set by the ordinary
+infinite Ramsey theorem, once for each of the finitely many
+full triple patterns. For a fixed pattern, use the entries
+of the sorted union to reconstruct the three supports and
+colour the union by their triple colour. We retain (ii),
+and now the colour is invariant under order-preserving
+changes of the entries of the entire triple.
+
+Fix \(x,y\) satisfying \eqref{eq:disjoint} and a position
+\(b<r\). As a test third support, copy the first \(b\)
+entries of \(y\) and place the rest of the entries above
+both \(x\) and \(y\). The pattern of this test triple is
+determined by that of \(x,y\) and the position \(b\).
+By (ii) any \(z\) with \(y\lex z\) and \(\delta(y,z)=b\)
+gives the test colour. This proves the first assertion.
+
+Suppose next that \eqref{eq:red} holds. To see where the
+preparation of links was made, descend through the common
+initial segment of the three supports, of length
+\(a=\delta(x,y)\le b\). At the first difference of \(x,y\)
+the label of \(x\) comes from an earlier row. Its index
+after the common prefix is split at \(y_a\), and the
+unfixed part is passed down as an external index if
+\(a<b\). Continue in this way until processing \(m=y_b\),
+unless the index has already been exhausted. Every split
+is strict by \eqref{eq:disjoint}. Exhausting the index at
+any of these steps gives red by the fixed-link restriction.
+
+Otherwise write \(s\) for the remaining suffix of \(x\)
+above \(y_b\). At the preparation for the row \(m=y_b\)
+the corresponding family, with all earlier entries of \(x\)
+fixed, was made to satisfy \eqref{eq:zero}. Both \(v(y)\)
+and \(v(z)\) are in the reservoir on which this was done.
+The first belongs to the row itself and the second to a
+later row of the same node. By \eqref{eq:red} all entries
+of \(s\) exceed \(\max y\). Replace just \(s\) by a list
+of the same length in the final infinite set, above both
+\(y,z\), with minimum beyond the threshold in
+\eqref{eq:zero} for the pair \(\{v(y),v(z)\}\).
+The replacement belongs to the prepared family. At each
+node traversed, the final indices above the first index
+of the chosen row lie in the domain returned by that row,
+since every later supply was obtained by restriction. The pair
+is in \(E\), so the new triple is red. The replacement
+has preserved the pattern of the first two supports and
+the position \(b\). The first assertion, already proved,
+gives red for the original triple.
+\end{proof}
+
+\section{Decreasing first differences}\label{sec:decreasing}
+
+We now work with an array from Lemma~\ref{lem:endpoint}.
+All remaining choices use ordinary Ramsey theory and finite
+order patterns. Write \(h(x,y,z)\) for the colour of the
+labels of supports \(x\lex y\lex z\).
+
+Suppose \eqref{eq:disjoint} holds for \(x,y\) and put
+\(a=\delta(x,y)\). Delete the common prefix and read the
+remaining entries of \(x,y\) together in increasing order,
+writing \(X\) or \(Y\) according to their origin. A
+\emph{run} is a maximal consecutive string of a single
+letter. The first run consists of \(X\)'s. At the end of
+each run of \(X\) except its last run, record a \emph{cut}
+equal to \(a\) plus the number of \(X\)'s read so far.
+Do the same for \(Y\). Thus the cuts are position counts
+in the full supports, strictly between \(a\) and \(r\).
+Cuts of the two letters are allowed to be equal. The end
+count of the last run of either letter is \(r\).
+
+\begin{lemma}\label{lem:decreasing}
+Given \(n\) as above and a positive integer \(M\), take the
+height \(r\) sufficiently large. There is a set \(S\) of
+at least \(M\) positions in \(\{1,\ldots,r-1\}\) with the
+following property. Suppose \(x\lex y\lex z\) satisfy
+\eqref{eq:disjoint} on \(x,y\) and
+\[
+                 b=\delta(y,z)<\delta(x,y)=a .
+\]
+If the pair \(x,y\) has at most six runs and \(b,a\) and
+every cut belong to \(S\), then \(h(x,y,z)=\red\).
+\end{lemma}
+
+\begin{proof}
+A scheme consists of the alternating list of run letters and
+the weak order of the cuts, with their letters identified.
+Include \(b<a\) before all cuts. There are finitely many
+schemes, since at most four cuts are recorded.
+For each scheme, colour increasing lists of positions of
+the required length by assigning them in order to the
+distinct places in the scheme. This determines each run
+length by subtraction of consecutive counts for that
+letter, starting at \(a\) and ending at \(r\). It therefore
+determines the pattern of \(x,y\). Such a pattern is
+realized by assigning distinct increasing entries from the
+infinite set to the successive letters after a common
+prefix of length \(a\). The required \(z\) can always be
+chosen. Lemma~\ref{lem:endpoint} makes the colour
+well-defined. By successive applications of the finite
+Ramsey theorem, for \(r\) sufficiently large there is a
+set \(S\) of at least \(\max\{M,5(n-1)\}\) positions on
+which each scheme has a constant colour.
+
+Fix one scheme. We show how to reproduce it on every
+triple of \(n\) supports. Choose
+\[
+               r=a_0>a_1>\cdots>a_{n-1},\qquad
+               a_1,\ldots,a_{n-1}\in S ,
+\]
+leaving at least four members of \(S\) strictly between
+\(a_j\) and \(a_{j-1}\) for each \(j\ge1\). We may work
+temporarily with rational entries. Afterwards the finite
+linear order of the entries embeds increasingly in the
+infinite support set.
+
+Start with any increasing list \(x_0\) of length \(r\).
+At step \(j\ge1\) the previous supports agree on their
+first \(a_{j-1}\) entries. Let \(x_j\) copy the first
+\(a_j\) of those entries. For the pair of an old support
+and \(x_j\), use position \(a_j\) for the first difference.
+Place all the scheme's cuts, with the specified order and
+equalities, at members of \(S\) in
+\((a_j,a_{j-1})\). The old support supplies the \(X\)'s
+and \(x_j\) supplies the \(Y\)'s.
+
+Every \(Y\)-run between two \(X\)-runs can be inserted in
+the gap immediately after the intervening \(X\)-cut. If
+the cut is \(c\), the two entries in positions \(c-1,c\)
+are common to all old supports because \(c<a_{j-1}\).
+Insert the prescribed number of new rational entries
+in this gap. If the word ends in \(Y\), put its final
+\(Y\)-run above all entries of all old supports. These
+instructions also cover a word ending in \(X\), since then
+every \(Y\)-run lies between two \(X\)-runs. All new
+entries can be chosen distinct from previous ones. The
+last \(X\)-run takes in the rest of each old support,
+including any part where those supports have already
+diverged. Since the word starts in \(X\), the new support
+is lexicographically larger than each old one.
+
+Thus for \(i<j<l\) the pair \(x_i,x_j\) has the desired
+runs and cuts, and the two first differences are \(a_j\)
+and \(a_l<a_j\), respectively. Every triple has the
+constant colour of the scheme. A blue scheme would give
+a blue \(E\)-clique of size \(n\), contrary to the
+counterexample. This proves the lemma.
+\end{proof}
+
+\section{Selecting the red blocks}\label{sec:projection}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:graph}]
+Choose the height by Lemma~\ref{lem:decreasing} with
+\(M=k+1\), then take
+the array of Lemma~\ref{lem:endpoint} at this height.
+In the set \(S\) given by Lemma~\ref{lem:decreasing}
+choose \(k+1\) positions
+\[
+                    b_k<\cdots<b_2<b_1<t<r .
+\]
+Fix an increasing list \(T\) of length \(b_1\) from the
+final infinite set, and write \(P_j\) for its prefix of
+length \(b_j\). We use a \emph{piece} to mean a nonempty
+increasing list of consecutive entries within one support.
+The selected supports are
+\[
+             P_j A_{j,l} B_{j,l,m},
+             \qquad 1\le j\le k,\quad l,m<\omega ,
+             \tag{6}\label{eq:blocks}
+\]
+where \(A_{j,l}\) has length \(t-b_j\) and \(B_{j,l,m}\)
+has length \(r-t\). Call these the row and terminal pieces,
+respectively. All distinct variable pieces are above \(T\),
+pairwise disjoint and pairwise separated. For each \(j\)
+the row pieces increase with \(l\), and for fixed \(j,l\)
+the terminal pieces increase with \(m\) above \(A_{j,l}\).
+To realize this, give \(A_{j,l}\) weight \(l\) and
+\(B_{j,l,m}\) weight \(l+m+1\). There are only finitely many
+pieces of each weight. Assign successive pieces in order of
+increasing weight with ties broken arbitrarily.
+
+The key is that \(P_j\) is a prefix of every earlier
+\(P_i\). If \(i<j\), any support in block \(i\) continues
+along \(T\) at position \(b_j\), while every support
+in block \(j\) takes a larger value there. The first
+difference is \(b_j\), and the block order agrees with
+the order of \(j\). Within a block the row order agrees
+with \(l\), and inside one row the order agrees with \(m\).
+The resulting \(E\)-clique has order type
+\(\omega^2\cdot k\).
+
+Each pair has disjoint suffixes after its common prefix.
+Each suffix consists of at most three pieces, counting a
+possible part of \(T\). Thus there are at most six runs,
+and the first differences and all cuts are among the
+chosen positions \(b_1,\ldots,b_k,t\).
+
+Take \(x\lex y\lex z\) in \eqref{eq:blocks} and write
+\(a=\delta(x,y)\), \(b=\delta(y,z)\).
+If \(a>b\), Lemma~\ref{lem:decreasing} applies. In particular
+this deals with \(y,z\) in different blocks, since the
+departure position of the later block is smaller than
+any possible first difference in the earlier blocks.
+If \(y,z\) are in one row, then \(b=t\). The terminal
+piece of \(y\) is separated from all other pieces, so
+\(x\cap[y_b,\max y]=\varnothing\) and \eqref{eq:red}
+applies.
+
+It remains to treat \(y,z\) in distinct rows of the same
+block \(j\), with \(a\le b\). Then \(a=b=b_j\).
+After deleting the common prefix, the suffixes of \(x,y\)
+can be written as \(D U V\) and \(A B\), respectively.
+Here \(U,V\) and \(A,B\) are the respective row and terminal
+pieces. If \(x\) is in block \(j\), the list \(D\) is empty
+and \(U<A\). If \(x\) is in an earlier block \(i<j\), the
+list \(D\) is the part of \(T\) from position \(b_j\) up to
+position count \(b_i\), before all variable pieces.
+Unless \eqref{eq:red} already applies, at least one of \(U,V\)
+lies strictly between \(A\) and \(B\). There are exactly
+three possibilities.
+
+\begin{enumerate}
+\item \(U<A<V<B\). The initial list \(DU\) in the first
+support and \(A\) in the second both have length \(t-b_j\).
+Use \(n\) test supports with common prefix of length \(b_j\).
+Choose their pieces up to position count \(t\) in increasing
+order by support index, and above all these choose the
+terminal pieces in increasing order as well.
+
+\item \(A<U<V<B\). Here \(D\) is nonempty. Use \(n\)
+test supports with a common prefix of length \(b_j\),
+followed by pieces \(D_s U_s V_s\) ending at counts
+\(b_i,t,r\). Put all the \(D_s\)'s first in increasing
+order, then all the \(U_s\)'s in decreasing order, then
+all the \(V_s\)'s in increasing order. For \(s<s'\) we
+have
+\[
+              D_s<D_{s'}<U_{s'}<U_s<V_s<V_{s'} .
+\]
+The list \(D_{s'}U_{s'}\) has exactly the length and
+relative position of \(A\) in the pattern to be tested.
+
+\item \(A<U<B<V\). Again \(D\) is nonempty. Use the same
+construction as in the preceding case, now putting the
+\(V_s\)'s in decreasing order. For \(s<s'\) this gives
+\[
+              D_s<D_{s'}<U_{s'}<U_s<V_{s'}<V_s .
+\]
+\end{enumerate}
+
+In each test the \(n\) supports are in increasing
+lexicographic order and every two first differ at \(b_j\).
+They are available in the full array, whether or not they
+belong to the selection \eqref{eq:blocks}. By
+Lemma~\ref{lem:endpoint} every triple in the test has the
+colour of \(x,y,z\). The labels are an \(E\)-clique, so
+that colour must be red. This exhausts the cases.
+
+We have obtained a red \(E\)-clique of type
+\(\omega^2\cdot k\) in a further proper extension.
+The well-foundedness argument of Section~\ref{sec:induction}
+contradicts the assumed failure of \(\Phi_n\). This completes
+the induction and proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For \(\beta<\omega^3\), choose a finite \(k\ge1\) with
+\(\beta\le\omega^2\cdot k\). The complete graph on
+\(\omega_1\) is persistent, so Proposition~\ref{prop:graph}
+gives the ordinal assertion by taking an initial segment
+of the red witness if needed. Restriction to the first
+\(\omega_1\) points gives the assertion for the initial
+ordinal of cardinality \(2^{\aleph_0}\).
+
+Given an uncountable \(L\subseteq\R\), choose an injection
+\(\rho:\omega_1\to L\) and pull the triple colouring back
+along \(\rho\). Put
+\[
+       E=\bigl\{\{\xi,\eta\}:\xi<\eta<\omega_1,\
+                              \rho(\xi)<\rho(\eta)\bigr\}.
+\]
+This graph is persistent. An uncountable independent set
+in any proper extension would yield a strictly decreasing
+sequence of reals of length \(\omega_1\). The disjoint
+open intervals between successive terms would contain
+distinct rationals, which is impossible. On an \(E\)-clique
+the map \(\rho\) preserves order. Apply
+Proposition~\ref{prop:graph} and take the image of the
+witness, again retaining just the required initial segment
+on the red side.
+\end{proof}
+
+\paragraph{The boundary of the argument.}
+The positions \(b_1>\cdots>b_k\) allow any finite number
+of blocks. There is no infinite strictly decreasing sequence
+of such positions, and the witnesses for different \(k\)
+need not be compatible. For arbitrary colourings the
+argument leaves open the range
+\(\omega^3\le\beta<\omega_1\), \(4\le n<\omega\).
+
+\begin{thebibliography}{J18}
+\small
+
+\bibitem[B]{Bloom}
+T.~F. Bloom, \emph{Erd\H{o}s Problem \#70}, online catalogue,
+\href{https://www.erdosproblems.com/70}{erdosproblems.com/70},
+accessed 21 December 2026.
+
+\bibitem[E87]{E}
+P.~Erd\H{o}s, Some problems on finite and infinite graphs,
+in \emph{Logic and Combinatorics} (Arcata, CA, 1985),
+Contemp. Math. \textbf{65}, American Mathematical Society,
+Providence, RI, 1987, 223--228.
+\href{https://www.renyi.hu/~p_erdos/1987-28.pdf}{R\'enyi archive}.
+
+\bibitem[ER]{ER}
+P.~Erd\H{o}s and R.~Rado, A partition calculus in set theory,
+\emph{Bull. Amer. Math. Soc.} \textbf{62} (1956), 427--489.
+\href{https://www.renyi.hu/~p_erdos/1956-02.pdf}{R\'enyi archive}.
+
+\bibitem[Je]{Jech}
+T.~Jech, \emph{Set Theory}, third millennium edition, revised
+and expanded, Springer Monographs in Mathematics, Springer,
+Berlin, 2003. See in particular
+\href{https://fa.ewi.tudelft.nl/~hart/onderwijs/set_theory/Jech/31-proper_forcing.pdf}
+{Chapter~31, Proper Forcing}.
+
+\bibitem[J00]{J00}
+A.~L. Jones, A short proof of a partition relation for triples,
+\emph{Electron. J. Combin.} \textbf{7} (2000), Research Paper~24,
+9~pp. \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v7i1r24}
+{Journal article}.
+
+\bibitem[J07]{J07}
+A.~L. Jones, More on partitioning triples of countable ordinals,
+\emph{Proc. Amer. Math. Soc.} \textbf{135} (2007), 1197--1204.
+\doi{10.1090/S0002-9939-06-08538-8}.
+
+\bibitem[J08]{J08}
+A.~L. Jones, Partitioning triples and partially ordered sets,
+\emph{Proc. Amer. Math. Soc.} \textbf{136} (2008), 1823--1830.
+\doi{10.1090/S0002-9939-07-09170-8}.
+
+\bibitem[J18]{J18}
+A.~L. Jones, Even more on partitioning triples of countable ordinals,
+\emph{Proc. Amer. Math. Soc.} \textbf{146} (2018), 3529--3539.
+\doi{10.1090/proc/13503}.
+See also the
+\href{https://web.archive.org/web/20201011135446/https://sites.google.com/site/albinjones/papers}
+{author's summary}.
+
+\bibitem[K]{K}
+P.~Komj\'ath, The Erd\H{o}s--Hajnal problem list,
+\emph{Bull. Symbolic Logic} \textbf{31} (2025), 418--461.
+\doi{10.1017/bsl.2025.1}.
+
+\bibitem[M]{M}
+T.~Miyamoto, A partition relation forced by side condition method,
+in \emph{Axiomatic Set Theory and Its Applications},
+\emph{RIMS K\^oky\^uroku} \textbf{2141} (2019), 37--48.
+\href{https://repository.kulib.kyoto-u.ac.jp/handle/2433/254938}
+{Kyoto University repository}.
+
+\bibitem[R]{R}
+J.~Rusakiewicz,
+\emph{Erd\H{o}s Problem \#70: \((\omega\cdot2+1,n)^3\)
+for every real order and every uncountable set of reals, and
+every \(\beta\) for definable colourings},
+online note, 21 December 2026.
+\href{https://github.com/AshSparkSoftware/erdos70-real-orders/blob/7f1e9c0db633709e5520cd13e87d6015d86d6027/proof.md}
+{Version \texttt{7f1e9c0}, Theorems~1, 4 and~5}.
+
+\bibitem[S]{Shelah}
+S.~Shelah, \emph{Proper and Improper Forcing}, second edition,
+Springer, Berlin, 1998.
+\href{https://shelah.logic.at/papers/f/}{Author's bibliography}.
+
+\bibitem[T]{T}
+S.~Todor\v{c}evi\'c, Forcing positive partition relations,
+\emph{Trans. Amer. Math. Soc.} \textbf{280} (1983), 703--720.
+\doi{10.1090/S0002-9947-1983-0716846-0}.
+
+\end{thebibliography}
+\end{document}

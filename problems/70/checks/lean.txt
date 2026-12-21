@@ -1,0 +1,5 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+14b7806ebee81a2b4e0c9fafc3015ccf05deca9dd2df1d7e4d4d57f6f77dfb55  research/70/Projection.lean
+lean --trust=0 -DwarningAsError=true research/70/Projection.lean
+'Erdos70.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

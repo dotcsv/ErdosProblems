@@ -1,0 +1,9 @@
+decreasing Counter({'triples': 460, 'templates': 23})
+projection ([3, 2, 1], 4, 5) {'test1': 36, 'R': 129, 'decreasing': 273, 'test2': 30, 'test3': 30} total 498
+projection ([8, 5, 2], 12, 16) {'test1': 36, 'R': 129, 'decreasing': 273, 'test2': 30, 'test3': 30} total 498
+projection ([6, 4, 3, 1], 7, 13) {'test1': 60, 'R': 230, 'decreasing': 714, 'test2': 60, 'test3': 60} total 1124
+1 7 {'covered': 35, 'fixed': 35, 'R': 35} endpoint types 1
+2 9 {'covered': 5628, 'fixed': 882, 'R': 2646, 'xz': 1596, 'tail': 1596, 'interleaved': 3150} endpoint types 8
+3 9 {'covered': 44902, 'fixed': 1309, 'R': 7472, 'xz': 27642, 'tail': 22761, 'interleaved': 20832} endpoint types 42
+4 9 {'covered': 68258, 'fixed': 467, 'R': 3564, 'xz': 55385, 'tail': 52039, 'interleaved': 15752} endpoint types 196
+5 9 {'covered': 26924, 'fixed': 90, 'R': 534, 'xz': 22920, 'tail': 25303, 'interleaved': 1531} endpoint types 210
