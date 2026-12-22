@@ -1,0 +1,18 @@
+name: Palomar verification for Erdős 919
+on:
+  push:
+    branches: [codex/palomar-919]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@44e9b92236abf993fa0e97c7d01046bd661a8d61
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 44e9b92236abf993fa0e97c7d01046bd661a8d61
+      request_id: erdos919pre1
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"problems/919","comparator_config_path":"problems/919/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

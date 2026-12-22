@@ -1,0 +1,88 @@
+version: "v0.4"
+project:
+  name: "Countable colourings below the ordinal square ω₂ · ω₂ for Erdős 919"
+  description: >-
+    There is a graph on the ordinal ω₂ · ω₂ with chromatic number exactly ℵ₁
+    such that every subgraph whose vertex set has smaller inherited order type
+    admits a proper colouring by natural numbers. This answers the ℵ₁ question
+    in Erdős problem 919. A graph on exactly ℵ₂ vertices with the corresponding
+    local cardinal bound is first constructed without assuming CH. The proof
+    then applies the known ordinal-square transfer of Manan Gupta.
+  authors: ["DotCSV"]
+  responsible_maintainers: ["DotCSV"]
+  license: Apache-2.0
+sources:
+  - title: "Countable chromatic incompactness for graphs on ℵ₂ vertices"
+    authors: ["DotCSV"]
+    id: "https://github.com/dotcsv/ErdosProblems/blob/efd355bab72e615d15f28cb6af85d55805de9467/problems/919/paper.pdf"
+    type: paper
+    relationship: formalizes
+    note: "Companion project manuscript developed with OpenAI Codex."
+    author_endorsement: participated
+  - title: "Erdős problem 919"
+    id: "https://www.erdosproblems.com/919"
+    type: other
+    relationship: background
+  - title: "Problems and results in chromatic graph theory"
+    authors: ["Paul Erdős"]
+    id: "https://users.renyi.hu/~p_erdos/1969-13.pdf#page=3"
+    location: "Page 29, second chromatic target"
+    type: paper
+    relationship: background
+  - title: "Reductions for Erdős Problem 919"
+    authors: ["Manan Gupta"]
+    id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000003"
+    relationship: adapts
+    note: "Transfer919.lean proves the known transfer from the cardinal problem to the ordinal square."
+  - title: "Compactness for small cardinals in mathematics: principles, consequences, and limitations"
+    authors: ["R. Honzík"]
+    id: "https://arxiv.org/abs/2510.27618v5"
+    location: "Remark 3.16"
+    type: paper
+    relationship: background
+    note: "Earlier statement on failure of chromatic compactness at ω₂. The exact size issue is discussed in section 6 of our paper. No priority claim."
+  - title: "Erdős–Hajnal’s ordinal-square chromatic problem"
+    id: "https://itsdavis.com/solved-conjectures/results/erdos-hajnal-ordinal-square-chromatic/"
+    relationship: background
+    note: "Discussion by C. Davis and OpenAI Codex of the transfer and the size requirement."
+related_formalizations:
+  - id: "https://github.com/dotcsv/ErdosProblems/tree/efd355bab72e615d15f28cb6af85d55805de9467/problems/919/lean"
+    relationship: adapts
+    note: "Identical proof sources from our public development. This branch adds an independent Challenge and Comparator configuration."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/ErdosProblems/919.lean"
+    relationship: adapts
+    note: "Formal Conjectures statements and chromatic cardinal definition. See NOTICE. The comparison itself uses explicit functions as colourings."
+  - id: "https://github.com/mnn31/erdos-919-palomar/tree/b1aababb75cd555fab236a2217ec8ada6ce047cf"
+    relationship: adapts
+    note: "Manan Gupta's earlier formalization of the transfer. The cardinal construction and transfer are proved locally."
+classification:
+  arxiv: [math.LO, math.CO]
+  msc2020: [03E05, 05C15]
+status:
+  scope: "Only the ℵ₁ question. The comparison concerns inherited order type, including subsets of full cardinality. It does not assert the ℵ₂ chromatic variant. Challenge contains the sole deliberate placeholder."
+  sorry_count: 1
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: Erdos919.all_subgraphs
+      file: Original919.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Proof development, Lean code, manuscript, separate adversarial reviews, checks and submission preparation."
+  notes: "DotCSV directed and maintains this work. Codex agents developed the mathematical argument, wrote the paper and implemented the proof."
+fidelity:
+  divergences: "Only the ℵ₁ question. The comparison concerns inherited order type, including subsets of full cardinality. It does not assert the ℵ₂ chromatic variant. Lean uses its own foundations. There is no formal derivation in a first-order calculus for ZFC."
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex", "Erdős Problem a Day (Claude Opus 5.5)"]
+  notes: >-
+    EPAD checked the ℵ₁ statement in Lean and reviewed the written argument.
+    See https://erdosproblemaday.com/submission/jhvjxb for the scope of the AI review.
+    Human peer review and priority are not claimed.
