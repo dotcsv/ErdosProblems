@@ -1,0 +1,19 @@
+Erdős 918(ii), source and statement attribution
+
+The two formulations at ℵ_{ω+1} in Solution.lean and the two local equality
+variants in Variants918.lean reproduce the statements in
+FormalConjectures/ErdosProblems/918.lean, Copyright 2025 The Formal
+Conjectures Authors, Apache License 2.0. Standalone proofs are supplied
+here. The equality variants were previously formalized by Linmiao Xu
+and are included to resolve an ambiguity in the 1969 source.
+
+The definition of SimpleGraph.chromaticCardinal in Chromatic918.lean
+follows FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Coloring/Vertex.lean,
+Copyright 2025 The Formal Conjectures Authors, Apache License 2.0.
+The main proof uses the definition and statements with imports restricted
+to Mathlib. The alternate proof and statement check in
+checks/compat-4.34.1 import the original Vertex module directly.
+The accompanying LICENSE reproduces the Apache License 2.0.
+
+https://github.com/google-deepmind/formal-conjectures/tree/eba4bb653e77d345ced35adab1a25d20ca460701
+https://github.com/linrock/math-proofs/blob/82c9238052cac467baaf930d5dbe8ae6191a574c/erdos-918/Solution.lean

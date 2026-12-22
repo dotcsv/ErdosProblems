@@ -1,0 +1,90 @@
+version: "v0.4"
+project:
+  name: "Countable chromatic incompactness at ℵ_{ω+1} for Erdős 918(ii)"
+  description: >-
+    There is a graph on exactly ℵ_{ω+1} vertices with chromatic number exactly ℵ₁
+    such that every subgraph on at most ℵ_ω vertices admits a proper colouring by
+    natural numbers. This answers the second question of Erdős problem 918 with
+    the local upper bound. The proof splits according to the existence of a small
+    eventually dominating family in a product of regular cardinals. It requires
+    no extra cardinal arithmetic assumption.
+  authors: ["DotCSV"]
+  responsible_maintainers: ["DotCSV"]
+  license: Apache-2.0
+sources:
+  - title: "Countable chromatic incompactness at ℵ_{ω+1}"
+    authors: ["DotCSV"]
+    id: "https://github.com/dotcsv/ErdosProblems/blob/3d3216044062fe0742f8fcecfd168dfe74287e15/problems/918/paper.pdf"
+    type: paper
+    relationship: formalizes
+    note: "Companion project manuscript developed with OpenAI Codex."
+    author_endorsement: participated
+  - title: "Erdős problem 918"
+    id: "https://www.erdosproblems.com/918"
+    type: other
+    relationship: background
+  - title: "On chromatic number of infinite graphs"
+    authors: ["Paul Erdős", "András Hajnal"]
+    id: "https://users.renyi.hu/~p_erdos/1968-04.pdf#page=4"
+    location: "Problem 1"
+    type: paper
+    relationship: background
+  - title: "Countable chromatic incompactness for graphs on ℵ₂ vertices"
+    authors: ["DotCSV"]
+    id: "https://github.com/dotcsv/ErdosProblems/tree/efd355bab72e615d15f28cb6af85d55805de9467/problems/919"
+    relationship: adapts
+    note: "The finite-level test argument extends the binary-label method of this companion project."
+  - title: "Better scales and failures of SCH"
+    id: "https://mathoverflow.net/questions/392418/better-scales-and-failures-of-sch"
+    type: web discussion
+    relationship: background
+    note: "Todd Eisworth describes a related local separation argument under failure of covering. Section 3 gives a direct proof."
+  - title: "Chromatic numbers of graphs — large gaps"
+    authors: ["Assaf Rinot"]
+    id: "https://papers.assafrinot.com/rinot12.pdf"
+    relationship: background
+    note: "Theorem 3.3 gives relevant parameters with additional hypotheses."
+related_formalizations:
+  - id: "https://github.com/dotcsv/ErdosProblems/tree/3d3216044062fe0742f8fcecfd168dfe74287e15/problems/918/lean"
+    relationship: adapts
+    note: "Identical proof sources from our public development. This branch adds an independent Challenge and Comparator configuration."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/eba4bb653e77d345ced35adab1a25d20ca460701/FormalConjectures/ErdosProblems/918.lean"
+    relationship: adapts
+    note: "Formal Conjectures statements and chromatic cardinal definition. See NOTICE. The comparison itself uses explicit functions as colourings."
+  - id: "https://github.com/linrock/math-proofs/blob/82c9238052cac467baaf930d5dbe8ae6191a574c/erdos-918/Solution.lean"
+    relationship: other
+    note: "Linmiao Xu treated the distinct literal equality variant. The compared result asks for a local upper bound."
+  - id: "https://github.com/dotcsv/ErdosProblems/tree/efd355bab72e615d15f28cb6af85d55805de9467/problems/919/lean"
+    relationship: adapts
+    note: "Companion development of the binary-label method. No axiom about the smaller instance is assumed."
+classification:
+  arxiv: [math.LO, math.CO]
+  msc2020: [03E05, 05C15]
+status:
+  scope: "Only part (ii) with a local upper bound. No assertion about part (i) or local equality. Challenge contains the sole deliberate placeholder."
+  sorry_count: 1
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: Erdos918.direct
+      file: Audit918.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: "Proof development, Lean code, manuscript, separate adversarial reviews, checks and submission preparation."
+  notes: "DotCSV directed and maintains this work. Codex agents developed the mathematical argument, wrote the paper and implemented the proof."
+fidelity:
+  divergences: "Only part (ii) with a local upper bound. No assertion about part (i) or local equality. Lean uses its own foundations. There is no formal derivation in a first-order calculus for ZFC."
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex", "Erdős Problem a Day (Claude Opus 5.5)"]
+  notes: >-
+    EPAD checked the two part (ii) formulations in Lean and read portions of the manuscript.
+    See https://erdosproblemaday.com/submission/w7bjbd for the scope of the AI review.
+    Human peer review and priority are not claimed.
