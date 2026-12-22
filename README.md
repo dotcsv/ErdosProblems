@@ -4,13 +4,13 @@ What happens if you build a list of numbers and ban every sum of consecutive ear
 
 We use AI to develop proofs, test arguments and formalize selected results in Lean. Each page explains the question, what we tried and what still needs checking.
 
-[Español](README.es.md) · **21 December 2026 · 18 problems · 31 public reviews listed** · [1 erratum](https://erdosproblemaday.com/submission/stgcnu)
+[Español](README.es.md) · **22 December 2026 · 18 problems · 32 public reviews listed** · [1 erratum](https://erdosproblemaday.com/submission/stgcnu)
 
 ## How to read the colours
 
 The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submissions) AI reviews of individual submissions. A green result can cover just one special case. Lean checks the precise theorems encoded in the proof files. Specialist peer review and priority are separate questions.
 
-| 🟢 6 verified | 🟡 11 partial | ⚪ 13 unverified | 🔴 1 refuted |
+| 🟢 6 verified | 🟡 11 partial | ⚪ 14 unverified | 🔴 1 refuted |
 |---|---|---|---|
 | Argument checked | Some steps checked | Key steps unchecked | Error found in the proof |
 
@@ -20,7 +20,7 @@ The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submiss
 |---|---|---|
 | [#918 · An infinite palette](problems/918/) | [🟢 1](https://erdosproblemaday.com/submission/w7bjbd) | Full affirmative answer to the second question in ZFC, at ℵ<sub>ω+1</sub> vertices. Checked locally in two Lean versions. Specialist review pending. |
 | [#919 · When colours run out](problems/919/) | [🟢 1](https://erdosproblemaday.com/submission/jhvjxb) | Full affirmative answer to the ℵ₁ question in ZFC. Honzík already stated the failure of compactness at ω₂. Specialist review pending. |
-| [#70 · Triples of real numbers](problems/70/) | No verdict | Partial result for all β < ω³ and finite blue sizes ≥ 2. Lean checks the final selection under explicit hypotheses. |
+| [#70 · Triples of real numbers](problems/70/) | [⚪ 1](https://erdosproblemaday.com/submission/g7qbbk) | Claimed for all β < ω³ and finite blue sizes ≥ 2. The referee left the mathematical argument unchecked. Lean covers the final selection under hypotheses. |
 | [#1168 · Avoiding triangles](problems/1168/) | [🟡 1](https://erdosproblemaday.com/submission/6dts3p) | Two sufficient criteria. Lean checks the first and a result on ultrafilters. The consistency proof is on paper. The ZFC question remains open. |
 | [#1218 · Coloring triples](problems/1218/) | [🟡 1](https://erdosproblemaday.com/submission/wzv9xk) | Under GCH, either of two square principles gives the required coloring. Lean verifies both implications. The question under GCH alone remains open here. |
 | [#839 · Consecutive sums](problems/839/) | 🟢 2 | Two bounds verified. Neither settles whether lower natural density or logarithmic density must vanish. |
