@@ -1,0 +1,4 @@
+Fixed second frequency (products with times) 138
+Weighted second transform (modulus, period) pairs 1406
+Graph completion (trials, trials containing x=Q) 288 230
+All finite Fourier checks passed within the stated tolerances.

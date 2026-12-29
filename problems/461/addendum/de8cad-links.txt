@@ -1,0 +1,17 @@
+https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=87
+https://www.erdosproblems.com/461
+https://www.erdosproblems.com/forum/thread/461#post-8101
+https://github.com/lefttosolve2/open-math-agents/blob/892afdaf211986011559607b0c6c1ed29b41f118/reductions/Erdos461.erdos_461.R1.H1.R1.lean#L3-L20
+https://github.com/1337isnot1337/solved-conjectures/blob/ff181f50448cbcc11759b76ee9cd362dce76d6a2/research/bounty-session-2026-11-21/erdos461/polynomial-height.md
+https://github.com/1337isnot1337/solved-conjectures/blob/ff181f50448cbcc11759b76ee9cd362dce76d6a2/research/bounty-session-2026-11-21/erdos461/aligned-large-primes.md
+https://github.com/1337isnot1337/solved-conjectures/blob/ff181f50448cbcc11759b76ee9cd362dce76d6a2/research/bounty-session-2026-11-21/erdos461/two-center-reflection.md
+https://github.com/1337isnot1337/solved-conjectures/blob/ff181f50448cbcc11759b76ee9cd362dce76d6a2/research/bounty-session-2026-11-21/erdos461/rational-representatives.md
+https://github.com/1337isnot1337/solved-conjectures/blob/ff181f50448cbcc11759b76ee9cd362dce76d6a2/research/bounty-session-2026-11-21/erdos461/large-prime-rational-agreement.md
+https://github.com/1337isnot1337/solved-conjectures/blob/ff181f50448cbcc11759b76ee9cd362dce76d6a2/research/bounty-session-2026-11-21/erdos461/prime-fibres.md
+https://github.com/1337isnot1337/solved-conjectures/blob/ff181f50448cbcc11759b76ee9cd362dce76d6a2/research/bounty-session-2026-11-21/erdos461/independent-starts.md
+https://arxiv.org/pdf/1712.02108#page=16
+https://github.com/1337isnot1337/solved-conjectures/blob/ff181f50448cbcc11759b76ee9cd362dce76d6a2/research/bounty-session-2026-11-21/erdos461/kakeya-completion.md
+https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf#page=1
+https://dmg.tuwien.ac.at/drmota/Thesis_Spiegelhofer.pdf#page=132
+https://arxiv.org/pdf/1601.04493#page=1
+https://users.renyi.hu/~gharcos/weil.pdf#page=1

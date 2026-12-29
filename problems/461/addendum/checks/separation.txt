@@ -1,0 +1,2 @@
+odd moduli 2048 residue classes 4194304
+targeted hits 1911 q=p 124 signs [-1, 1] k [-1, 0, 1]

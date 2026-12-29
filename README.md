@@ -31,7 +31,7 @@ The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submiss
 | [#261 · Many ways to write a number](problems/261/) | 🟡 1 | Block complexity was checked. The branching argument in Theorem 4 still needs review. |
 | [#400 · Factorial divisibility](problems/400/) | 🟡 1 🔴 1 | Proof of the 1.28 bound withdrawn. The separate growing-factor result has a partial review. |
 | [#460 · Greedy coprime choices](problems/460/) | 🟡 1 ⚪ 2 | [Density proof guide](problems/460/addendum/) and [uniform tail lemma](problems/460/addendum/tails.pdf). The original reviews cover only some steps. |
-| [#461 · Small prime factors](problems/461/) | ⚪ 1 | The key variance estimate in equation (2) remains unchecked. |
+| [#461 · Small prime factors](problems/461/) | ⚪ 1 | [Quadratic agreement with arbitrary moduli](problems/461/addendum/). A finite count is checked in Lean. The unrestricted lower bound is open here. |
 | [#691 · Covering integers with multiples](problems/691/) | 🟡 2 | Henriksson published an earlier general answer. We withdrew the priority claim. |
 | [#1094 · Prime divisors of binomial coefficients](problems/1094/) | ⚪ 3 | [One addendum for the three bounds](problems/1094/addendum/) with a guide to the 1988 classification. Finiteness is open. |
 | [#1175 · Colouring without triangles](problems/1175/) | 🟡 1 | The one-stage construction was checked. The iteration for arbitrary uncountable targets is pending. |

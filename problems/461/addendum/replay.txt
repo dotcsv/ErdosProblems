@@ -1,0 +1,21 @@
+Lean (version 4.32.0, arm64-apple-darwin24.6.0, commit 8c9756b28d64dab099da31a4c09229a9e6a2ef35, Release)
+'Erdos461.product_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos461.hyperbola_identity' depends on axioms: [propext, Quot.sound]
+'Erdos461.lift_iff' depends on axioms: [propext, Quot.sound]
+'Erdos461.lift_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos461.collision_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos461.restricted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos461.zero_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos461.odd_representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos461.collisions_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos461.zero_count_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Hyperbola
+replaying Hyperbola with --fresh
+Kernel replays passed.
+Strict.lean:92:2: error: Type mismatch
+Rejected Strict
+MissingUnit.lean:305:41: error: Application type mismatch: The argument
+Rejected MissingUnit
+WrongDiscriminant.lean:101:65: error: unsolved goals
+Rejected WrongDiscriminant
+Three invalid controls rejected.

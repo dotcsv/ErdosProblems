@@ -1,0 +1,6 @@
+Hyperbola identity (moduli, triples) 39 1226765
+Lift to 4Q (moduli, time pairs) 26 7948
+Local counts (moduli, time pairs) 78 489877
+Same-time congruence (triples) 176911
+Sieve (modulus, level) pairs 790
+All finite exact checks passed.

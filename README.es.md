@@ -31,7 +31,7 @@ Cada color resume la revisión por IA de **un envío** en [Erdős Problem a Day]
 | [#261 · Muchas formas de escribir un número](problems/261/README.es.md) | 🟡 1 | Se comprobó la complejidad de bloques. Falta revisar la ramificación del teorema 4. |
 | [#400 · Divisibilidad de factoriales](problems/400/README.es.md) | 🟡 1 🔴 1 | Retiramos la prueba de la cota 1,28. El trabajo con un número creciente de factores recibió una revisión parcial. |
 | [#460 · Elegir números coprimos](problems/460/README.es.md) | 🟡 1 ⚪ 2 | [Guía de las densidades](problems/460/addendum/) y [lema de las colas](problems/460/addendum/tails.pdf). La revisión previa cubre algunos pasos. |
-| [#461 · Factores primos pequeños](problems/461/README.es.md) | ⚪ 1 | Falta comprobar la cota de la varianza de la ecuación (2). |
+| [#461 · Factores primos pequeños](problems/461/README.es.md) | ⚪ 1 | [Coincidencia cuadrática con módulos arbitrarios](problems/461/addendum/RESUMEN.md). Recuento finito comprobado en Lean. Falta la cota sin restricciones. |
 | [#691 · Cubrir enteros con múltiplos](problems/691/README.es.md) | 🟡 2 | Henriksson publicó antes una respuesta general. Retiramos la atribución de prioridad. |
 | [#1094 · Primos en coeficientes binomiales](problems/1094/README.es.md) | ⚪ 3 | [Una adenda para las tres cotas](problems/1094/addendum/) con guía de la clasificación de 1988. Sigue abierta la finitud. |
 | [#1175 · Colorear sin triángulos](problems/1175/README.es.md) | 🟡 1 | Se comprobó la construcción de una etapa. Falta revisar la iteración para cualquier objetivo no numerable. |

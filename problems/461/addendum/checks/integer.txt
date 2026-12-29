@@ -1,0 +1,2 @@
+configurations, exact expansions, orthogonality checks 744 84753 11628
+lifts, negative differences, zero differences 65844 10974 32922

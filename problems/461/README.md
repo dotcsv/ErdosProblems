@@ -8,6 +8,8 @@ Take ten consecutive integers and strip away every prime factor at least ten. Fo
 
 The key variance estimate in equation (2) remains unchecked.
 
+**29 December.** [The revised quadratic theorem](addendum/) treats arbitrary moduli, including powers of two. It gives a larger range for the prime band. A [companion proof](addendum/integer.pdf) isolates the variance estimate for the first integer range. The earlier review applies to the original paper only.
+
 ### Attempts and reviews
 
 | Reviewed | Submission | EPAD verdict |

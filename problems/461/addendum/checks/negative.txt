@@ -1,0 +1,4 @@
+Original accepted
+Rejected Strict
+Rejected MissingUnit
+Rejected WrongDiscriminant
