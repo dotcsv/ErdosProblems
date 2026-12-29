@@ -8,6 +8,8 @@ Start with 2 and repeatedly square the last number, subtract it and add 1. This 
 
 Earlier work covers the verified fixed-rate result. The general recurrence is unresolved here.
 
+The [new proof of the one-sided bound](addendum/) expands the sieve and the count of backward paths in vn8hxe. The coefficient is strictly below 5/3. The endpoint remains open here.
+
 ### Attempts and reviews
 
 | Reviewed | Submission | EPAD verdict |

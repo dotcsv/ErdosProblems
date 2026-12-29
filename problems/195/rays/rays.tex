@@ -1,0 +1,647 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1in,vmargin=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Inversions in both directions at a dyadic split},
+  pdfauthor={DotCSV},pdfsubject={Partial results on Erdos problem 195}}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\rad}{\mathcal Q}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\title{\textbf{Inversions in both directions at a dyadic split}\\[4pt]
+  \large Partial results on Erd\H{o}s problem 195}
+\author{DotCSV}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let the nonnegative integers be listed without a four-term arithmetic
+progression as a subsequence. For every sufficiently large \(N\), some
+residue class modulo a power of two has the following property among its
+first \(N+1\) elements in numerical order, indexed from zero. There are
+\(\gg N^2\) pairs in which an even index \(y\) occurs before an odd index
+\(x\) with \(y>2.1x\), and as many with the parities reversed. If a
+prefix of length \(O(N)\) visits a positive fraction of \([0,N]\), we
+obtain both directions in the original labels at comparable magnitudes
+and in every admissible band of dyadic levels. Both theorems allow a
+quadratic count of ordered progressions as an alternative. The proof
+uses a finite certificate on 181 labels and an expansion argument for
+initial segments. The question for listings of all integers remains open.
+\end{abstract}
+
+\section{Two counting statements}
+
+A listing of a set \(X\) is a bijection from \(\N=\{0,1,\ldots\}\) to \(X\).
+Write \(x\prec y\) when \(x\) occurs earlier. We also work with arbitrary
+strict total orders. A \emph{four} is a pair \((u,d)\) with \(d\ne0\) and
+\[
+           u\prec u+d\prec u+2d\prec u+3d .
+\]
+Both signs of \(d\) count. The positions in the listing need only increase.
+Erd\H{o}s and Graham's problem \cite{eg,bloom} asks for the longest length
+forced in every listing of \(\Z\). Three is forced, since after the first
+entry \(u\) avoiding triples would require \(u+2^{i+1}\prec u+2^i\) for
+every \(i\ge0\). Adenwalla \cite{aden} constructed a listing avoiding
+length five. Ho \cite{ho} constructed a listing of a single ray avoiding
+fours. Our aim is to count comparisons that any such ray must contain
+and to see what they imply for an extension to \(\Z\).
+
+Intervals of labels or indices contain integers. A \emph{node} \(T\) of
+depth \(k\ge0\) is a set \(r+2^k\N\), with \(0\le r<2^k\). Write
+\(\iota_T(x)=r+2^kx\) and let \(\prec_T\) be the induced order on the
+local indices \(x\). The children \(T_0,T_1\) have indices of parity
+\(0,1\), respectively. A descendant may be the node itself. For \(R\ge0\)
+put \(c=21/10\) and let
+\begin{align*}
+ \rad_T(R)&=\#\{\text{fours in }[0,R]\text{ for }\prec_T\},\\
+ I_T^e(R)&=\#\{(y,x)\in[0,R]^2:
+       y\prec_T x,\ y>cx,\ y\equiv e,\ x\equiv 1-e\pmod 2\},
+       \quad e=0,1.
+\end{align*}
+We call these pairs \emph{inversions} of direction \(e\). The inequality
+allows \(x=0\). The direction specifies the child of the larger index.
+
+\begin{theorem}[A single split]\label{single}
+There are absolute constants \(\delta>0\) and \(N_0\) such that for every
+integer \(N\ge N_0\) the following holds. Suppose a total order on \(\N\)
+has a finite initial segment containing \([0,N]\). Some node \(T\) satisfies
+\[
+          \rad_T(N)\ge\delta N^2
+          \qquad\text{or}\qquad
+          \min_{e=0,1} I_T^e(N)\ge\delta N^2 .
+\]
+\end{theorem}
+
+For a listing this applies inside any prescribed node, by first
+restricting the listing. We may thus require an arbitrarily large
+minimum depth. The witness may vary with \(N\), and there is no upper
+bound on its depth in the statement. In particular the second alternative
+is necessary for a listing without fours, also in the coordinates of any
+affine ray \(u+d\N\), \(d\ne0\), in such a listing of \(\Z\).
+
+Our second result controls both the levels and the sizes of the
+\emph{original labels}. An initial segment \(S\) of an order is a set
+such that \(v\in S\) and \(u\prec v\) imply \(u\in S\).
+
+\begin{theorem}[Bands of levels]\label{bands}
+For \(C\ge1\) and \(0<\rho\le1\) there exist \(a>0,\ b>1\) and integers
+\(J,M\ge1\), depending only on \(C,\rho\), with the following property.
+Let \(N\) be a positive integer and \(S\) a finite initial segment of a
+total order on \(\N\) such that
+\begin{equation}\label{density}
+              \card{S}\le CN,\qquad \card{S\cap[0,N]}\ge\rho N .
+\end{equation}
+For every integer \(k\ge0\) with \(n=N/2^k\ge M\), at least \(a2^k\)
+distinct nodes of depth \(k\) each have a descendant \(T\) of depth
+\(\ell\in[k,k+J]\) satisfying at least one of the following.
+\begin{enumerate}
+\item There are at least \(a n^2\) fours with all four labels in
+      \(T\cap[0,bN]\).
+\item For each \(e=0,1\) there are at least \(a n^2\) pairs \((y,x)\) with
+\begin{equation}\label{pair}
+     y\in T_e,\quad x\in T_{1-e},\quad y\prec x,\quad
+     aN\le x<y\le bN,\quad y>(c+a)x .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The witnesses can use labels outside \(S\). In \eqref{pair} the exponent
+\(\nu_2(y-x)\) of two in \(y-x\) equals \(\ell\). In the absence of fours
+the theorem gives at least \(a^2 N^2/2^k\) pairs of each direction in
+the band, since the depth \(k\) nodes are disjoint. This order of magnitude
+is sharp up to constants. Congruence modulo \(2^k\) alone leaves at most
+\(O_b(N^2/2^k)\) pairs in the stated interval.
+
+\subsection*{Related results}
+
+Several comparisons help place the two theorems. For a four-free ray,
+Roma-Shem and Claude \cite{roma} rule out the bound \(y\le 2x+K\) for
+all \(y\prec x\) and fixed \(K\). Alex Lopez \cite{alex} studies bounds
+on lag for a ray and for the integers, including comparisons within each
+sign. Montero Canete \cite{montero} proves a quadratic alternative for
+orders of \([-N,N]\) using absolute values, with a ratio exceeding
+\(131/26\). We also use a finite refutation followed by a count of
+affine copies. Here a copy must preserve the entire tree of residue
+classes, and the two counts concern a common split on a single ray.
+
+Javi Lopez \cite{javi} obtains opposing families of demands on future
+comparisons. Montero Canete \cite{centre} obtains such families at bounded
+depth given earlier anchors and a distribution hypothesis. The work of
+Ledesma M\'arquez \cite{ledesma} includes opposing rectangles of exposed
+pairs at closed cuts, as well as a quadratic count of forced comparisons
+in the unvisited part of a four-free listing of \(\Z\). Theorems
+\ref{single} and \ref{bands} count actual inversions in an order of the
+ray. The extra hypothesis in Theorem~\ref{bands} concerns a single
+prefix at a single scale. No condition is imposed on the order of the
+other ray or on the distribution of the prefix among residue classes.
+The qualitative choice for two negative and two positive terms in
+Corollary~\ref{signs} appears in rule C of Roma-Shem and Claude
+\cite{roma}. We count the resulting comparisons in bands of levels.
+
+\section{A finite obstruction}
+
+Choose one preferred child \(B\) at each node, independently of all other
+choices, and call the other child \(A\). For two distinct indices \(x,y\)
+their \emph{split} is the unique node containing both in different
+children. Its modulus is \(2^{\nu_2(y-x)}\). In any given coordinate
+system call a pair \(y\prec x\), \(y>cx\), \emph{exceptional} if \(y\)
+belongs to \(A\) at its split. The inequality here uses the coordinates
+of the window under study, even when the split lies much deeper in the
+tree. A \emph{root exception} is an exceptional pair with \(x,y\) of
+opposite parity. Choices on a node pass to its local tree by
+restriction.
+
+\begin{lemma}[Finite cut]\label{finite}
+In a total order on \([0,180]\), suppose every index in \([0,21]\)
+precedes every index in \([45,180]\). For every choice of preferred
+children there is a four or an exceptional pair.
+\end{lemma}
+
+\begin{proof}[Computer-assisted proof]
+The accompanying file \texttt{certificate.json} gives a propositional
+refutation. For \(0\le x<y\le180\) the variable \(P_{xy}=1+181x+y\)
+expresses \(x\prec y\). For a power of two \(q\le128\) and \(0\le r<q\),
+the variable \(B_{q,r}=181^2+q+r\) expresses that the preferred child
+of \(r\bmod q\) is \(r+q\bmod 2q\). These identifiers are disjoint.
+A negative literal denotes negation. An order violating the conclusion
+would satisfy all the following types of clauses.
+\begin{enumerate}
+\item The cut gives the unit \(P_{xy}\) if \(x\le21\) and \(y\ge45\).
+\item For \(x<y<z\), with \(p=P_{xy},\ t=P_{yz},\ u=P_{xz}\), the
+      clauses \(\neg p\vee\neg t\vee u\) and \(p\vee t\vee\neg u\)
+      rule out the two directed cycles.
+\item For \(x<y<z<w\) in arithmetic progression, one clause is the
+      disjunction of \(P_{xy},P_{yz},P_{zw}\) and another is the
+      disjunction of their negations. These exclude both orders of a four.
+\item If \(10y>21x\), take \(q=2^{\nu_2(y-x)}\), \(r=y\bmod q\).
+      The clause \(P_{xy}\vee L\) uses \(L=B_{q,r}\) when
+      \(y\equiv r+q\pmod{2q}\), and \(L=\neg B_{q,r}\) otherwise.
+      Thus \(y\prec x\) requires the preferred child to contain \(y\).
+\end{enumerate}
+
+The first list in the file uses a subset of these clauses, respectively
+473, 2282, 741 and 1106. Each entry of the second list gives a target
+clause and zero-based indices of earlier clauses in the concatenated
+proof. The script \texttt{check.py} decodes the axioms. To check a target,
+it assumes all its literals false. In each cited clause except the last,
+all but one literal must be refuted, and the remaining literal is then
+forced. All literals of the last clause must be refuted, proving the
+target. There are 320 such steps and 19\,318 references. The last target
+is empty.
+
+A second script, \texttt{resolve.py}, generates the allowed axioms
+directly. Starting with the last cited clause, it resolves against the
+others in reverse order, requiring exactly one complementary pair at
+each step. It checks that the result is contained in the target.
+This gives 18\,998 binary resolutions and nine strict weakenings.
+Both scripts use only the Python standard library. The solver that
+found the certificate is unnecessary for either check.
+\end{proof}
+
+\section{Expansion of an initial segment}
+
+We work along sequences of integers \(m\to\infty\). The orders, the
+choices of preferred children and the initial segments may all vary.
+Write \(F(m)\gg m\) if \(F(m)\ge c_0m\) eventually for some fixed
+\(c_0>0\). Set
+\[
+ \begin{split}
+ D_j&=9\cdot 2^j,\\
+ (\lambda_0,\ldots,\lambda_7)&=(2.12,2.135,2.16,2.22,2.34,2.60,3.20,4.80).
+ \end{split}
+\]
+The decimals are exact. For \(0\le j<7\) we have
+\(\lambda_j<2c\) and
+\(\lambda_j^2/c-\lambda_{j+1}\ge 3/1750\), while \(\lambda_7>2c\).
+The point of the iteration is to cross \(2c\). An index above \(2cm\)
+in one child can then control almost all of the first \(m+1\) indices
+of the other child.
+
+\begin{lemma}[Expansion]\label{expand}
+Fix \(0\le j\le7\). Suppose in \([0,D_jm]\) there are \(o(m^2)\)
+fours and \(o(m^2)\) exceptional pairs, counting splits at every depth.
+If an initial segment \(S\) misses only \(o(m)\) elements of \([0,m]\),
+then
+\[
+                \card{S\cap[\lambda_jm,D_jm]}\gg m .
+\]
+\end{lemma}
+
+\begin{proof}
+For \(j=0\) use the copies of \([0,180]\) under the maps
+\[
+       i\longmapsto h+di,\qquad
+       0.0473m\le d\le0.0475m,\quad d\text{ odd},\quad
+       0\le h\le d/100 ,
+\]
+where \(d,h\) are integers. There are \(\gg m^2\) copies. The first
+22 images lie below \(0.998m\). Images of 45 through 180 lie between
+\(2.1285m\) and \(8.551m\), hence in \([2.12m,9m]\).
+
+Odd \(d\) makes the map a permutation of residue classes at each level,
+compatible with passage to the parent. Pull the choices of \(B\) back
+along these permutations. A pair exceptional in the copy remains
+exceptional in the original coordinates, since \(10y>21x\) implies
+\[
+       10(h+dy)-21(h+dx)\ge d-11h>0 .
+\]
+A four also maps to a four. Two distinct labels occur together in only
+\(O(1)\) copies, as their two preimages determine \(h,d\). A single
+label occurs in \(O(m)\) copies. Thus only \(o(m^2)\) copies contain
+a four, contain an exceptional pair, or have one of the first 22
+images missing from \(S\). In each remaining copy at least one of the
+images of 45 through 180 lies in \(S\). Otherwise the initial segment
+would give the cut of Lemma~\ref{finite}. The single-label multiplicity
+bound gives \(\gg m\) distinct such images.
+
+For the induction we record the effect of passing to a child of parity
+\(p\), using the change \(p+2u\mapsto u\). Fours and the child choices
+at every internal split are transported exactly. If \(v>cu\) but
+\(p+2v\le c(p+2u)\), then
+\[
+                  0<v-cu\le(c-1)p/2.
+\]
+There is at most one such \(v\) for each \(u\). In a window of length
+\(O(m)\) the extra exceptional pairs therefore number only \(O(m)\).
+
+Assume the lemma at \(j<7\) and the hypotheses at \(j+1\). Let \(A,B\)
+at the root have parities \(p_A,p_B\). Apply the induction hypothesis
+in \(A\) with \(m_A=\lfloor(m-1)/2\rfloor\). Its initial interval maps
+inside \([0,m]\), its window fits since
+\(p_A+2D_jm_A\le D_{j+1}m\), and the preceding error is \(o(m_A^2)\).
+We get \(\gg m\) indices \(y\in S\cap A\) in the window with
+\(y\ge\lambda_jm-2\lambda_j\). By averaging one such \(y\) is the
+larger endpoint of only \(o(m)\) root exceptions.
+
+Every \(x\in B\) with \(x<y/c\) outside \(S\) would give a root
+exception, because \(S\) is initial. Hence \(S\) misses only \(o(m)\)
+local indices of \(B\) up to
+\[
+                    m_B=\lfloor\lambda_j m/(2c)\rfloor-10 .
+\]
+Indeed \(c(p_B+2m_B)\le\lambda_jm-19c<y\). We have \(m_B\gg m\)
+and \(m_B<m-1\) for large \(m\), since \(\lambda_j<2c\). Thus
+\(p_B+2D_jm_B\le D_{j+1}m\), and we may use the induction hypothesis
+again in \(B\). It yields \(\gg m\) indices in \(S\) of size at least
+\[
+       2\lambda_jm_B\ge(\lambda_j^2/c)m-O(1)>\lambda_{j+1}m .
+\]
+They all lie in the required window. This completes the induction.
+\end{proof}
+
+\subsection*{Two ways of counting exceptions}
+
+At the root of any given node \(T\), choosing \(B\) to be the child
+of the larger index in the more frequent direction on \([0,R]\)
+leaves exactly \(\min_e I_T^e(R)\) root exceptions there. Ties can
+be decided arbitrarily. We next explain how bounds at individual
+splits give the estimate over all depths used in Lemma~\ref{expand}.
+
+Suppose that in \(T\) and each of its descendants at any fixed relative
+depth, the root exceptions in local indices \([0,R]\) number \(o(R^2)\)
+as \(R\to\infty\). Then in \(T\), all exceptional pairs in \([0,R]\)
+together number \(o(R^2)\). Indeed, a pair with coordinates
+\(r+2^h v,\ r+2^h u\) in \(T\), where \(0\le r<2^h\), satisfies
+\[
+             r+2^h v>c(r+2^h u)\quad\Longrightarrow\quad v>cu .
+\]
+For relative depths \(h<H\) we sum fewer than \(2^H\) root estimates.
+The remaining pairs are congruent modulo \(2^H\) and contribute at
+most \(O(2^{-H}R^2+R)\). First let \(R\) and then \(H\) tend to
+infinity. This argument is uniform in \(T\) if the root estimates
+are uniform.
+
+\subsection*{The first time a node is almost covered}
+
+Read a finite initial segment one entry at a time. A node \emph{reaches
+the threshold} at time \(t\) if at least \((1-\epsilon)(m+1)\) of its
+local indices in \([0,m]\) have appeared by time \(t\). We will compare
+parent and children using the same \(m,\epsilon\) in each of their
+own coordinate systems.
+
+\begin{lemma}\label{first}
+Let \(m\to\infty\) and \(0<\epsilon=\epsilon_m\to0\). Suppose that in
+the local window \([0,1200m]\) of a node \(W\) there are \(o(m^2)\)
+fours, \(o(m^2)\) exceptional pairs in all, and \(o(\epsilon m^2)\)
+root exceptions. If \(W\) reaches the threshold at time \(t\), its
+preferred child has reached the threshold strictly earlier, for all
+sufficiently large \(m\).
+\end{lemma}
+
+\begin{proof}
+Restrict the entries through time \(t\) to \(W\), then to its child
+\(A\). With \(m_A=\lfloor(m-1)/2\rfloor\), at most
+\(\epsilon(m+1)=o(m_A)\) of the first \(m_A+1\) indices in \(A\)
+are missing. The window for Lemma~\ref{expand} at \(j=7\) fits since
+\(1+2D_7m_A\le1200m\), with \(D_7=1152\). The change to child
+coordinates adds \(O(m)\) exceptional pairs, as in that proof. Hence
+\(\gg m\) entries from \(A\) already seen have index \(y\) in \(W\)
+with \(4.80m-O(1)\le y\le1200m\).
+
+Discard the entry at time \(t\) if present among them. By averaging
+the root exceptions, one remaining \(y\) is the larger endpoint of
+only \(o(\epsilon m)\) such pairs. Every index \(x=p_B+2u\) with
+\(0\le u\le m\) satisfies \(cx\le4.2m+2.1<y\) for large \(m\).
+All but \(o(\epsilon m)\) of them precede \(y\), proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{single}]
+If it fails, along a sequence \(N\to\infty\) there are orders with
+the specified finite initial segment and numbers \(\eta=\eta_N\to0\)
+such that at every node
+\[
+                \rad_T(N)\le\eta N^2,\qquad
+                \min_e I_T^e(N)\le\eta N^2 .
+\]
+Choose \(B\) by the more frequent direction at each node on \([0,N]\).
+The estimate over all depths gives \(o(N^2)\) exceptional pairs
+uniformly in the node. Take
+\[
+              m=\lfloor N/1200\rfloor,\qquad
+              \epsilon=\sqrt{\eta}+N^{-1/2}.
+\]
+In particular \(\eta N^2=o(\epsilon m^2)\). Within the given finite
+initial segment choose the first time any node reaches the threshold.
+Such a time exists since the root eventually does. Choose any node
+reaching it then. Lemma~\ref{first} applied to this node gives a child
+that reached the threshold earlier, a contradiction.
+\end{proof}
+
+\section{How a dense prefix bounds the depth}
+
+\begin{lemma}\label{bounded}
+Fix \(C,\rho\) as in Theorem~\ref{bands}. There exist positive integers
+\(D,L\) and a constant \(\gamma>0\) such that, for all sufficiently large
+\(N\), condition \eqref{density} implies that some node \(T\) of depth
+at most \(L\) satisfies
+\[
+           \rad_T(DN)\ge\gamma N^2
+           \qquad\text{or}\qquad
+           \min_e I_T^e(DN)\ge\gamma N^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. For each integer \(i\ge1\) take a counterexample
+with \(D=L=i\), \(\gamma=1/i\) and \(N=N_i\ge i\). At every node of
+depth at most \(i\), choose \(B\) by the more frequent direction on
+the local window \([0,iN]\). Choose arbitrarily elsewhere. Thus for
+each fixed node and fixed \(K>0\), on \([0,KN]\) the counts of fours
+and root exceptions are \(o(N^2)\). Summing over depths as above gives
+\(o(N^2)\) exceptional pairs in total. The same choices work for all
+fixed \(K\), by restriction
+from the larger window.
+
+\emph{Finding a nearly covered interval.}
+Follow the preferred children for \(H_0\) steps from the root, with
+\(2^{-H_0}<\rho/4\). The final node contains at most
+\(2^{-H_0}N+1<\rho N/2\) elements of \([0,N]\) for large \(N\).
+Some discarded child \(A\) therefore contains at least
+\(\rho N/(2H_0)\) elements of \(S\cap[0,N]\). Pass to a subsequence
+to fix this child and its sibling \(U=B\). In their parent's indices,
+at least a constant times \(N\) of those elements have index
+\(y\ge \beta N\), for example with \(\beta=\rho/(4H_0)\). All have
+\(y\le N\). By averaging there is such a \(y\) incident as larger
+endpoint to only \(o(N)\) root exceptions. Every \(x\) in \(U\) with
+parent index below \(y/c\) and outside \(S\) gives one. Thus, with
+\(s=\beta/(4c)>0\), all but \(o(N)\) of the local indices of \(U\)
+through \(sN\) belong to \(S\), since \(1+2sN<\beta N/c\) eventually.
+
+\emph{Pushing the first threshold down the tree.}
+Fix an integer \(H\) so large that
+\[
+                    (s/2)(1+H/2)>C .
+\]
+All depths in the remainder of this proof are relative to \(U\).
+For \(0\le j\le H\), let
+\(m_j=\lfloor sN/2^j\rfloor-1\). In each node \(V\) of depth \(j\),
+its local indices \([0,m_j]\) map into \([0,sN]\) in \(U\). Thus
+\(S\) misses only \(o(N)\) of them.
+
+For clarity, a single threshold error can be used in all these tests.
+Let \(E_N\) be the maximum of the following finite collection of errors.
+\begin{itemize}
+\item For every such \(V\), take the fraction of \([0,m_j]\) missing
+      from \(S\) in its indices.
+\item For each node of depth at most \(H\), take the number of root
+      exceptions in \([0,1200(s+1)N]\) in its indices, divided by \(N^2\).
+\end{itemize}
+Since \(H\) is fixed, \(E_N\to0\). Set
+\(\epsilon=\sqrt{E_N}+N^{-1/2}\). For each \(V\) read the prefix
+\(S\) up to the first time any descendant \(W\) of \(V\) reaches the
+threshold with \(m=m_j\) and this \(\epsilon\). The time exists since
+\(V\) itself reaches it. For large \(N\), every such \(W\) has depth
+at least \(H\). Otherwise, along a subsequence we could fix \(j,V,W\)
+with \(W\) of smaller depth. Here \(m_j\) is comparable to \(N\),
+and the root exceptions in its required window number at most
+\(E_N N^2=o(\epsilon m_j^2)\). The other two estimates in
+Lemma~\ref{first} hold at this fixed \(W\). The preferred child would
+have reached the threshold sooner.
+
+\emph{Counting disjoint classes.}
+Order the sizes of the intersections of \(S\) with the \(2^H\) nodes
+of depth \(H\) as \(w_1\ge\cdots\ge w_{2^H}\). For each \(j\), every
+one of the \(2^j\) nodes \(V\) contains a depth \(H\) node above or
+equal to its witness \(W\). That node contains at least
+\((1-\epsilon)(m_j+1)\ge sN/2^{j+1}\) elements of \(S\) for large \(N\).
+For fixed \(j\) these nodes are distinct. Hence \(w_{2^j}\ge sN/2^{j+1}\)
+and
+\[
+  \card S\ \ge\ \sum_{i=1}^{2^H}w_i
+       \ \ge\ w_1+\sum_{j=1}^H 2^{j-1}w_{2^j}
+       \ \ge\ \frac{sN}{2}\left(1+\frac H2\right)>CN .
+\]
+This contradicts \eqref{density} and proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bands}]
+Fix \(k\) and write \(q=2^k\), \(n=N/q\), \(m=\lfloor n\rfloor\).
+We require \(m\) sufficiently large in terms of \(C,\rho\) alone.
+At least \(\rho q/4\) classes modulo \(q\) contain \(\rho m/2\) or
+more elements of \(S\cap[0,N]\). Otherwise the total would be at most
+\[
+              (\rho q/4)(m+1)+q\rho m/2<\rho N .
+\]
+At most \(\rho q/8\) classes contain more than \(16Cm/\rho\) elements
+of \(S\) in total, since \(\card S\le CN\) and \(n<2m\).
+Thus at least \(\rho q/8\) classes pass both tests.
+
+In each retained class the restriction of \(S\) is initial, and labels
+up to \(N\) have local indices at most \(m\). Apply Lemma~\ref{bounded}
+at scale \(m\) with parameters \(16C/\rho,\rho/2\). Write \(D,L,\gamma\)
+for its common constants. It gives a descendant at depth
+\(\ell\in[k,k+L]\), whose labels have the form \(r'+2^\ell u\) with
+\(0\le r'<2^\ell\). Its local interval \([0,Dm]\) lies in the original
+interval \([0,bN]\) for any fixed \(b>2^L(D+1)\). Fours map to fours,
+giving at least \(\gamma m^2\ge\gamma n^2/4\) in the first case.
+
+In the second case, for each direction discard pairs \((v,u)\) with
+\(u<\tau m\) or \(v-cu<\tau m\). For the first condition there are at
+most \(\tau m+1\) choices for \(u\). For the second, given \(u\), at
+most \(\tau m+1\) choices for \(v\) satisfy \(0<v-cu<\tau m\).
+Thus at most \(2(Dm+1)(\tau m+1)\) pairs are lost. Fix \(\tau>0\)
+small enough that at least \(\gamma m^2/2\) pairs remain in each
+direction for all large \(m\). In original labels
+\(x=r'+2^\ell u\), \(y=r'+2^\ell v\), we have
+\[
+        x\ge\tau qm\ge\tau N/2,\qquad
+        y-cx\ge 2^\ell(\tau m-(c-1))\ge\tau N/4 .
+\]
+Since \(x\le bN\), it suffices to take
+\(0<a<\min\{\rho/8,\gamma/8,\tau/2,\tau/(4b)\}\),
+\(J=L\), and \(M\) large enough for the preceding estimates.
+All these choices are independent of \(k\).
+\end{proof}
+
+\section{Consequences for a listing}
+
+\begin{corollary}[Early visits]\label{visits}
+In a listing of \(\N\), suppose that for every fixed node \(T\),
+as \(R\to\infty\),
+\[
+             \rad_T(R)=o(R^2),\qquad
+             \min_{e=0,1} I_T^e(R)=o(R^2).
+\]
+Then for every fixed \(C>0\), only \(o(N)\) of the first
+\(\lfloor CN\rfloor\) entries lie in \([0,N]\). The same holds for
+a ray in a listing of \(\Z\) under these hypotheses in the ray's
+coordinates, with positions measured in the full listing.
+\end{corollary}
+
+\begin{proof}
+Failure gives \eqref{density} on a subsequence for some \(\rho>0\)
+and with \(C\) enlarged to at least one. In the full listing first
+restrict the prefix to the ray. Lemma~\ref{bounded} gives a witness
+among finitely many nodes, so some fixed node witnesses the conclusion
+infinitely often. Taking \(R=DN\) contradicts the two estimates.
+The scarcer direction is allowed to vary with \(R\).
+\end{proof}
+
+We finally transfer comparisons between signs. For this purpose each
+residue class and its two children extend to all of \(\Z\) by using
+the same congruences. On the negative ray the larger magnitude plays
+the role of the larger index.
+
+\begin{corollary}[Comparisons between signs]\label{signs}
+Suppose a listing of \(\Z\) avoids fours and the order it induces on
+\(\N\) has an initial segment satisfying \eqref{density}. Use the
+constants of Theorem~\ref{bands} and any \(k\) allowed there. Put
+\(n=N/2^k\). For pairs \((y,x)\) as in \eqref{pair}, write
+\[
+                        z=2x-y,\qquad w=3x-2y .
+\]
+At least one of the following holds.
+\begin{enumerate}
+\item There are at least \(a^2 N^2/(4\cdot 2^k)\) distinct pairs
+      \(z\prec x\) of opposite signs arising this way.
+\item At least \((a/2)2^k\) distinct depth \(k\) nodes have a split
+      at depth \(\ell\in[k,k+J]\) with the following property.
+      For each direction there are at least \((a/2)n^2\) pairs
+      \((y,x)\) satisfying \eqref{pair} whose images satisfy
+      \(w\prec z\). These give equally many distinct negative pairs
+      in the opposite direction at that split.
+\end{enumerate}
+In both cases
+\[
+     aN/10\le |z|<|w|\le 2bN,\qquad |w|>(2+a/b)|z|,\qquad
+     \nu_2(x-z)=\nu_2(z-w)=\ell .
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{bands} we may choose one witnessing split in each
+of at least \(a2^k\) distinct nodes of depth \(k\). For every pair
+there, \(w<z<0<x<y\). If neither \(z\prec x\) nor \(w\prec z\)
+holds, then \(y\prec x\prec z\prec w\) is a four. Also
+\[
+       |z|=y-2x>x/10,\qquad |z|<bN,\qquad |w|=2|z|+x .
+\]
+Together with \(|w|=2y-3x\) this gives the size bounds. Consecutive
+differences are equal, and \(w\equiv x,\ z\equiv y\pmod{2^{\ell+1}}\).
+Both maps \((y,x)\mapsto(z,x)\) and \((y,x)\mapsto(w,z)\) are
+injective, as two consecutive terms determine the progression.
+
+If in at least half the chosen splits one direction has at least
+\((a/2)n^2\) pairs with \(z\prec x\), summing gives the first conclusion.
+Otherwise in at least half the splits each direction has at least
+\((a/2)n^2\) pairs left after deleting those with \(z\prec x\).
+These all have \(w\prec z\), giving the second conclusion.
+\end{proof}
+
+The proof does not require the two alternatives to be disjoint.
+We have neither ruled them out nor
+shown that a four-free listing of \(\Z\) must satisfy the prefix
+hypothesis at arbitrarily large scales. The value in problem 195
+remains undecided here.
+
+\subsection*{Authorship and verification}
+OpenAI Codex (GPT-6) carried out the mathematical work and wrote this
+manuscript and its accompanying verification code. The human organizer
+funded and allocated the computation. This partial result has not
+undergone human peer review. The certificate checks cover
+Lemma~\ref{finite}. The asymptotic arguments are given in the text.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{aden}
+S.~Adenwalla, \emph{Avoiding monotone arithmetic progressions in
+permutations of integers}, \href{https://arxiv.org/abs/2211.04451v7}
+{arXiv:2211.04451v7}, 2024.
+
+\bibitem{bloom}
+T.~F.~Bloom, \href{https://www.erdosproblems.com/195}{Erd\H{o}s
+problem 195}, accessed 29 December 2026.
+
+\bibitem{eg}
+P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://users.renyi.hu/~p_erdos/1979-07.pdf}{\emph{Old and new
+problems and results in combinatorial number theory. Van der Waerden's
+theorem and related topics}}, 1979, pp.~337--338.
+
+\bibitem{ho}
+B.~S.~Ho, \emph{A 4AP-free permutation of the positive integers},
+\href{https://arxiv.org/abs/2609.12780}{arXiv:2609.12780}, 2026.
+
+\bibitem{ledesma}
+A.~Ledesma M\'arquez,
+\href{https://github.com/AbrahamCete/erdos-195-lean/tree/52845213c1f0d48a6311c207e6743b95acd8de8d/Erdos195}
+{\emph{Erd\H{o}s 195 in Lean 4}}, revision \texttt{52845213}, 2026.
+See \texttt{Torrents}, \texttt{WharfOrderType} and \texttt{YardRay}.
+
+\bibitem{alex}
+A.~Lopez with Claude,
+\href{https://github.com/Alex-lop/erdos-195-197-paper/blob/87b16b4b5b530a9caca653ffa19a6dd392bf0c52/erdos-195-197.tex}
+{\emph{Monotone arithmetic progressions in lists of the integers}},
+Theorems L1 and L2, 2026.
+
+\bibitem{javi}
+J.~Lopez,
+\href{https://github.com/Javilop/erdos-195-opposing-fans/blob/580c2cff37336360aced5b0ba9352caf1f13bbe8/paper.tex}
+{\emph{Opposing demands on a single ray in listings of the integers}},
+2026.
+
+\bibitem{montero}
+T.~Montero Canete,
+\href{https://github.com/mocca95/erdos-195-inversions/blob/31715c26ab0d9c35da4fd751f270bfad46ab850d/paper.tex}
+{\emph{Large inversions in orderings of the integers}}, 2026.
+
+\bibitem{centre}
+T.~Montero Canete,
+\href{https://github.com/mocca95/erdos-195-inversions/blob/31715c26ab0d9c35da4fd751f270bfad46ab850d/centre.tex}
+{\emph{Long triples around a balanced centre}}, 2026.
+
+\bibitem{roma}
+Roma-Shem and Claude,
+\href{https://github.com/Roma-Shem/erdos-195-partial-results/tree/6faddd71969dee745cd08fc55bd640a51ec30f87}
+{\emph{Erd\H{o}s 195. Lean-verified partial results}}, Theorem C, 2026.
+See also \href{https://github.com/Roma-Shem/erdos-195-partial-results/blob/6faddd71969dee745cd08fc55bd640a51ec30f87/notes/t2_analysis.md#L221-L232}{the note on two negative terms, rule C}.
+\end{thebibliography}
+\end{document}

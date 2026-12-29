@@ -8,6 +8,8 @@ Elige enteros positivos menores que n que no compartan factores primos entre sí
 
 El caso truncado recibió una revisión parcial. El resultado completo depende del lema (8) sobre intervalos cortos.
 
+La [nueva demostración del lema (8)](addendum/addendum.pdf) cuenta por separado los números que se repiten al tener varios factores primos en la misma franja. Después divide la integral en cuatro tramos. El error medio es $O((\log N)^{-9/8})$ para parámetros fijos dentro del promedio. La sección 5 del original permite variar el extremo usando una malla. La pregunta para cada entero sigue abierta. [Fuentes y guía de lectura](addendum/).
+
 ### Intentos y revisiones
 
 | Revisión | Envío | Dictamen EPAD |

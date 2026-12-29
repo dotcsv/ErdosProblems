@@ -1,0 +1,9 @@
+https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=60
+https://www.erdosproblems.com/243
+https://github.com/erenciracioglu-dotcom/erdos-243-rate-variants
+https://math.colgate.edu/~integers/aa28/aa28.pdf#page=11
+https://wcook04.github.io/practical-formal-verification/papers/erdos243-reciprocal-tail-reasoning-surface.pdf#page=46
+https://www.researchgate.net/publication/413940355_Prime-Support_Rigidity_and_Primitive_Pseudo-Greedy_Dynamics_Partial_Progress_on_Erdos_Problem_243
+https://msp.org/ant/2019/13-5/ant-v13-n5-p02-s.pdf#page=3
+https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0023/PPN356556735_0023.pdf#page=153
+https://publications.ias.edu/sites/default/files/lecYW.pdf#page=67

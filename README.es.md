@@ -4,7 +4,7 @@ Imagina que escribes una lista de números y te prohíben añadir cualquier suma
 
 Usamos IA para desarrollar demostraciones, buscar errores y formalizar resultados en Lean. En cada ficha explicamos la pregunta, qué hemos intentado y qué queda por comprobar.
 
-[English](README.md) · **29 de diciembre de 2026 · 19 problemas · 32 dictámenes públicos recogidos** · [1 fe de erratas](https://erdosproblemaday.com/submission/stgcnu)
+[English](README.md) · **29 de diciembre de 2026 · 20 problemas · 32 dictámenes públicos recogidos** · [1 fe de erratas](https://erdosproblemaday.com/submission/stgcnu)
 
 ## Cómo leer los colores
 
@@ -27,7 +27,7 @@ Cada color resume la revisión por IA de **un envío** en [Erdős Problem a Day]
 | [#839 · Sumas consecutivas](problems/839/README.es.md) | 🟢 2 | Dos cotas verificadas. Falta saber si la densidad natural inferior o la logarítmica tienen que ser cero. |
 | [#1170 · Dos colores y órdenes infinitos](problems/1170/README.es.md) | 🟢 1 🟡 1 | Propuesta de respuesta negativa completa. Lean verifica la construcción. Falta revisión de especialistas. |
 | [#25 · Reglas que se activan al contar](problems/25/README.es.md) | ⚪ 4 | Cuatro casos restringidos comprobados en Lean. Queda el caso general. |
-| [#243 · Sumas de recíprocos](problems/243/README.es.md) | 🟢 1 🟡 1 ⚪ 1 | El resultado verificado para tasas fijas tenía un antecedente. Queda la recurrencia general. |
+| [#243 · Sumas de recíprocos](problems/243/README.es.md) | 🟢 1 🟡 1 ⚪ 1 | [Adenda sobre la cota unilateral](problems/243/addendum/). El resultado de tasa fija ya tenía antecedente. |
 | [#261 · Muchas formas de escribir un número](problems/261/README.es.md) | 🟡 1 | Se comprobó la complejidad de bloques. Falta revisar la ramificación del teorema 4. |
 | [#400 · Divisibilidad de factoriales](problems/400/README.es.md) | 🟡 1 🔴 1 | Retiramos la prueba de la cota 1,28. El trabajo con un número creciente de factores recibió una revisión parcial. |
 | [#460 · Elegir números coprimos](problems/460/README.es.md) | 🟡 1 ⚪ 2 | Se revisó la construcción de los valores posibles. Faltan estimaciones de criba y pruebas de densidad. |
@@ -35,8 +35,9 @@ Cada color resume la revisión por IA de **un envío** en [Erdős Problem a Day]
 | [#691 · Cubrir enteros con múltiplos](problems/691/README.es.md) | 🟡 2 | Henriksson publicó antes una respuesta general. Retiramos la atribución de prioridad. |
 | [#1094 · Primos en coeficientes binomiales](problems/1094/README.es.md) | ⚪ 3 | Tres restricciones sobre posibles excepciones. Falta comprobar la clasificación utilizada y las estimaciones de proyección. |
 | [#1175 · Colorear sin triángulos](problems/1175/README.es.md) | 🟡 1 | Se comprobó la construcción de una etapa. Falta revisar la iteración para cualquier objetivo no numerable. |
+| [#195 · Progresiones en una lista](problems/195/README.es.md) | — | [Artículo y certificado](problems/195/rays/). Evitar progresiones de cuatro en un semieje fuerza muchos cruces en los dos sentidos en una misma división. |
 | [#1192 · Bases aditivas](problems/1192/README.es.md) | ⚪ 1 | [Convoluciones y dígitos](problems/1192/convolution/RESUMEN.md). El dictamen cubre otro trabajo sobre construcciones algebraicas. |
-| [#1210 · Coprimos cerca de un objetivo](problems/1210/README.es.md) | 🟡 1 ⚪ 1 | El caso truncado recibió una revisión parcial. El resultado completo depende del lema (8) sobre intervalos cortos. |
+| [#1210 · Coprimos cerca de un objetivo](problems/1210/README.es.md) | 🟡 1 ⚪ 1 | [Nueva prueba del lema (8)](problems/1210/addendum/) en media. Sigue abierta la desigualdad puntual. |
 
 ## Reproducir los resultados
 

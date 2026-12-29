@@ -8,6 +8,8 @@ Choose positive integers below n so that no two share a prime factor. A number o
 
 The truncated case received a partial review. The full result hinges on the short-interval lemma (8).
 
+The [new proof of (8)](addendum/) treats the extra prime factors and the four frequency ranges separately. Its bound is uniform for a fixed choice of parameters inside the average. A grid in the original §5 handles the choice of endpoint. The pointwise question remains open.
+
 ### Attempts and reviews
 
 | Reviewed | Submission | EPAD verdict |

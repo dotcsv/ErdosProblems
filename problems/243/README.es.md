@@ -8,6 +8,8 @@ Empieza con 2. Eleva el último número al cuadrado, réstale ese mismo número 
 
 El resultado verificado para tasas fijas tenía un antecedente. Queda la recurrencia general.
 
+La [nueva exposición de vn8hxe](addendum/addendum.pdf) precisa cuánto se puede apartar la sucesión del cuadrado. Si la suma de recíprocos es racional, $a_{n+1}/a_n^2\to1$ y al final $a_n^2/a_{n+1}\le1+1/n+c/(n\log n)$ para una constante fija $c<5/3$, la sucesión acaba siguiendo la regla de Sylvester. La [adenda](addendum/) explica la criba y el recuento hacia atrás. Quedan fuera el valor exacto $5/3$ y el caso general.
+
 ### Intentos y revisiones
 
 | Revisión | Envío | Dictamen EPAD |
