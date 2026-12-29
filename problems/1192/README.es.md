@@ -1,5 +1,7 @@
 # #1192 · Bases aditivas
 
+**28 de diciembre.** El [nuevo artículo sobre convoluciones con pesos](convolution/RESUMEN.md) da una condición necesaria sobre los dígitos. El resultado geométrico anterior y su dictamen son independientes de este trabajo.
+
 [Todos los problemas](../../README.es.md) · [English](README.md) · [Enunciado original](https://www.erdosproblems.com/1192) · [EPAD](https://erdosproblemaday.com/problem/1192)
 
 Elige un conjunto de números tal que todo entero suficientemente grande sea suma de dos de ellos. ¿Puede mantenerse acotada la media de los cuadrados de los recuentos de representaciones? La pregunta se extiende a cualquier número fijo de sumandos a partir de dos.

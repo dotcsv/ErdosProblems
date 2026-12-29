@@ -1,0 +1,9 @@
+p= 7, checked  19 total orders,  18 zero products
+p=13, checked  37 total orders,  27 zero products
+p=19, checked  55 total orders,  42 zero products
+p=31, checked  91 total orders,  69 zero products
+p=37, checked 109 total orders,  81 zero products
+p=43, checked 127 total orders,  96 zero products
+p=61, checked 181 total orders, 135 zero products
+p=73, checked 217 total orders, 162 zero products
+p=79, checked 235 total orders, 177 zero products

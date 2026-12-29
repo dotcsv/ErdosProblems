@@ -1,5 +1,7 @@
 # #25 · Reglas que se activan al contar
 
+**29 de diciembre.** [Cuatro comparaciones con el enunciado y guía de reproducción](lean/COMPARISON.md). Los dictámenes de la tabla corresponden a los textos originales.
+
 [Todos los problemas](../../README.es.md) · [English](README.md) · [Enunciado original](https://www.erdosproblems.com/25) · [EPAD](https://erdosproblemaday.com/problem/25)
 
 Imagina que tachas los números que dejan resto 1 al dividir por 3, pero solo a partir del 3. Añade infinitas reglas de este tipo, cada una activa a partir de su divisor. Si cada número n pesa 1/n, ¿se estabiliza la fracción del peso total que sobrevive?

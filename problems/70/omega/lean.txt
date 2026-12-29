@@ -1,0 +1,3 @@
+'Erdos70.LastPoint.diagonal_club' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos70.LastPoint.press' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos70.LastPoint.response_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]

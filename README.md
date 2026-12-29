@@ -4,7 +4,7 @@ What happens if you build a list of numbers and ban every sum of consecutive ear
 
 We use AI to develop proofs, test arguments and formalize selected results in Lean. Each page explains the question, what we tried and what still needs checking.
 
-[Español](README.es.md) · **22 December 2026 · 18 problems · 32 public reviews listed** · [1 erratum](https://erdosproblemaday.com/submission/stgcnu)
+[Español](README.es.md) · **29 December 2026 · 19 problems · 32 public reviews listed** · [1 erratum](https://erdosproblemaday.com/submission/stgcnu)
 
 ## How to read the colours
 
@@ -20,7 +20,8 @@ The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submiss
 |---|---|---|
 | [#918 · An infinite palette](problems/918/) | [🟢 1](https://erdosproblemaday.com/submission/w7bjbd) | Full affirmative answer to the second question in ZFC, at ℵ<sub>ω+1</sub> vertices. Checked locally in two Lean versions. Specialist review pending. |
 | [#919 · When colours run out](problems/919/) | [🟢 1](https://erdosproblemaday.com/submission/jhvjxb) | Full affirmative answer to the ℵ₁ question in ZFC. Honzík already stated the failure of compactness at ω₂. Specialist review pending. |
-| [#70 · Triples of real numbers](problems/70/) | [⚪ 1](https://erdosproblemaday.com/submission/g7qbbk) | Claimed for all β < ω³ and finite blue sizes ≥ 2. The referee left the mathematical argument unchecked. Lean covers the final selection under hypotheses. |
+| [#70 · Triples of real numbers](problems/70/) | [⚪ 1](https://erdosproblemaday.com/submission/g7qbbk) | [New paper](problems/70/omega/) on ω^ω+1 against every finite blue size. The verdict covers the earlier bound β < ω³. |
+| [#474 · Pairs of reals](problems/474/) | — | Relative consistency with continuum ℵ₃ for finite palettes. The specific question asks for ℵ₂. |
 | [#1168 · Avoiding triangles](problems/1168/) | [🟡 1](https://erdosproblemaday.com/submission/6dts3p) | Two sufficient criteria. Lean checks the first and a result on ultrafilters. The consistency proof is on paper. The ZFC question remains open. |
 | [#1218 · Coloring triples](problems/1218/) | [🟡 1](https://erdosproblemaday.com/submission/wzv9xk) | Under GCH, either of two square principles gives the required coloring. Lean verifies both implications. The question under GCH alone remains open here. |
 | [#839 · Consecutive sums](problems/839/) | 🟢 2 | Two bounds verified. Neither settles whether lower natural density or logarithmic density must vanish. |
@@ -34,18 +35,21 @@ The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submiss
 | [#691 · Covering integers with multiples](problems/691/) | 🟡 2 | Henriksson published an earlier general answer. We withdrew the priority claim. |
 | [#1094 · Prime divisors of binomial coefficients](problems/1094/) | ⚪ 3 | Three restrictions on possible exceptions. The classification input and the projection estimates need checking. |
 | [#1175 · Colouring without triangles](problems/1175/) | 🟡 1 | The one-stage construction was checked. The iteration for arbitrary uncountable targets is pending. |
-| [#1192 · Additive bases](problems/1192/) | ⚪ 1 | The proposed obstruction concerns a class of algebraic constructions. The geometric steps in §§4–6 need review. |
+| [#1192 · Additive bases](problems/1192/) | ⚪ 1 | [Convolutions and digits](problems/1192/convolution/). The verdict covers separate work on algebraic constructions. |
 | [#1210 · Coprime numbers near a target](problems/1210/) | 🟡 1 ⚪ 1 | The truncated case received a partial review. The full result hinges on the short-interval lemma (8). |
 
 ## Reproduce the results
 
 - **#918** · [Paper](problems/918/paper.pdf) · [Lean 4.37.1](problems/918/lean/) · [Lean 4.34.1 with Formal Conjectures](problems/918/checks/compat-4.34.1/) · [Checks](problems/918/checks/) · [Summary in Spanish](problems/918/RESUMEN.pdf)
 - **#919** · [Paper](problems/919/paper.pdf) · [Lean 4.37.1](problems/919/lean/) · [Checks](problems/919/checks/) · [Summary in Spanish](problems/919/RESUMEN.pdf)
-- **#70** · [Paper](problems/70/paper.pdf) · [Lean 4.37.1](problems/70/FORMALIZATION.md) · [Finite checks](problems/70/tests/) · [Summary in Spanish](problems/70/RESUMEN.md)
+- **#70** · [Updated paper](problems/70/omega/omega.pdf) · [Guide and checks](problems/70/omega/) · [Spanish summary](problems/70/omega/RESUMEN.md)
+- **#474** · [Paper](problems/474/triangular/triangular.pdf) · [Guide and checks](problems/474/triangular/)
+- **#1192** · [Paper](problems/1192/convolution/convolution.pdf) · [Guide and checks](problems/1192/convolution/)
+- **#70 · 21-XII** · [Paper](problems/70/paper.pdf) · [Lean 4.37.1](problems/70/FORMALIZATION.md) · [Finite checks](problems/70/tests/) · [Summary in Spanish](problems/70/RESUMEN.md)
 - **#1168** · [Criteria](problems/1168/paper.pdf) · [Lean 4.37.1](problems/1168/lean/) · [Ultrafilters](problems/1168/character/) · [Consistency](problems/1168/forcing/) · [Summary in Spanish](problems/1168/RESUMEN.md)
 - **#1218** · [Paper](problems/1218/paper.pdf) · [Lean 4.37.1](problems/1218/lean/) · [Catalogue comparison](problems/1218/checks/Compare1218.lean) · [Summary in Spanish](problems/1218/RESUMEN.md)
 - **#1170** · [Paper](problems/1170/proof/solution/paper.pdf) · [Lean 4.32](problems/1170/proof/lean/) · [Additional checks](problems/1170/#additional-checks)
-- **#25** · [Four Lean 4.37 projects](problems/25/lean/) · [Erratum](problems/25/lean/9sdnbe/erratum.md)
+- **#25** · [Four Lean 4.37 projects](problems/25/lean/) · [Erratum](problems/25/lean/9sdnbe/erratum.md) · [Comparison and replay](problems/25/lean/COMPARISON.md)
 - **#839** · [Construction](problems/839/7beev2/submission.md) · [Bounds](problems/839/u73rwx/submission.md) · [Certificate checker](problems/839/u73rwx/verify.py)
 
 DotCSV used OpenAI Codex for research, writing and checks. A separate AI system produced the initial #25 formalizations. To report an error, open an issue with the problem number, commit and first step you cannot justify.

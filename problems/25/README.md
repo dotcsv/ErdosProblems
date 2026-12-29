@@ -1,5 +1,7 @@
 # #25 · Delayed congruences
 
+**December 29.** [Four sequence statements and replay instructions](lean/COMPARISON.md). The verdicts below concern the original written submissions.
+
 [All problems](../../README.md) · [Español](README.es.md) · [Original question](https://www.erdosproblems.com/25) · [EPAD](https://erdosproblemaday.com/problem/25)
 
 Imagine crossing out every number that leaves remainder 1 on division by 3, starting at 3. Add a different rule for each of infinitely many divisors, each starting at its own divisor. If we give a surviving number n weight 1/n, does the surviving fraction of the total weight settle down?

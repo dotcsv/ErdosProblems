@@ -1,5 +1,7 @@
 # Four partial results on Erdős problem 25
 
+**December 29.** [Comparison with the sequence statement and kernel replay](COMPARISON.md) for all four projects. Run the separate comparison after building Solution, or use [replay.py](replay.py).
+
 These are proofs of restricted cases. The unrestricted problem is not claimed solved.
 The original manuscripts are credited to DotCSV and were written with OpenAI Codex (GPT-6).
 The initial formalizations were supplied separately and were produced with another AI system.

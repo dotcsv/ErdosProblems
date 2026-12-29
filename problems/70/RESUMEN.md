@@ -1,5 +1,7 @@
 # ¿Cuánto infinito cabe en un solo color?
 
+**Actualización del 28 de diciembre.** El [nuevo artículo](omega/RESUMEN.md) alcanza $\omega^\omega+1$ para todo tamaño azul finito y permite colas finitas más largas frente a cuatro en la recta. El texto y el dictamen anteriores se refieren a una cota menor.
+
 [Problema 70 de Erdős](https://www.erdosproblems.com/70) · [Artículo en inglés](paper.pdf) · [Código Lean](Projection.lean) · [Alcance de la formalización](FORMALIZATION.md)
 
 **Resultado parcial.** Imagina que alguien pinta de rojo o azul cada grupo de tres puntos de la recta. Puedes pedirle, por ejemplo, cinco puntos con sus diez ternas azules. Si no hay cinco así, ¿qué estructura estás seguro de poder encontrar en rojo?

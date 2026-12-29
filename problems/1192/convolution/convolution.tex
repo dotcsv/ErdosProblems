@@ -1,0 +1,951 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={DotCSV}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbf F}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\CC}{\mathbf C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Z}{\mathbf Z}
+\title{Sparse convolutions of high order over prime fields}
+\author{DotCSV\\ \small Mathematics and writing by OpenAI Codex (GPT-6)}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r\ge3$ be fixed. Take $r$ nonzero functions on a finite vector
+space over $\F_p$, each supported on $O(p)$ points, with values in a
+field of characteristic $p$. If their convolution annihilates all
+polynomials through degree $p+C$, then one support contains at least
+$dp/r-C$ points in an affine $d$-space for some $1\le d<r$. Here $C$
+is independent of the ambient dimension. For $L>1/r$ the coefficient $1/r$ is
+sharp for vanishing convolutions. The proof reduces a putative
+exception to weighted rational normal curves. Residues at infinity,
+separated in positive characteristic, then give exponential series
+in characteristic zero with incompatible growth.
+\end{abstract}
+
+\section{Statement and scope}
+Let $p$ be prime, $V$ a finite dimensional vector space over
+$k=\F_p$ and $K$ a field of characteristic $p$. For $c:V\to K$ put
+\[
+ v(c)=\min\{\deg G:\ \textstyle\sum_{x\in V} c(x)G(x)\ne0\},
+ \qquad v(0)=\infty .
+\]
+Polynomials have coefficients in $K$ and degree means total degree.
+Affine changes of coordinates, restriction of the ambient space to
+one containing the support, extension of scalars and embedding in a
+larger space preserve this order. This follows by restriction and
+extension of affine coordinates and by testing monomials.
+Convolution always uses addition in $V$.
+
+\begin{theorem}\label{thm}
+Fix an integer $r\ge3$ and $L>0$. There exist $C,p_0$ depending
+only on $r,L$ such that the following holds for $p>p_0$. Suppose
+$c_1,\ldots,c_r$ are nonzero and $S_i=\supp c_i$ have
+$|S_i|\le Lp$. If $v(c_1*\cdots*c_r)>p+C$, there exist $i$ and
+an affine $k$-subspace $B$ of dimension $d$, $1\le d<r$, with
+\[
+                         |B\cap S_i|\ge dp/r-C .
+\]
+\end{theorem}
+
+For sharpness, with $L>1/r$, take a nonzero vector $a$ and all factors equal to
+$(\delta_a-\delta_0)^{*\lceil p/r\rceil}$. The convolution vanishes
+as $(\delta_a-\delta_0)^{*p}=0$ and the common support has
+$\lceil p/r\rceil+1$ points on a line.
+
+There is a counterexample for $r=2$. In $k^2$ for odd $p$ take
+$A=\{(t,t^2): t\in k\}$ and $B=\{(t,-t^2):t\in k\}$. The sum
+$(t+s,t^2-s^2)$ takes each value with first coordinate nonzero
+exactly once. The $p$ remaining pairs all give $(0,0)$. Hence
+$1_A*1_B=1_{\{(x,y):x\ne0\}}$ over $k$, invariant under vertical
+translations. Taking $c_1=1_A-1_{A+(0,1)}$ and $c_2=1_B$ gives
+zero convolution, although every line meets either support in
+at most four points.
+
+Write $D_r(S)$ for the number of ordered pairs of ordered $r$-tuples
+from $S$ having equal sum, counted without weights.
+\begin{corollary}\label{energy}
+Under the hypotheses of Theorem~\ref{thm},
+$\max_i D_r(S_i)\gg_{r,L}p^{r+1}$. In particular this holds if
+the convolution is identically zero, or if it is constant and
+$\dim V\ge2$.
+\end{corollary}
+\begin{proof}
+The $r$-sums from $S_i\cap B$ lie in a translate of a $d$-space.
+Cauchy--Schwarz gives $D_r(S_i)\ge |S_i\cap B|^{2r}/p^d$.
+A nonzero constant on $V$ has order $(p-1)\dim V$ by summing
+monomials one variable at a time.
+\end{proof}
+
+A motivation is Erd\H{o}s's question on additive bases
+\cite[pp.~98--99, (10)]{erdos}. In the formulation of \cite{bloom},
+for each fixed $r\ge2$ one seeks a set $A=A_r$ of nonnegative
+integers with $f_r(n)>0$ for every sufficiently large $n$ and
+$\sum_{n\le x} f_r(n)^2=O(x)$. Here $f_r$ counts ordered
+$r$-tuples from $A$ with sum $n$, allowing repetition. A finite
+model asks for a thin set $S\subset\F_p^r$ with every vector a sum
+of $r$ elements and $D_r(S)=O(p^r)$. Our result rules out such
+sets supporting $r$ nonzero weights whose convolution has the
+specified high order. In particular it excludes exact multiple
+tilings by thin low-energy factors. A covering alone gives no such
+identity. The question for arbitrary coverings and the original
+question for the integers remain open in this work.
+
+
+There is also a necessary condition directly on integer sets.
+Let $A$ be a set of nonnegative integers with ordered representation
+counts $f_r(n)$ satisfying $\sum_{n\le x} f_r(n)^2=O(x)$.
+For a prime $p$ let $S_p\subset k^r$ be the base $p$ digit vectors
+of $A\cap[0,p^r)$. By \cite[Lem.~12.1]{hong},
+\[
+             D_r(S_p)\le r^r\sum_{0\le n<rp^r} f_r(n)^2=O(p^r).
+\]
+Indeed each modular sum vector lifts to at most $r^r$ vectors of
+unreduced coordinate sums. Use Cauchy--Schwarz on these lifts
+and then group equal integer sums, which can only increase the
+sum of squares. Also $|S_p|^{2r}\le p^r D_r(S_p)$, so $|S_p|=O(p)$.
+By Corollary~\ref{energy}, for fixed $r\ge3$ and all large primes,
+every $r$ nonzero weights supported in $S_p$ have convolution
+detected by a polynomial of degree at most $p+O(1)$. This condition
+uses just the second moment.
+
+For a unique tiling of $\F_p^r$ by $r$ factors of size at most
+$p$, all sizes must equal $p$. Translating the factors to contain
+zero, R\'edei's theorem gives a line factor \cite{cs}. For exact positive multiple tilings by indicators one gets a
+stronger conclusion from the recent preprint \cite[Thm.~A]{chen}.
+In fact each nontrivial complex character must be a zero of the
+Fourier transform of at least one factor, since the convolution
+is constant over the integers. Thus a single factor has vanishing
+Fourier transform on at least $1/r$ of the nontrivial characters.
+For each such character the corresponding linear projection has
+constant fibre cardinality, by irreducibility of
+$1+x+\cdots+x^{p-1}$ over $\mathbf Q$. The factor has size $mp$
+for an integer $1\le m\le L$. Chen's theorem with density $1/r$
+would cover it by at most $mr$ lines for sufficiently large $p$,
+and hence give $D_r\gg_r p^{2r-1}$ by a line containing at least
+$p/r$ points. A high-order identity in characteristic $p$ need
+not give a constant integer convolution.
+
+For fixed $r\ge3$ and nonempty sets $S_1,\ldots,S_h\subseteq\F_p^r$
+with $D_r(S_i)\le Cp^r$, L\'opez Sanz \cite[Cor.~5]{ls} shows that
+a constant integer convolution of their indicators requires
+$h\gg_{C,r}p^{1/3}$. Theorem~\ref{thm} deals with $r$ arbitrary
+nonzero weights in characteristic $p$, subject to a condition on
+low-degree moments.
+
+There is also a short argument for
+indicators on $\F_p^r$ whose integer representation function $R$
+is nonconstant but congruent to a nonzero constant $a$ modulo $p$,
+$1\le a<p$. Each factor size is divisible by $p$. Indeed a factor
+of nonzero mass is invertible in the modular group algebra by
+nilpotence of the augmentation ideal. Removing it would leave a
+nonzero constant with at most $(Lp)^{r-1}<p^r$ contributing tuples.
+Thus the mean of $R$ is integral and at least $a+1$. The Fourier
+identity for convolution, Parseval and H\"older give
+\[
+ \max_i D_r(S_i)\ge \bigg(\prod_i D_r(S_i)\bigg)^{1/r}
+ \ge \sum_x R(x)^2\ge p\sum_x(R(x)-a)\ge p^{r+1}.
+\]
+These arguments do not handle the general weighted hypothesis. Results
+on omissions in sums of curves such as \cite[Thms.~13.1, 14.1]{hong}
+impose geometric conditions, including restrictions on coincident
+tangent directions in the latter theorem. We impose no initial
+geometry on the supports.
+
+\section{Order and dimension}
+We may take $K$ algebraically closed. In dimension $N$ the group
+algebra is
+\[
+ K[V]=K[T_1,\ldots,T_N]/(T_1^p,\ldots,T_N^p),
+ \qquad [e_j]\longmapsto 1+T_j .
+\]
+The coefficient of $T^a$, $0\le a_j<p$, for $\sum_x c(x)[x]$
+is $\sum_x c(x)\prod_j\binom{x_j}{a_j}$. These binomial products
+give a triangular basis compatible with degree after reduction by
+$X_j^p=X_j$. Hence $v$ is the order for the augmentation ideal.
+In particular
+\begin{equation}\label{sum}
+ v(c_1*\cdots*c_r)\ge p\quad\Longrightarrow\quad
+                      \sum_i v(c_i)\ge p .
+\end{equation}
+Otherwise the product of the initial forms would have degree below
+$p$ and survive the truncation.
+
+\begin{lemma}\label{dim}
+If $c\ne0$, $|\supp c|\le Lp$ and $v(c)\ge\eta p$ for fixed
+$\eta>0$, then the affine dimension of $\supp c$ is $O_{\eta,L}(1)$
+for all sufficiently large $p$.
+\end{lemma}
+\begin{proof}
+Write $S=\supp c$ and $m=v(c)$. Starting with the empty set $B$,
+choose $x\in S\setminus B$ whenever possible. An affine polynomial
+of degree at most one vanishing on $B$ and nonzero at $x$ exists.
+The vectors $y-x$ for $y\in S\setminus(B\cup\{x\})$ cannot be
+partitioned into at most $m-2$ linearly independent sets.
+Each such set of points $y$ could be killed by an affine equation
+nonzero at $x$, since one can prescribe the value one of a linear
+form on independent vectors. Multiplying the equations and the
+polynomial for $B$ would isolate $x$ in degree $<m$.
+By the matroid partition theorem \cite{edmonds} some nonempty
+subfamily of rank $a$ has more than $(m-2)a$ members. Here $a\ge1$
+and $a\le Lp/(m-2)$. Replace $B$ by its affine span together with
+$x$ and the corresponding points. This adds at most $a+1$ dimensions
+and more than $m-2$ previously uncovered points. The process ends
+in a bounded number of steps.
+\end{proof}
+
+\section{A curve reduction}
+A point of $\supp c$ cannot be isolated there by a polynomial of
+degree below $v(c)$. We give the geometric argument in detail to
+keep track of the ground field and the error in the count on each
+component. This part is closely related to Cayley--Bacharach
+bounds. See also \cite[Prop.~2.1]{chen} for plane interpolation. Compare Wang \cite[Lemmas~5.6--5.8]{wang} over $\CC$,
+including the argument by separation of components. A recent
+preprint \cite{sharp} states a sharp curve containment bound in
+arbitrary characteristic. Applied in degree $v(c)-1$ with any
+fixed integer $a>L/\eta$ and large $p$, its bound would already
+give containment on a curve of degree $<a$, since
+$|S|\le Lp<a(v(c)+2-a)$. We do not rely on either result.
+
+\begin{lemma}\label{curve}
+Suppose $N\ge2$ is fixed, $S=\supp c\subset k^N$, $|S|\le Lp$
+and $v(c)\ge\eta p$ for fixed $L,\eta>0$. For $p$ sufficiently
+large, $S$ lies on a union of geometrically irreducible projective
+curves over $k$ of total degree $O_{N,L,\eta}(1)$. For every curve
+$C$ in the list, of degree $a$, we have
+\begin{equation}\label{points}
+              a v(c)-O(1)\le |S\cap C|\le p+O(\sqrt p).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First, arbitrary values on a finite set of common zeros of two
+coprime plane polynomials of positive degrees $a,b$ interpolate
+in degree at most $a+b-2$. Homogenize in their own degrees and
+move the line at infinity off the finite intersection over $K$.
+The two leading binary forms are now coprime. In degree
+$j\ge a+b-1$ their multiples span the binary forms, by dimension
+since all relations are multiples of the relation given by
+interchanging the forms and changing one sign. Thus an arbitrary
+polynomial interpolant reduces to degree at most $a+b-2$.
+Changing back, using homogeneous forms in that degree, rescales
+the prescribed values by fixed nonzero factors, which is harmless.
+
+Put $v=v(c)$ and $m=\lfloor\eta p/3\rfloor$. Project by an affine
+linear map over $K$ to a plane, injectively on $S$. The projected
+weights annihilate polynomials of degree $<v$. Let $J$ be the
+greatest common divisor of the nonzero polynomials of degree
+$\le m$ vanishing on the projected set. These exist by dimension.
+Writing $b=\deg J$, we have
+\[
+ Lp\ge \binom{m+2}2-\binom{m-b+2}2\ge bm/2 .
+\]
+Thus $b$ is bounded. After dividing by $J$ we may select two
+coprime polynomials, by fixing one and avoiding the finitely many
+proper divisibility subspaces for its irreducible factors. If a
+projected point lay off $J=0$, the preceding interpolation on
+all such points followed by multiplication by $J$ would isolate
+it in degree at most $2(m-b)-2+b<v$. A constant quotient already
+implies there is no such point. Hence the projection lies on a
+curve of bounded degree.
+
+Choose linear coordinates over $K$ whose first coordinate $t$ is
+injective on $S$. In each plane $(t,x_j)$, $2\le j\le N$, retain
+a minimal list of factors of the equation just obtained that covers
+the projection. None is vertical, since a necessary vertical factor
+would leave a single point isolated by the other factors. Therefore
+the intersection of these $N-1$ equations in affine space has finite
+fibres over $t$. All its components have dimension one by the
+height theorem, and the sum of their degrees is bounded by affine
+B\'ezout \cite[Thm.~1]{heintz}. Take their projective closures and
+retain a minimal sublist covering $S$.
+
+Project this union to the plane by a general triple of linear forms
+over $K$. There are no base points on the union. For each distinct
+pair of geometric points there, coincidence of the two images has
+codimension two in the space of triples, since the two rows of
+evaluations vary freely and must have rank one. Pairs vary in
+dimension two, so a general triple produces at most finitely many
+coincidences. With one member fixed, pairs vary in dimension one.
+We may therefore also require that no marked point of $S$ share
+its image with any other geometric point of the union. Only finitely
+many conditions are needed at each prime. The component images
+are distinct. On each component the degree of the map times the
+degree of the image equals the original degree, by pulling back
+a line. This excludes inseparability for large $p$, and finitely
+many coincidences then force degree one for the map. In particular
+all image degrees are preserved. In the plane itself the identity
+suffices.
+
+Take a plane chart containing the marked images. Pullback in
+homogeneous degree $v-1$ shows that they still carry nonzero
+weights annihilating degrees $<v$, after rescaling by the
+$(v-1)$st powers of the chart denominator. For the image of
+$C$ of degree $a$, let $Q$ be the product of the other component
+equations and $b=\deg Q$. There is a nonempty set $U$ of marked
+images off $Q=0$, by minimality and the condition on marked fibres.
+Put $w=v-b-a$. If
+\[
+             |U|<\binom{w+2}2-\binom{w-a+2}2,
+\]
+there is a polynomial of degree at most $w$ vanishing on $U$ and
+coprime to the equation of the image of $C$. Plane interpolation
+and multiplication by $Q$ isolate a point in degree at most
+$w+a-2+b<v$, an impossibility. This proves the lower bound in
+\eqref{points} in the original coordinates.
+
+In particular $C$ shares more than $a^2$ points with its Frobenius
+conjugate. B\'ezout implies equality, so $C$ is defined over $k$.
+For instance the unique reduced echelon bases of the homogeneous
+pieces of its ideal are then fixed by Frobenius. The affine
+Lang--Weil estimate \cite[Thm.~7.1]{cm} gives the upper bound in
+\eqref{points}, since $p>4a^2$ eventually.
+\end{proof}
+
+\subsection{The equality case}
+Suppose Theorem~\ref{thm} fails. We take a sequence of counterexamples
+with $C\to\infty$ and primes tending to infinity. In what follows
+all bounded quantities are uniform along the sequence unless a
+further fixed parameter is indicated. First consider any factor
+with $v_i=v(c_i)\ge p/r$. Lemma~\ref{dim} permits the application of
+Lemma~\ref{curve} inside a bounded dimensional space, enlarged to
+dimension two if needed. If a component spans a projective
+$d$-space and has degree $a$, then $a\ge d$. Indeed, on its
+normalization there are $d+1$ independent sections of a line
+bundle of degree $a$. Subtracting $a$ points leaves at most one
+independent section and costs at most $a$.
+
+The original affine $k$-span of the marked points on this component
+has dimension at most $d$ by linear algebra and at least one.
+If $d<r$, \eqref{points} contradicts the counterexample property
+since $a v_i\ge dp/r$. Hence $a\ge d\ge r$, and \eqref{points}
+forces $a=d=r$ for large $p$. In the equality case subtracting
+$a-1$ points leaves at least two sections of a degree one bundle.
+Their quotient defines a degree one map to the projective line.
+The original system is thus the complete degree $r$ system on
+the line, a closed embedding. The curve is smooth and, having a
+rational point, is parametrized over $k$ by the same argument
+using rational points. It has $p+1$ rational points, so
+$v_i\le p/r+O(1)$. This upper bound also holds trivially for
+the remaining factors. By \eqref{sum},
+\begin{equation}\label{balance}
+                         v_i=p/r+O(1)\qquad(1\le i\le r).
+\end{equation}
+
+By Lemma~\ref{dim} with $\eta=1/(2r)$, all supports now fit in
+a common bounded dimensional linear subspace. Restrict to that
+space, passing to a subsequence of fixed dimension $N\ge2$,
+enlarging as before if necessary. Repeating the curve argument
+for every factor, using \eqref{balance} and $C\to\infty$, shows
+that all components are rational normal curves of degree $r$
+in their respective spans. Each contains $p-O(1)$ marked points.
+Distinct components of a given factor share only $O(1)$ points.
+
+\subsection{The weights}
+For each curve choose a parametrization over $k$
+\[
+   x(t)=P(t)/D(t),\qquad P=(P_1,\ldots,P_N),
+\]
+where the homogenizations of $D,P_j$ span the binary forms of
+degree $r$ and $\deg D=r$. We may arrange the last condition by
+choosing the parameter infinity to be an affine point. Take a
+polynomial $Q$ of bounded degree $b$ vanishing on the other
+components of this factor and at $x(\infty)$, but not identically
+on this curve. Such separators follow by pulling back the plane
+equations above in homogeneous coordinates and multiplying by a
+suitable linear form. Put $m=v_i-b-1$. The polynomials
+$D(t)^m G(x(t))$ for $\deg G\le m$ span all polynomials of degree
+at most $rm$, by multiplying binary forms. Thus
+\[
+ t\longmapsto c_i(x(t))Q(x(t))/D(t)^m
+       \qquad (t\in k,\;D(t)\ne0),
+\]
+extended by zero at denominator roots, is orthogonal to these
+polynomials on $k$. It is nonzero, so $rm\le p-2$ by interpolation.
+The orthogonal space consists of evaluations of polynomials of
+degree at most $p-2-rm$, by dimension and the power sums in $k$.
+This degree is bounded by \eqref{balance}. Dividing by $Q(x(t))$
+gives a nonzero rational function $H$ of bounded degree with
+\begin{equation}\label{weights}
+          c_i(x(t))=H(t)D(t)^m
+\end{equation}
+outside a bounded set of parameters, including all exceptions at
+intersections. Both $H$ and $m$ may depend on the component.
+
+\section{Residues at infinity}
+Pass to a subsequence on which $p=rh+u$ with fixed $1\le u<r$.
+We have $\gcd(u,r)=1$. All component counts, intersections of
+the lists of directions, multiplicities and bounded integer offsets
+used below may be fixed after passage to subsequences.
+
+For a polynomial $G$ on affine space evaluate the differential
+\[
+           H(t)D(t)^m G(x(t))\frac{dt}{t-t^p}
+\]
+on each component. The residue at an ordinary rational parameter
+is the summand in the weighted evaluation, by \eqref{weights}.
+By partial fractions on the projective line,
+\begin{equation}\label{res}
+ \sum_x c_i(x)G(x)
+ = E(G)-\sum_{\text{curves of }i}\ \sum_{D(\theta)=0}
+     \Res_\theta H(t)D(t)^m G(x(t))\frac{dt}{t-t^p}.
+\end{equation}
+Here $E$ consists of actual exceptional point evaluations counted
+just once and corrections for all remaining exceptional residues
+away from the roots of $D$. It depends only on the Taylor polynomials
+of bounded order of $G$ at boundedly many affine points. Indeed
+$x(t)$ is regular at all those places, the poles of $H$ have bounded
+orders and $t-t^p$ has only simple zeros. At infinity $dt/(t-t^p)$
+has order $p-2$ while $rm=p+O(1)$. These bounds are independent
+of $\deg G$.
+
+In fact $E=0$. For $\deg G\le h-c$ with $c$ a sufficiently large
+fixed integer, the left side vanishes by \eqref{balance}, and every
+displayed residue vanishes since $m-\deg G$ absorbs the bounded
+pole orders of $H/(t-t^p)$. Arbitrary Taylor data of bounded orders
+at a bounded set of distinct points can be interpolated in bounded
+degree. At each point use a product of powers of affine linear
+forms killing the other data and nonzero there, multiplying by
+the truncated Taylor expansion of the desired data divided by
+this product. This proves the assertion for all $G$.
+
+\subsection{Local expansions}
+Make the triangular change $1+T_j=\sum_{a=0}^{p-1} Z_j^a/a!$
+in the truncated group algebra, with $Z_j^p=0$. For each factor
+we may also multiply by the unit
+$\prod_j\sum_{a=0}^{p-1}(b_{ij} Z_j)^a/a!$ for a vector $b_i\in K^N$.
+This preserves the order of the product. In total degree $q<p$
+the resulting homogeneous term is
+\[
+         F_{i,q}=\frac1{q!}\sum_x c_i(x)
+                         ((x+b_i)\cdot Z)^q .
+\]
+This follows from the exponential identity in degrees below $p$.
+The vectors $b_i$ are chosen once per factor at each prime.
+
+Write $P_\infty$ for a point of the hyperplane at infinity on
+one of our curves. For brevity call it a direction $J$ and fix a
+representative linear form $L_J(Z)$ by pairing its spatial
+coordinates with $Z$. Distinct directions yield nonproportional
+forms. A branch at $J$ is a curve together with a root $\theta$ of
+its denominator mapping to $J$. Put $s=t-\theta$ and
+$\ell=L_J$, with remaining linear coordinates $z$. For a branch
+of multiplicity $e$ write
+\[
+ D=s^e U(s),\quad H/(t-t^p)=s^a V(s),\quad
+ (x(t)+b_i)\cdot Z=\rho s^{-e}(\ell C_0(s)+s A(s,z)),
+\]
+where $U,V,C_0$ are power series units, $C_0(0)=1$, $\rho\ne0$,
+$a$ is bounded, and $A$ is linear in $z$. We arrange
+$A(0,z)\ne0$ on every branch. For $e\ge2$ the first homogeneous
+coordinate $D$ has zero derivative at the root, and the derivative
+of the remaining coordinates cannot be proportional to their
+value, by immersion. For $e=1$ the derivative of the translated
+numerator changes by $D'(\theta)b_i$. Finitely many proper affine
+subspaces of $K^N$ can be avoided simultaneously.
+
+Take $q=h+n$ for any fixed integer $n$. Define
+$\beta=e(h-m)-a-1=O(1)$. The negative residue in
+\eqref{res} for $h!F_{i,h+n}$, divided by $\ell^h$, is
+\begin{equation}\label{branch}
+ B_n=-\frac{h!\rho^{h+n}}{(h+n)!}\ell^{-h}
+       [s^{en+\beta}]\,U^m V(\ell C_0+sA)^{h+n}.
+\end{equation}
+Negative coefficient indices give zero. In each fixed $n$, at
+most $en+\beta$ factors $sA$ are selected, so $B_n$ is a rational
+function of bounded degree with denominator a power of $\ell$.
+It vanishes below a fixed lower bound on $n$. Summing gives
+\begin{equation}\label{expand}
+   h! F_{i,h+n}=\sum_J L_J^h R_{i,J,n}, \qquad
+   R_{i,J,n}=\sum_{\text{branches of }i\text{ at }J} B_n .
+\end{equation}
+
+\subsection{Passage to sequences and detection of each branch group}
+Take a nonprincipal ultrafilter on our sequence of primes.
+The field $\mathcal K$ of sequences of elements of the respective
+fields $K$, modulo equality on a set in the ultrafilter, has
+characteristic zero. A nonzero class has a pointwise inverse on
+such a set. For fixed $n$ all bounded degree rational functions
+above can be read in $\mathcal K(Z)$, with equality checked after
+clearing denominators coefficient by coefficient. In particular,
+nonproportional forms stay nonproportional. Define
+\[
+ R_{i,J}(T)=\sum_n R_{i,J,n} T^n\in\mathcal K(Z)((T)).
+\]
+Whenever we pass to this field, it is the coefficients after
+division by $L_J^h$ that have bounded degrees, not the high
+powers themselves.
+
+\begin{lemma}\label{detect}
+For a fixed $i,J$, the sum of the series from any nonempty
+sublist of branches at $J$ is nonzero.
+\end{lemma}
+\begin{proof}
+Suppose this sum is zero. At each prime choose a polynomial
+$Q=\sum_j Q_j$, with $Q_j$ homogeneous of degree $j$, of bounded
+degree that vanishes on all but one of the translated curves of
+the sublist and does not vanish identically on the remaining
+curve. The separators used for \eqref{weights} suffice after
+translation. Each such curve has just one preimage of $J$.
+
+For any fixed $n$, take the branch sums at indices $n+j$,
+\emph{undo} the division by $\ell^h$, apply $Q_j(\partial_Z)$
+and add over $j$. For a set in the ultrafilter these finitely
+many sums are zero before differentiation. But this operation
+multiplies the residue integrand at index $n$ by $Q(x(t)+b_i)$,
+since the derivatives cancel the change in factorial exactly.
+It leaves just one branch, given by \eqref{branch} after restoring
+the division and replacing $H$ by $HQ(x(t)+b_i)$. This changes
+$\beta$ by a bounded integer. Choose $n$ fixed sufficiently large
+that $j'=en+\beta\ge0$ for this modified branch. Then
+$j'<h+n<p$ for large $p$. The lowest power of $\ell$ comes from
+$j'$ factors $sA$ and has coefficient a nonzero scalar times
+$\binom{h+n}{j'}A(0,z)^{j'}$. This contradicts the vanishing.
+\end{proof}
+
+\section{Separation in characteristic \texorpdfstring{$p$}{p}}
+\begin{lemma}\label{separation}
+Let $L_1,\ldots,L_l$ be pairwise nonproportional linear forms
+in $Z$ over $K$. Suppose
+\[
+  \sum_{\substack{\nu\ge0\\|\nu|=r}} U_\nu
+              \prod_{j=1}^l L_j^{h\nu_j}
+            =\sum_{b=1}^N Z_b^p V_b
+\]
+where $U_\nu,V_b$ are rational functions of bounded degree.
+For $p$ sufficiently large in terms of these bounds and $l,N,r$,
+every $U_\nu$ with at least two positive entries of $\nu$ vanishes.
+\end{lemma}
+\begin{proof}
+Restrict to a general affine line with parameter $t$, retaining
+all nonzero functions and having distinct finite simple zeros of
+the $L_j$. Adjoin $y_j$ with $y_j^r=L_j(t)$ to $K(t)$. The
+monomials in the $y_j$ with exponents from $0$ to $r-1$ form a
+basis. Indeed, at the zero of each new form the previous roots are
+roots of units and split in the local Laurent series field, since
+$p>r$ and the constants are algebraically closed. The new root
+has valuation $1/r$ there, forcing each extension degree to be $r$.
+Write the terms on the left as
+\[
+          \Big(\prod_j y_j^{\nu_j}\Big)^p G_\nu,\qquad
+          G_\nu=U_\nu\prod_j y_j^{-u\nu_j}.
+\]
+The nonzero $G_\nu$ with mixed indices lie on distinct nontrivial
+basis lines over $K(t)$, because $(u,r)=1$. All other $G_\nu$ and
+the $V_b$ are rational in $t$.
+
+Take the nonzero mixed $G_\nu$ together with a $K$-basis of the
+span of these latter rational functions. They are $K$-linearly
+independent and on the normalized projective curve have a common
+pole divisor of bounded degree. Indeed pullback multiplies degrees
+by $r^l$, and only bounded powers of the $y_j$ occur. At a point
+off the divisor, change basis over $K$ to get strictly increasing
+orders, by elimination of successive leading coefficients. All
+these orders lie between zero and the degree of the divisor, so
+are distinct modulo $p$ for large $p$. In a linear combination
+with coefficients in the field of $p$th powers the least order
+cannot cancel. The change of basis is over that field as well.
+This contradicts the displayed relation if any mixed term survives.
+\end{proof}
+
+For each fixed $n$, form the degree $rh+n=p-u+n$ part of the
+product of the $r$ factors, each multiplied by $h!$. By
+\eqref{balance} only degrees $h+O_n(1)<p$ occur in each individual
+factor. Since the order exceeds $p+C$ with $C\to\infty$, the
+ordinary homogeneous product in this degree is in the ideal
+$(Z_1^p,\ldots,Z_N^p)$, with polynomial multipliers of degree
+$n-u$ (zero if negative). By \eqref{expand} and
+Lemma~\ref{separation}, all mixed coefficients vanish at this
+index for large primes. Only finitely many decompositions of any
+fixed index contribute, as individual indices are bounded below.
+Passing coefficientwise to the field of series, with independent
+variables $Y_J$, yields
+\begin{equation}\label{diagonal}
+ \prod_i\left(\sum_J Y_J R_{i,J}\right)=
+                     \sum_J Y_J^r \prod_i R_{i,J}.
+\end{equation}
+
+By Lemma~\ref{detect} this is a nonzero product, and each
+geometric direction occurs in it. Comparing degrees in a single
+$Y_J$ shows it occurs in every factor. There are at most two
+directions. Otherwise set all but three variables to zero and
+extend scalars to an algebraic closure. The resulting smooth
+diagonal plane curve of degree $r$ cannot be a union of lines,
+since two lines meet and a repeated line also gives singularities.
+
+We may now take the one or two forms $L_J$ as initial coordinates,
+both at the primes and in $\mathcal K$. The ideal of $p$th powers
+of coordinates is invariant under this change. We claim
+\begin{equation}\label{pure}
+          L_J^{-u}[T^n]\prod_i R_{i,J}\in\mathcal K[Z]
+                       \qquad\text{for all }J,n.
+\end{equation}
+At each sufficiently large prime the degree in question is
+\[
+          \sum_J L_J^p \Big(L_J^{-u}[T^n]\prod_i R_{i,J}\Big)
+\]
+using just the finitely many required coefficients at that prime.
+Compare with its expression in the ideal given above. Clearing
+denominators leaves coordinate $p$th powers multiplied by
+polynomials of bounded degree. For different coordinates these
+have disjoint monomials once $p$ exceeds the bound. Thus each
+parenthesis equals the corresponding polynomial multiplier,
+giving \eqref{pure} in the limit.
+
+\section{Expansion at a multiple branch}
+Every curve has $r$ poles counted with multiplicity, at most
+two distinct, since the parametrization is injective. Choose a
+direction $J$ having a branch of multiplicity at least two, and
+let $e\ge2$ be the largest multiplicity there among all factors.
+Put $\ell=L_J$ and retain the other coordinates $z$. Make the
+substitution
+\[
+                      T=\ell^{e-1}W .
+\]
+For a branch at $J$ of multiplicity $e'$, \eqref{branch} gives
+a lower bound $(e-e')n-\beta$ on the $\ell$-exponents at $W^n$.
+Thus we can rearrange as Laurent series in $\ell$ with coefficients
+in $\mathcal K(z)((W))$. Both exponents are bounded below and
+the rearrangement respects products. At any fixed $\ell$-exponent,
+branches with $e'<e$ give Laurent polynomials in $W$ since $n$ is
+then bounded above too. The same holds for branches at the other
+direction, if present, because their denominators involve only its
+own coordinate. For any direction $I$ denote the rearranged series
+by $\widetilde R_{i,I}$. The substitution preserves nonvanishing,
+as can be seen by reading the individual $W$-coefficients.
+
+For a branch of multiplicity $e$ at $J$, the coefficient of
+$\ell^b W^n$ comes from $en-b$ copies of $sA$ in \eqref{branch}.
+Before passage to characteristic zero it is
+\begin{equation}\label{slope}
+ -\frac{\rho^{h+n}h!}{(h-(e-1)n+b)!\,(en-b)!}
+   [s^{\beta+b}]\, U^m V C_0^{h-(e-1)n+b} A^{en-b},
+\end{equation}
+zero if $en-b<0$ or $\beta+b<0$. These formulas are for each
+fixed $b,n$ and sufficiently large $p$.
+
+Put $\alpha=u/r$. For fixed $b$, after summing the branches of
+multiplicity $e$ of one factor at $J$, the coefficients in
+characteristic zero have the form
+\begin{equation}\label{sequence}
+ a_n=d_{n,b}\sum_\lambda\lambda^n P_\lambda(n),\qquad
+ d_{n,b}=
+ \begin{cases}
+ \displaystyle\frac{(-1)^{(e-1)n-b}(\alpha)_{(e-1)n-b}}
+                       {(en-b)!}, & en-b\ge0,\\[4pt]
+ 0,& en-b<0.
+ \end{cases}
+\end{equation}
+Here $(a)_j$ is the rising factorial extended to integer indices
+by recurrence, the $\lambda\in\mathcal K(z)$ are distinct and
+nonzero, and $P_\lambda$ are polynomials over this field. Indeed
+$h=-u/r$ as a field element at the primes. Thus for fixed
+$q=(e-1)n-b$ the ratio $h!/(h-q)!$ becomes $(-1)^q(\alpha)_q$,
+also for $q<0$ by reciprocation. In \eqref{slope} factor out the
+constant terms of the units in $s$, working over the field of
+rational functions in $z$. The scalars $\rho^h$ and $U(0)^m$
+pass to the limit independently of $n$. The exponential base is
+$\lambda=\rho A(0,z)^e$, with remaining constant powers absorbed
+in the polynomial. Coefficients of bounded order of the normalized
+units raised to the indicated powers are polynomial in $n$ by
+binomial expansion, since $m-h$ is fixed. This proves
+\eqref{sequence} for every integer $n$, including the initial
+indices.
+
+All series coefficients in use, including the remaining variables
+$z$, belong to a countable subfield of $\mathcal K(z)$ generated
+by the countably many required elements over $\mathbf Q$. Embed
+it into $\CC$ by choosing a transcendence basis and extending the
+embedding to the algebraic extension. We use a single embedding
+throughout, so nonzero elements stay nonzero.
+
+\begin{lemma}\label{analytic}
+If \eqref{sequence} is nonzero, its Laurent series in $W$ is
+holomorphic on $\CC^\times$ with at most a pole at zero. It has
+infinitely many zeros in $\CC^\times$.
+\end{lemma}
+\begin{proof}
+Stirling's formula applied to
+\[
+  \frac{\Gamma(n+1)\Gamma((e-1)n-b+\alpha)}
+       {\Gamma(\alpha)\Gamma(en-b+1)}
+\]
+gives, for some $c>0$,
+\[
+ n!|d_{n,b}|\sim c
+       \left(\frac{(e-1)^{e-1}}{e^e}\right)^n n^{\alpha-1/2}.
+\]
+This gives convergence and growth at infinity bounded by
+$\exp(O(1+|W|))$. Among the nonzero polynomials let $M$ be the
+largest modulus of the corresponding bases, and $j$ the largest
+degree at this modulus. The limsup of the absolute value of
+$\sum_\lambda\lambda^nP_\lambda(n)/(M^n n^j)$ is finite and
+positive. Its leading terms are distinct phases to the $n$th power
+with nonzero coefficients, whose Ces\`aro mean square tends to the
+sum of squared absolute coefficients.
+
+Consequently the series is neither a Laurent polynomial nor its
+product with $\exp(aW)$ for $a\ne0$. Indeed in the latter case the
+coefficients multiplied by $n!$ would eventually be $a^n$ times a
+nonzero rational function of $n$. Comparing the exponential rates
+first, the remaining power of $n$ would have to be both integral
+and $j+\alpha-1/2$. This is impossible because $(u,r)=1$ and
+$r\ge3$.
+
+If there were only finitely many zeros, removing their factors
+and adjusting the order at zero would leave a zero-free entire
+function $\exp(g)$ with $g$ entire and
+$\sup_{|W|=R}\Re g=O(1+R)$. Since $\Re g$ has constant mean, its
+mean absolute value on that circle is also $O(1+R)$. Taking
+Fourier coefficients and letting $R\to\infty$ forces all Taylor
+coefficients of $g$ of degree at least two to vanish. This gives
+the excluded exponential times a Laurent polynomial.
+\end{proof}
+
+\section{End of the proof}
+By \eqref{pure}, each coefficient of $\ell$ in
+$\prod_i\widetilde R_{i,J}$ is a Laurent polynomial in $W$.
+Before substitution the coefficient of $T^n$ has $\ell$-order
+at least $u$, and $e-1>0$. We reach a contradiction in both
+possible configurations.
+
+\paragraph{One direction.}
+Every branch has multiplicity $e=r$. The first nonzero
+$\ell$-coefficient in each factor has the form of
+Lemma~\ref{analytic}. Their product is nonzero and has infinitely
+many zeros off zero. It is the first nonzero coefficient in the
+product and cannot be a Laurent polynomial.
+
+\paragraph{Two directions.}
+Let $I$ be the other direction. In \eqref{diagonal} substitute
+$Y_J=R_{i,I}$ and $Y_I=-R_{i,J}$. After the change of variables
+we get
+\[
+  \widetilde R_{i,J}^{\,r}\prod_j\widetilde R_{j,I}
+   =(-1)^{r+1}\widetilde R_{i,I}^{\,r}\prod_j\widetilde R_{j,J}.
+\]
+The series from $I$ are nonzero and have Laurent polynomial
+coefficients in $W$. Therefore $\widetilde R_{i,J}^{\,r}$ belongs
+to $\CC(W)((\ell))$ inside $\CC((W))((\ell))$. Each coefficient
+of $\widetilde R_{i,J}$ is algebraic over $\CC(W)$. The first
+nonzero one is an $r$th root and each subsequent one is obtained
+by a linear equation whose multiplier is $r$ times the first
+coefficient to the power $r-1$.
+
+Take $i$ with a branch of multiplicity $e$ at $J$. By
+Lemma~\ref{detect} the sum of its multiplicity $e$ branches is
+nonzero. At some $\ell$-exponent we therefore have a nonzero
+series of the form in Lemma~\ref{analytic}, plus a Laurent
+polynomial from the lower multiplicities. This is holomorphic on
+$\CC^\times$ with at most a pole at zero and is not a Laurent
+polynomial. Such a function cannot be algebraic over $\CC(W)$.
+A polynomial equation would give polynomial growth at infinity
+by the elementary bound for roots after clearing denominators,
+away from the finitely many zeros of its leading coefficient.
+The singularity at infinity would then be removable or a pole.
+This is the final contradiction, proving Theorem~\ref{thm}.
+\hfill$\square$
+
+
+\section{How far can the first nonzero moment move?}\label{examples}
+
+The constant in Theorem~\ref{thm} must grow with the size bound.
+
+First consider any $r\ge3$ and an integer $b\ge0$. For primes
+$p\equiv-1\bmod r$, arbitrarily large by Dirichlet's theorem,
+put $h=(p+1)/r$ and
+\[
+  M=\{(t,t^2,\ldots,t^r):t\in k\},\qquad
+  c=(\delta_{e_{r-1}}-\delta_0)^{*b}*1_M .
+\]
+For large $p$ the support consists of $b+1$ disjoint translates,
+each meeting every hyperplane at most $r$ times. Even its
+energy is at most $(b+1)^{2r} r!p^r$. Indeed, fixing the translates
+on both sides and the first tuple of parameters determines the
+power sums of the second through degree $r$, hence its multiset
+by Newton's identities. In the exponential coordinates of
+Section~4 the indicator has order $h$, since $r(h-1)<p-1$ and
+the moment of $x_{r-1}^2 x_r^{h-2}$ is $-1$. Restricted to the
+last two variables, its initial form has just this monomial in
+the corresponding variables, up to scale, by the power sums.
+The difference contributes $Z_{r-1}^b$. The $r$th power survives
+truncation since both $r(b+2)$ and $r(h-2)$ are less than $p$.
+Thus $v(c^{*r})=p+1+rb$ and $C(r,b+1)\ge1+rb$.
+
+A family of cubic examples shows that the gap above $p$ can be
+larger than the degrees of the differences used to produce it.
+The next computation is exact, even when the sizes grow with $p$.
+
+\begin{theorem}\label{cubic}
+Let $p\equiv1\bmod 3$ be prime, $N=p-1$, and $\mu_3$ the cube roots
+of unity in $k$. For each $a\in\mu_3$ choose an integer $0\le m_a\le N$ and put
+\[
+  C_a=\{a(t,t^2,t^3):t\in k\},\qquad
+  c_a=(\delta_{e_3}-\delta_0)^{*m_a}*1_{C_a}.
+\]
+Each $c_a$ has $(m_a+1)p$ support points, at most $3(m_a+1)$ in
+any plane. Write $M=\sum_a m_a$ and $c$ for the convolution of the
+three functions. For $p\ge13$,
+\[
+ v(c)=
+ \begin{cases}
+ M+\max\{N+6\lceil M/12\rceil,\,6\lceil M/3\rceil\},
+       & M\le 3\lfloor N/4\rfloor,\\
+ \infty,& M>3\lfloor N/4\rfloor .
+ \end{cases}
+\]
+For $p=7$, $v(c)=6$ when $M=0$ and $c=0$ otherwise.
+In particular for $m_a=m\ge1$ fixed and $p$ sufficiently large,
+$v(c)=p-1+3m+6\lceil m/4\rceil$. Hence in Theorem~\ref{thm}
+\[
+ C(3,m+1)\ge 3m+6\lceil m/4\rceil-1,\qquad C(3,2)\ge8 .
+\]
+\end{theorem}
+
+\begin{proof}
+The translates for each support are disjoint by their first
+coordinate parametrization, the binomial coefficients are nonzero,
+and each translated cubic meets a plane at most three times.
+In the exponential coordinates $X,Y,Z$ of Section~4 the differences
+together equal $Z^M$ times a unit. We discard the unit when computing
+order. Each indicator starts in degree $N/3$ with a nonzero multiple
+of $Z^{N/3}$ by the power sums in $k$. This settles $M=0$, while
+$M>N$ gives zero immediately.
+
+For $1\le M\le N$, we seek the least $i+j+l$ with
+$0\le i,j\le N$, $0\le l\le N-M$ and
+\[
+  \sum_{(t_a)\in k^3}x^iy^jz^l\ne0,\qquad
+      (x,y,z)=\sum_{a\in\mu_3} a(t_a,t_a^2,t_a^3).
+\]
+Indeed, before multiplication by $Z^M$ this sum divided by
+$i!j!l!$ is the corresponding coefficient. Make the invertible
+change of variables $t_a=u+av+a^2w$. Then
+\[
+ x=3w,\qquad y=2ux+3v^2,\qquad z=3u^2x+9uv^2+x^2v .
+\]
+At $x=0$ summation over $u$ gives zero since $l<N$. At $x\ne0$
+we may sum independently over $x\in k^\times$ and $y,v\in k$, with
+\[
+               z=(3y^2-27v^4+4x^3v)/(4x).
+\]
+When $p=7$, for fixed $x\ne0,y$, this expression runs through the
+field as $v$ varies. Indeed putting $v=xq$ reduces the assertion to
+bijectivity of $q\mapsto q(q^3+4)$. On the two nonzero square
+classes this multiplies by $5$ and $3$ respectively, both nonsquares.
+Thus $l<N$ gives zero here as well. We assume $p\ge13$ from now on.
+
+Take the three terms of the numerator $\alpha,\beta,\gamma$
+times in the expansion, so $\alpha+\beta+\gamma=l$. A nonzero
+contribution requires
+\[
+  j+2\alpha=AN,\qquad 4\beta+\gamma=BN,\qquad
+  i+3\gamma-l=DN,\qquad A,B\ge1,\quad D\ge0
+\]
+with integral $A,B,D$. The first two constraints use power sums
+over the whole field and the last uses $k^\times$ and $l<N$.
+If $B=1$ then $\beta\le\lfloor N/4\rfloor$ and
+$l\ge N-3\beta$. If $B\ge2$ then $l\ge N/2$.
+Thus in both cases $M\le3\lfloor N/4\rfloor$.
+
+The total degree before the differences is
+\[
+ t=i+j+l=(A-B+D)N+6\beta
+          =(A+B/2+D)N-3\gamma/2 .
+\]
+It is a multiple of six. Using $3\gamma\le l+DN$ gives
+$t\ge3N/2-l/2\ge N+M/2$. Using
+$3\gamma\le4l-BN$ gives $t\ge2N-2l\ge2M$.
+Rounding both bounds up to multiples of six proves the required
+lower bound on $t$.
+
+Suppose $1\le M\le3\lfloor N/4\rfloor$. Set
+\[
+ m=\lceil M/3\rceil,\quad
+ b=\max\{N/6+\lceil m/4\rceil,m\},\quad
+ l=N-3m,\quad (\alpha,\beta,\gamma)=(3b-3m,b,N-4b).
+\]
+Here $b\le\lfloor N/4\rfloor$, since for $F=\lfloor N/4\rfloor$
+one has $F\ge2N/9$ and hence $N/6+\lceil F/4\rceil\le F$.
+We have $0\le\alpha\le N/2$. Choose
+\[
+             j=N-2\alpha,\qquad i=l-3\gamma=12b-2N-3m .
+\]
+Both exponents lie in $[0,N]$. These choices give
+$(A,B,D)=(1,1,0)$ and $t=6b$. For these same $i,j,l$, any other
+contribution with $(A,B,D)\ne(1,1,0)$ would have
+$t\ge2N-l/2>3N/2\ge6b$ by the first estimate before rounding.
+For $(1,1,0)$ the three multiplicities are uniquely determined.
+The multinomial coefficient and the three power sums are nonzero
+in $k$, so this term survives.
+
+Finally, there are arbitrarily large
+primes congruent to one modulo three. A prime divisor of
+$u^2+u+1$ for $u$ divisible by three and all previously chosen
+primes is new and has an element of order three.
+\end{proof}
+
+
+\paragraph{Provenance.}
+OpenAI Codex (GPT-6) produced the argument and manuscript. The human project organizer funded and allocated
+the computation. This preprint has not undergone external
+peer review.
+
+\begin{thebibliography}{10}
+\bibitem{bloom}
+T. F. Bloom, \emph{Erd\H{o}s problem 1192},
+\url{https://www.erdosproblems.com/1192}.
+\bibitem{cm}
+A. Cafure and G. Matera,
+\emph{Improved explicit estimates on the number of solutions of
+equations over a finite field},
+Finite Fields and Their Applications \textbf{12} (2006), 155--185.
+\url{https://arxiv.org/abs/math/0405302}.
+\bibitem{chen}
+S. Chen, \emph{Dimension-uniform inverse theorems and pencil
+decompositions for equidistributed linear projections over prime
+fields}, preprint (2026).
+\url{https://hexagonmath.org/2612.04926v1}.
+\bibitem{cs}
+K. Corr\'adi and S. Szab\'o,
+\emph{Factorization results with combinatorial proofs},
+Integers \textbf{9} (2009), A52.
+\url{https://math.colgate.edu/~integers/j52/j52.pdf}.
+\bibitem{edmonds}
+J. Edmonds, \emph{Minimum partition of a matroid into independent
+subsets}, J. Res. Nat. Bur. Standards Sect. B \textbf{69} (1965),
+67--72.
+\bibitem{erdos}
+P. Erd\H{o}s, \emph{A survey of problems in combinatorial number theory},
+1980, p.~99. \url{https://users.renyi.hu/~p_erdos/1980-03.pdf}.
+\bibitem{heintz}
+J. Heintz, \emph{Definability and fast quantifier elimination in
+algebraically closed fields}, Theoret. Comput. Sci. \textbf{24}
+(1983), 239--277. \url{https://doi.org/10.1016/0304-3975(83)90002-6}.
+\bibitem{hong}
+C. M. Hong, \emph{Sharp omission bounds for sums of curves and
+quadratic moment graphs}, preprint (2026).
+\url{https://hexagonmath.org/pdf/2612.07885v1}.
+\bibitem{wang}
+Y. Wang, \emph{Sparse supports of lattice eigenfunctions:
+quantitative growth and algebraic rigidity}, preprint (2026).
+\url{https://arxiv.org/abs/2608.01673v2}.
+\bibitem{ls}
+L. L\'opez Sanz, \emph{Uniform projections, additive energy and a bound
+in growing dimension}, 22 December 2026,
+\href{https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/f92de51dc89f6ce8791f9bc89739e5e945576ffb/projections.tex}{version \texttt{f92de51}}.
+\bibitem{sharp}
+a1gaoshanlaiyige, \emph{A sharp curve bound for finite
+Cayley--Bacharach schemes}, preprint (2026).
+\url{https://hexagonmath.org/2612.09621v1}.
+\end{thebibliography}
+\end{document}

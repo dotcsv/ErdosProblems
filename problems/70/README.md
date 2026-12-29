@@ -1,5 +1,7 @@
 # Erdős #70 · Triple colourings of the real line
 
+**December 28 update.** [New partial result and review guide](omega/) for $\omega^\omega+1$ and every finite blue size, with longer finite tails against four on the real line. The paper below and its [UNVERIFIED verdict](https://erdosproblemaday.com/submission/g7qbbk) concern the earlier bound.
+
 [Problem](https://www.erdosproblems.com/70) · [Original question, p. 223](https://www.renyi.hu/~p_erdos/1987-28.pdf#page=1) · [Manuscript](paper.pdf) · [LaTeX](paper.tex) · [Español](RESUMEN.md) · [Lean guide](FORMALIZATION.md)
 
 **Partial result, 21 December 2026.** Colour every three-element subset of an uncountable set of real numbers red or blue. If we cannot find five points with all ten triples blue, how far can we go in prescribing the order of an all-red set?

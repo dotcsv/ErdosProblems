@@ -1,0 +1,17 @@
+p=  7 last nonzero M=  0 checked= 19 zero= 18 vtop=  6
+p= 13 last nonzero M=  9 checked= 37 zero= 27 vtop= 27
+p= 19 last nonzero M= 12 checked= 55 zero= 42 vtop= 36
+p= 31 last nonzero M= 21 checked= 91 zero= 69 vtop= 63
+p= 37 last nonzero M= 27 checked=109 zero= 81 vtop= 81
+p= 43 last nonzero M= 30 checked=127 zero= 96 vtop= 90
+p= 61 last nonzero M= 45 checked=181 zero=135 vtop=135
+p= 67 last nonzero M= 48 checked=199 zero=150 vtop=144
+p= 73 last nonzero M= 54 checked=217 zero=162 vtop=162
+p= 79 last nonzero M= 57 checked=235 zero=177 vtop=171
+p= 97 last nonzero M= 72 checked=289 zero=216 vtop=216
+p=103 last nonzero M= 75 checked=307 zero=231 vtop=225
+p=109 last nonzero M= 81 checked=325 zero=243 vtop=243
+p=127 last nonzero M= 93 checked=379 zero=285 vtop=279
+p=139 last nonzero M=102 checked=415 zero=312 vtop=306
+p=151 last nonzero M=111 checked=451 zero=339 vtop=333
+primes=16 orders=3436 zero=2583

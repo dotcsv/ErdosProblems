@@ -1,0 +1,2 @@
+8a14f56b94d5df8aa085242f3ef9f16cf15645d3c8d886b8152f00246e9ebfa7
+Counter({'expanded_pair_cases': 107729, 'expanded_red_cases': 79741, 'witness_indices': 73339, 'artificial_root_cases': 17569, 'pairs_with_cut': 3460})

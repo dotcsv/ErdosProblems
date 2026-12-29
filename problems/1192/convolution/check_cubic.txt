@@ -1,0 +1,17 @@
+p= 43  order= 51  terms=10  coeff(0, 18, 33)=31
+p= 61  order= 69  terms=10  coeff(0, 18, 51)=50
+p= 73  order= 81  terms=10  coeff(0, 18, 63)=12
+p= 97  order=105  terms=10  coeff(0, 18, 87)=6
+p=103  order=111  terms=10  coeff(0, 18, 93)=51
+p=109  order=117  terms=10  coeff(0, 18, 99)=81
+p=127  order=135  terms=10  coeff(0, 18, 117)=83
+p=163  order=171  terms=10  coeff(0, 18, 153)=14
+p=193  order=201  terms=10  coeff(0, 18, 183)=104
+p=193  shifts=1..24  nonzero offsets=[0, 6, 12, 18, 24, 30, 36]
+p=229  shifts=1..24  nonzero offsets=[0, 6, 12, 18, 24, 30, 36]
+p=241  shifts=1..24  nonzero offsets=[0, 6, 12, 18, 24, 30, 36]
+p=349  shifts=1..24  nonzero offsets=[0, 6, 12, 18, 24, 30, 36]
+p=433  shifts=1..24  nonzero offsets=[0, 6, 12, 18, 24, 30, 36]
+p=571  shifts=1..24  nonzero offsets=[0, 6, 12, 18, 24, 30, 36]
+p=757  shifts=1..24  nonzero offsets=[0, 6, 12, 18, 24, 30, 36]
+p=991  shifts=1..24  nonzero offsets=[0, 6, 12, 18, 24, 30, 36]

@@ -1,0 +1,4 @@
+7 supports 21 affine planes times supports 8379 maximum 14
+13 supports 39 affine planes times supports 92781 maximum 26
+19 supports 57 affine planes times supports 412623 maximum 38
+31 supports 93 affine planes times supports 2862819 maximum 62

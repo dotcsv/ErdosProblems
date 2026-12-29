@@ -1,0 +1,870 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in,letterpaper]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Finite colourings of pairs when the continuum is aleph-three},
+pdfauthor={DotCSV}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\res}{\mathbin{\restriction}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cc}{c}
+\newcommand{\ZFC}{\mathrm{ZFC}}
+\title{Finite colourings of pairs when the continuum is $\aleph_3$}
+\author{DotCSV\\ \small Mathematics and writing by OpenAI Codex (GPT-6)}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Relative to the consistency of ZFC, we obtain a model in which
+$2^{\aleph_0}=\aleph_3$ and every finite colouring of the unordered
+pairs of reals uses at most two colours on the pairs of some set of
+size $\aleph_1$. We construct a finite-support forcing with the Knaster
+property. At a stage devoted to a colouring, we copy the earlier
+forcing coordinates on which a decision depends, including their
+complete rules for extending conditions. A test in the reverse
+direction for each pair allows us to amalgamate two finite sets of
+vertices. We arrange all the colourings in one iteration by a
+preliminary closed forcing. The argument leaves open the case
+$2^{\aleph_0}=\aleph_2$.
+\end{abstract}
+
+\section{The partition relation}
+
+Write $[X]^2$ for the unordered pairs of distinct members of $X$.
+Following \cite[Definition~0.3]{sh}, we write
+$\theta\to[\lambda]^2_{k,2}$ if for each $f:[\theta]^2\to k$
+there exists $H\subseteq\theta$ of size $\lambda$ with
+$|f''[H]^2|\le 2$. We identify cardinals with their initial
+ordinals and write $\cc=2^{\aleph_0}$.
+
+\begin{theorem}\label{main}
+If $\ZFC$ is consistent, then so is $\ZFC$ together with
+\[
+   \cc=\aleph_3
+   \qquad\text{and}\qquad
+   (\forall k\in\omega)\,
+      \bigl(k\ge 3\ \Longrightarrow\
+                 \aleph_3\longrightarrow[\aleph_1]^2_{k,2}\bigr).
+\]
+\end{theorem}
+
+For $k=3$ this says that no three-colouring of pairs of reals
+uses all three colours on every uncountable set. Indeed every
+uncountable set contains a subset of size $\aleph_1$, and a
+bijection transfers colourings between $\cc$ and the reals.
+The general question appears in \cite[Problem~15]{eh}.
+Erd\H{o}s \cite[\S5]{erd} asked specifically whether this can hold
+with $\cc=\aleph_2$. See also \cite[Problem~7.81]{va} and
+\cite{bloom}. Our continuum is one cardinal higher.
+
+Shelah \cite[Theorem~2.1]{sh88} obtained the three-colour conclusion
+with a large continuum, for instance starting with a measurable
+cardinal. In \cite[Theorem~0.1]{sh} he states, from GCH,
+a consistency result with $\cc=\aleph_6$ and
+$\aleph_4\to[\aleph_2]^2_{k,2}$ for every finite $k\ge3$.
+Both the domain and the required size of the witness in that
+statement are larger. For $\lambda=\aleph_0$, the hypotheses
+$\kappa^\lambda=\kappa$ and $2^{2^\kappa}<\theta$ of
+\cite[Theorem~0.2]{sh} give $\kappa\ge\aleph_1$ for infinite
+$\kappa$, hence $\theta>\aleph_3$. We give a direct forcing
+argument without appealing to the forcing theorems of \cite{sh}.
+These comparisons concern the stated parameters. We make no
+claim of priority.
+
+\paragraph{Plan.}
+A colouring name is given by an array of maximal antichains, one
+for each pair. The key local pattern is triangular. For $i<j$ the
+antichain for vertices $i,j$ is obtained from a single row $i$
+by substituting a copy of certain coordinates at column $j$.
+For $i>j$ we will only ask for the part of this substitution
+available at column $j$. Two ways of extending a condition at
+each vertex will provide the missing diagonal when amalgamating
+two lists of vertices. The proof of the chain condition makes
+one simultaneous compatibility choice for the common parts
+of all the columns.
+
+We first prove the local forcing lemma. We then fix an iteration,
+and only afterwards show that for every colouring name a suitable
+stage occurs in it. The latter proof uses a single elementary
+model and $\aleph_2$ preliminary rows for each name and starting
+condition. We use standard facts about constructibility, elementary
+models and set forcing as in \cite{jech}.
+
+\section{Finite conditions with memory}\label{orders}
+
+At a stage $t$ a condition has a finite value
+$p(t)\subseteq\omega_1$. Only finitely many values are nonempty,
+and their indices form $\dom p$. Omitted values are empty.
+We write $p\subseteq q$ if $p(t)\subseteq q(t)$ at every stage,
+so $q$ is stronger. Unions are pointwise.
+
+Each stage $t$ has a \emph{memory} $a_t\subseteq t$ of cardinality
+at most $\aleph_1$, with $a_v\subseteq a_t$ whenever $v\in a_t$.
+Its rule specifies which pairs $(p(t),p\res a_t)$ are legal.
+The empty value is always legal. For fixed $p(t)$ legality is
+preserved by enlarging the assignment on $a_t$. We impose no such
+monotonicity in $p(t)$ itself. The rule is a table on all finite
+assignments, with at most $\aleph_1$ entries. A condition is an
+assignment legal at every stage.
+
+A set $X$ of stages is \emph{closed} if $a_t\subseteq X$ for all
+$t\in X$. Write $P_X$ for the conditions supported in $X$ and
+$P_s$ for $P_{[0,s)}$. We call the stages with their memories and
+rules a diagram. We also use diagrams with a well-founded order of
+dependencies in place of the ordinal order. Copies preserve the
+entire memories and tables and leave the labels in $\omega_1$
+unchanged. For a map $\rho$ of stages, $\rho(p)$ denotes the
+assignment obtained by moving just the indices of $p$.
+
+\begin{lemma}\label{restriction}
+For closed $X$, $P_X$ is a complete suborder and restriction to
+$X$ is a reduction. In particular any condition on $X$ extending
+$p\res X$ may replace $p\res X$ in $p$.
+\end{lemma}
+\begin{proof}
+Restriction retains each required memory. In the replacement,
+inside $X$ use the new condition. Outside $X$ the old value is
+unchanged and its memory assignment has only increased. This
+proves the reduction property. Compatibility of two conditions
+on $X$ reflects to $P_X$ by restriction of a common extension,
+and every maximal antichain of $P_X$ stays maximal by reduction.
+\end{proof}
+
+We will often use the same coordinatewise observation. A finite
+union of conditions is legal if at every occupied stage the union
+has exactly the value of one of the conditions. Its memory then
+contains that condition's memory assignment. A union of two
+different values at the same stage needs its own justification.
+
+Recall that a forcing is \emph{Knaster} if every family indexed
+by $\omega_1$ admits an uncountable pairwise compatible subfamily.
+This implies the countable chain condition (ccc). A complete
+suborder of a Knaster order is Knaster.
+
+\begin{lemma}\label{delta}
+An indexed family of $\aleph_1$ finite sets has a $\Delta$-system
+of size $\aleph_1$. Under CH an indexed family of $\aleph_2$
+countable sets has a $\Delta$-system of size $\aleph_2$.
+\end{lemma}
+\begin{proof}
+Let $\kappa$ be $\omega$ or $\omega_1$, respectively, and write
+the family as $(F_\xi:\xi<\kappa^+)$ with $|F_\xi|<\kappa$.
+Relabel its union inside $\kappa^+$. There is a club of $\eta$
+such that $F_\xi\subseteq\eta$ for all $\xi<\eta$, by closure
+under $\xi\mapsto\sup(F_\xi)+1$. On its stationary subset of
+points of cofinality $\kappa$, the set $F_\eta\cap\eta$ is
+bounded in $\eta$. Pressing down gives a fixed bound on a
+stationary subset. Below that bound there are at most $\kappa$
+possible traces, using CH in the second case. Keep $\kappa^+$
+indices with a single trace $R$. For two retained indices
+$\xi<\eta$ we have $R\subseteq F_\xi\cap F_\eta\subseteq
+F_\eta\cap\eta=R$.
+\end{proof}
+
+At a limit $s$, $P_s$ is the union of the earlier orders by
+finite support. If those orders are Knaster, so is $P_s$.
+Indeed, thin the domains to a $\Delta$-system by
+Lemma~\ref{delta} and choose $\tau<s$ above its finite root.
+Thin again to pairwise compatibility below $\tau$. For each
+pair take a common extension below $\tau$ and keep the two
+disjoint remainders. The coordinatewise observation proves
+legality, including when $\cf(s)=\omega$.
+
+\section{A stage for a triangular array}\label{stage}
+
+Let $\cf(s)=\omega_1$ and suppose $P_s$ is Knaster. Fix a finite
+$k\ge3$, a condition $p_0\in P_s$, and an array
+$\cA(\alpha,\beta)$ for $\alpha<\beta<s$ of countable maximal
+antichains of $P_s$ labelled by colours in $k$. Each antichain
+gives the name for the colour of its pair by the label of the
+member in the generic filter. We specify the hypotheses for
+a stage at $s$.
+
+\begin{enumerate}
+\item Choose a closed $A\subseteq s$ of size at most $\aleph_1$
+and strictly increasing cuts $(\gamma_i:i<\omega_1)$ cofinal in
+$s$, possibly discontinuous. Put
+\[
+  U_i=A\cap\gamma_i,\qquad L_i=A\cap\gamma_{i+1},\qquad
+  I_i=[\gamma_i,\gamma_{i+1}).
+\]
+Require $p_0\in P_{U_0}$.
+
+\item Let $D=\bigcup_{i<\omega_1}D_i$ be a set of formal stages
+disjoint from $s$, of size at most $\aleph_1$, with $D_i$ increasing
+by inclusion. They have well-founded dependencies over $A$,
+with rules as in Section~\ref{orders}. Each $U_i\cup D_i$ is
+closed. There is a copy
+\[
+  \rho_i:U_i\cup D_i\longrightarrow U_i\cup C_i,\qquad
+  \rho_i\res U_i=\mathrm{id},\qquad C_i\subseteq A\cap I_i,
+\]
+onto a closed subdiagram of the old stages. In particular
+$\rho_i$ takes $D_i$ bijectively to $C_i$.
+
+\item Choose strictly increasing $\alpha_i<s$ for $i<\omega_1$.
+For each $i$ there is a countable maximal antichain $\E_i$
+of $P_{L_i\cup D_{i+1}}$ labelled by colours in $k$. Write
+$\col_i(d)$ for the label of $d\in\E_i$. For every $i<j$,
+\begin{equation}\label{array}
+                 \rho_j(\E_i)=\cA(\alpha_i,\alpha_j)
+\end{equation}
+as labelled antichains. This makes sense since $L_i=U_{i+1}
+\subseteq U_j$ and $D_{i+1}\subseteq D_j$.
+
+\item The sets
+\[
+       S_i=D\cap\bigcup_{d\in\E_i}\dom d
+       \quad\text{satisfy}\quad
+       S_i\cap S_j\subseteq D_0\quad(i\ne j).
+\]
+This bound concerns the domains of the conditions themselves.
+Their memory closures may intersect more widely.
+\end{enumerate}
+
+\begin{lemma}\label{local}
+With these data there is a rule at $s$ with memory $A$ such that
+$P_{s+1}$ is Knaster and some extension of $p_0$ in $P_{s+1}$
+forces that the array uses at most two colours on the pairs of
+some $\aleph_1$-sized subset of $\{\alpha_i:i<\omega_1\}$.
+\end{lemma}
+
+\subsection{Two copies of the same row}\label{diagonal}
+
+Fix $i$. Make two copies of $L_i$ identified exactly on $U_i$.
+Index them by $e=0,1$. For each $e$, embed the row diagram
+$L_i\cup D_{i+1}$ in a joint diagram by the following rule.
+\[
+\begin{array}{c|l}
+ \text{part of the row diagram} & \text{image for sign }e\\ \hline
+ L_i & \text{copy }e\text{ of }L_i\\
+ D_i & C_i\text{ in copy }1-e\text{ via }\rho_i\\
+ D_{i+1}\setminus D_i & \text{a fresh tail for }e
+\end{array}
+\]
+The two tails are disjoint. Both copies of $L_i$ can be placed
+before the tails. The prefix $D_i$ only uses $U_i$ and its own
+coordinates, so its placement in the opposite copy preserves
+all memories and rules. Each embedded row diagram is closed.
+By Lemma~\ref{restriction} its copy of $\E_i$ is maximal in
+the joint order.
+
+For $p\in P_{L_i}$ extending $p_0$, start with identical copies
+of $p$. Their union is a condition because they agree on $U_i$.
+Let $B_i(p)\subseteq k^2$ be the set of ordered pairs of labels
+obtained by extending this condition to include a member of
+each copied antichain. We can meet the two antichains successively,
+so $B_i(p)$ is nonempty. It decreases by inclusion as $p$ grows.
+Choose $h_i\supseteq p_0$ minimising $|B_i(h_i)|$ and fix a pair
+in $B_i(h_i)$. Every extension of $h_i$ in $P_{L_i}$ still admits
+this pair.
+
+There is an uncountable $Y\subseteq\omega_1$ on which the set
+$K$ of colours in the chosen pair is constant. We allow $|K|=1$.
+For every $i\in Y$ and $p\supseteq h_i$ in $P_{L_i}$, restrict a
+joint extension witnessing the pair to the two copies of $L_i$.
+This gives $p^0,p^1\in P_{L_i}$ extending $p$, agreeing on $U_i$,
+and decisions $d_i^e\in\E_i$ with $\col_i(d_i^e)\in K$ satisfying
+\begin{equation}\label{diag}
+      d_i^e\res L_i\subseteq p^e,\qquad
+      \rho_i(d_i^e\res D_i)\subseteq p^{1-e}
+      \qquad(e=0,1).
+\end{equation}
+From each fresh tail we will need only the part of $d_i^e$ on it.
+
+\subsection{The rule}\label{rule}
+
+At $s$ allow finite values $u\subseteq Y$. For an old assignment
+$p$, require $h_i\subseteq p$ for each $i\in u$. For every
+\emph{ordered} pair of distinct $i,j\in u$, require some
+$d_{i,j}\in\E_i$ with $\col_i(d_{i,j})\in K$ such that
+\begin{equation}\label{test}
+     d_{i,j}\res L_i\subseteq p,\qquad
+     \rho_j(d_{i,j}\res D_j)\subseteq p .
+\end{equation}
+When $i<j$ the two inclusions put the entire decision
+\eqref{array} into $p$. When $i>j$, the second inclusion checks
+only the prefix in $D_j$. In this case the first inclusion can
+itself involve stages in $C_j$. Both inclusions must hold in
+the same $p$. The part outside $D_j$ of the formal column
+creates no further obligation. The witnesses are existential
+and are never stored in the condition.
+
+This is a rule on $p\res A$ monotone in that assignment. Write
+$(p,u)$ for a condition of $P_{s+1}$. We next prove that this
+rule has the two properties asserted in Lemma~\ref{local}.
+
+\section{Amalgamating two finite sets of vertices}\label{amalgamation}
+
+\begin{proof}[Proof of Lemma~\ref{local}]
+Take $(p_\xi,u_\xi)$ for $\xi<\omega_1$. Thin the $u_\xi$ to
+a $\Delta$-system whose petals have the same finite size $m$.
+If $m=0$, pairwise compatibility on an uncountable subfamily
+follows from Knaster of $P_s$ and monotonicity of the rule.
+Suppose $m>0$. By disjointness of the petals, at most countably
+many meet any given countable initial segment of $\omega_1$.
+After thinning and reindexing we can put the root before all
+petals and arrange the petals in successive blocks. Write
+$i(\xi,a)$, $a<m$, for the increasing enumeration of the petal
+of $\xi$. Fix witnesses to \eqref{test} in each tuple, suppressing
+the tuple index when clear.
+
+\paragraph{Step 1. Two versions of each condition.}
+Start with two identical versions of $p_\xi$. Process the petal
+indices $i$ in \emph{decreasing} order. At step $i$ the two
+assignments still agree below $\gamma_{i+1}$, since all differences
+so far lie in intervals of larger indices. Their common restriction
+to $L_i$ extends $h_i$. Apply \eqref{diag} and replace this
+restriction in each version by the corresponding extension, using
+Lemma~\ref{restriction}. Keep the decisions $d_i^0,d_i^1$.
+
+At the end we have $p_\xi^0,p_\xi^1$ extending $p_\xi$, with
+differences confined to the intervals $I_i$ of its petal. At
+the end of step $i$ the two versions agreed on $U_i$, say with
+common restriction $b_i$. Later steps of this procedure take
+place below $\gamma_i$. They can make the restrictions to $U_i$
+different, but both still extend $b_i$ and neither changes $C_i$.
+
+\paragraph{Step 2. A column for every position and sign.}
+Fix $\xi$, a position $a<m$, its index $i=i(\xi,a)$ and a sign
+$e<2$. Define a finite formal assignment $T_{\xi,a}^e$ on $D$ by
+\begin{align*}
+ T_{\xi,a}^e\res D_i
+   &= \rho_i^{-1}(p_\xi^{1-e}\res C_i),\\
+ T_{\xi,a}^e\res(D\setminus D_i)
+   &= \left(d_i^e\ \cup\
+         \bigcup_{\ell\ne i} d_{\ell,i}\right)\res(D\setminus D_i),
+\end{align*}
+where $\ell$ ranges over the other indices of this petal.
+The second line specifies only the tail values. We check the
+other coordinates next.
+
+The assignment $p_\xi^e\cup T_{\xi,a}^e$ is legal on the old
+stages together with $D$. Indeed the prefix on $D_i$ was legal
+over $b_i$ by restriction to $U_i\cup C_i$ at step $i$ and
+transport by $\rho_i^{-1}$. Its base in $p_\xi^e$ extends $b_i$.
+For row $i$ the real part and the prefix of the decision occur
+by \eqref{diag}. For each other row $\ell$ they occur by
+\eqref{test}, since the original $p_\xi$ is contained in both
+versions. Thus each tail contribution now has its entire deciding
+condition present. Tail domains from different rows are disjoint
+by the bound on $S_\ell\cap S_{\ell'}$ and $D_0\subseteq D_i$.
+Every tail coordinate has exactly its value in a source decision
+and an extension of the required memory assignment. This proves
+legality.
+
+In particular, for \emph{every} row $\ell$ of this petal, including
+the row in position $a$, the assignment $p_\xi^e\cup T_{\xi,a}^e$
+contains a full member of $\E_\ell$ labelled in $K$.
+
+\paragraph{Step 3. One common extension on all overlaps.}
+Apply Lemma~\ref{delta} to the finite sets
+\[
+  \dom p_\xi^0\ \cup\ \dom p_\xi^1\ \cup\
+  \bigcup_{a<m,\ e<2}
+       \{(a,d):d\in\dom T_{\xi,a}^e\}.
+\]
+Use disjoint tags for real and formal stages. In the formal tag
+we keep the position and omit the sign. Thus every overlap between
+two tuples at a fixed position, even across signs, is in the
+finite root. Choose $\lambda<\omega_1$ with all its formal
+stages in $D_\lambda$. Choose $\tau<s$ at least $\gamma_\lambda$
+and strictly above the real stages in the root. Discard countably
+many tuples so that every petal index exceeds $\lambda$ and
+every petal interval starts strictly above $\tau$.
+
+We may also arrange that neither real version for one tuple
+touches a petal interval of another. For each $\xi$ let $F_\xi$
+consist of $\xi$ and all tuple indices whose petal intervals
+meet $\dom p_\xi^0\cup\dom p_\xi^1$. These sets are finite by
+disjointness of the intervals. Thin to a $\Delta$-system and
+discard tuples indexed by its root. If $\eta\ne\xi$ remained
+with $\eta\in F_\xi$, then $\eta\in F_\eta\cap F_\xi$ would
+belong to that root, a contradiction.
+
+Consider the diagram on $[0,\tau)$ together with $2m$ disjoint
+copies of $D_\lambda$ over $U_\lambda$, indexed by $(a,e)$.
+It is isomorphic to a closed subdiagram of the old stages. To
+see this, choose $2m$ distinct $j\ge\lambda$ with $\gamma_j>\tau$
+and use $\rho_j(D_\lambda)$ for the corresponding copies.
+Since $U_\lambda\cup D_\lambda$ is closed and the maps preserve
+full memories, these images require no other stages. Consequently
+its order is Knaster.
+
+Each tuple gives one condition on this diagram, with real part
+$p_\xi^0\res\tau=p_\xi^1\res\tau$ and formal parts
+$T_{\xi,a}^e\res D_\lambda$ for all $(a,e)$. Legality follows
+from Step 2 by restriction, since these copies only share the
+same real base. Thin once to an uncountable family of pairwise
+compatible conditions in this order.
+
+Fix any two remaining tuples $\xi<\eta$. Choose a common extension
+on this diagram and denote its real part by $r$ and its formal
+parts by $r_a^e$. The same $r$ works for all $2m$ parts. Set
+\[
+                p_* = r\cup p_\xi^0\cup p_\eta^1 .
+\]
+This is legal. Below $\tau$ the value of $r$ contains the other
+values. At every remaining stage at most one tuple contributes.
+
+\paragraph{Step 4. Substitution in the real columns.}
+For each position $a$ let $i=i(\xi,a)$ and $j=i(\eta,a)$, so
+$i<j$. Add to $p_*$ the following two assignments, supported on
+$C_j$ and $C_i$, respectively.
+\begin{equation}\label{transport}
+\begin{aligned}
+  q_j&=\rho_j\bigl((T_{\xi,a}^0\cup T_{\eta,a}^0\cup r_a^0)
+                    \res D_j\bigr),\\
+  q_i&=\rho_i\bigl((T_{\xi,a}^1\cup T_{\eta,a}^1\cup r_a^1)
+                    \res D_i\bigr).
+\end{aligned}
+\end{equation}
+The signs ensure that each new assignment contains the entire
+value already at its destination. Here are the sources in the
+two lines before applying the maps.
+\[
+\begin{array}{c|c|c|c}
+\text{destination}&\text{old values recovered from}
+ &\text{other contribution}&\text{on }D_\lambda\\ \hline
+ C_j & T_{\eta,a}^0\res D_j=\rho_j^{-1}(p_\eta^1\res C_j)
+     &T_{\xi,a}^0\res D_j&r_a^0\\[2pt]
+ C_i & T_{\xi,a}^1\res D_i=\rho_i^{-1}(p_\xi^0\res C_i)
+     &T_{\eta,a}^1\res D_i&r_a^1
+\end{array}
+\]
+
+For the first line, only $p_\eta^1$ could have touched $C_j$ in
+$p_*$. The part coming from that condition is legal over
+$p_*\res U_j$ by restriction to $U_j\cup C_j$ and enlargement
+of its base. The other contribution is legal over that same
+base by Step 2 for $p_\xi^0$ and restriction to the closed
+$U_j\cup D_j$. On $D_\lambda$ the values of $r_a^0$ extend both
+restrictions and all their lower requirements in $r$ are met.
+Outside $D_\lambda$ the two formal domains are disjoint by Step 3.
+Thus at every stage in the union the value is exactly one of
+these legal values with its memory assignment enlarged. The map
+$\rho_j$ fixes the whole base $U_j$.
+
+In the second line only $p_\xi^0$ could have touched $C_i$.
+The prefix from that condition is legal over $p_*\res U_i$, as
+is the restriction of the column for $p_\eta^1$ by Step 2.
+On $D_\lambda$ use $r_a^1$ with its base in $r$, and elsewhere
+use disjointness of the formal domains. Transport by $\rho_i$
+again fixes the base. This proves legality of both replacements
+individually. All destinations for all positions are disjoint.
+If a changed stage belongs to the memory of another, the change
+only enlarges that memory assignment. Hence their simultaneous
+union with $p_*$ is a condition $p'$.
+
+For a row $\ell$ in the earlier petal and target $j=i(\eta,a)$,
+take its full decision from $p_\xi^0\cup T_{\xi,a}^0$ in Step 2.
+Since $\ell<j$, all its formal stages lie in
+$D_{\ell+1}\subseteq D_j$. Thus the first line of
+\eqref{transport} gives \eqref{test} in $p'$. For a row $\ell$
+in the later petal and target $i=i(\xi,a)$, use its decision in
+$p_\eta^1\cup T_{\eta,a}^1$. The second line of \eqref{transport}
+puts the required prefix on $C_i$, and its real part is in
+$p_\eta^1\subseteq p'$. This also treats rows and targets in
+corresponding positions, by the diagonal decisions. All tests
+internal to either tuple, including those involving the root,
+persist by monotonicity. Thus $(p',u_\xi\cup u_\eta)$ extends
+both original conditions. The thinning worked for every remaining
+pair, proving Knaster.
+
+\paragraph{Step 5. The generic set.}
+Let $\dot W$ be the union of the values at $s$ in the generic
+filter. For two of its indices, directedness gives a condition
+containing both. Equation~\eqref{test} in the forward direction
+then forces the corresponding colour to be in $K$. For every
+$i\in Y$ the condition $(h_i,\{i\})$ extends $p_0$. If $p_0$
+forced $\dot W$ countable, a maximal antichain below $p_0$
+deciding its supremum would be countable by ccc. This gives
+a single ground-model countable ordinal bounding $\dot W$
+below $p_0$, contrary to those singleton conditions. Hence
+\emph{some extension} of $p_0$ forces $\dot W$ uncountable.
+The corresponding $\alpha_i$ give the desired set.
+\end{proof}
+
+All these conclusions about a given witness persist in a longer
+ccc iteration of these orders, by Lemma~\ref{restriction} on
+initial segments and preservation of $\omega_1$.
+
+\section{Choosing stages of the iteration}\label{bookkeeping}
+
+Start with GCH and put $\theta=\omega_3$. This suffices for
+relative consistency by G\"odel's constructible universe and
+the forcing theorem. We first arrange that one guess sequence
+will work for all the names considered later.
+
+\begin{lemma}\label{guessing}
+There is a cardinal-preserving forcing adding no sequences of
+ordinals of length $<\theta$ and giving a sequence
+$(X_s:s<\theta)$, $X_s\subseteq s$, with the following property.
+For every $X\subseteq\theta$ and every club $C\subseteq\theta$
+there exists $\delta\in C$ of cofinality $\omega_2$ such that
+\[
+            \{s<\delta:X_s=X\cap s\}
+                  \quad\text{contains a club in }\delta .
+\]
+\end{lemma}
+\begin{proof}
+Use arbitrary initial segments of the sequence of length
+$<\theta$, ordered by end extension. The forcing is
+$<\theta$-closed by unions, so it adds no sequences of ordinals
+of length $<\theta$, by deciding successive entries. Its size
+is $\theta$, since a segment of length $\gamma$ can be coded
+inside $\gamma\times\gamma$ and $2^{\aleph_2}=\theta$.
+Closure preserves cardinals up through $\theta$, and the
+$\theta^+$-chain condition preserves the rest.
+
+Given names $\dot X,\dot C$ and a condition forcing their types,
+build stronger and stronger initial segments in $\omega_2$ steps.
+At the start of step $i$ let $\delta_i$ be the current length,
+taking the union at limit steps. If $i$ is a nonzero limit, the
+earlier steps will already have decided $\dot X\cap\delta_i$.
+The entry at $\delta_i$ is still free, so first set it equal
+to that decision. At \emph{every} step, extend to decide
+$\dot X\cap\delta_i$ and a point of $\dot C$ above $\delta_i$,
+then extend to a length $\delta_{i+1}$ strictly above that
+point. This is possible by closure.
+
+The lengths increase strictly and continuously. Their final
+supremum $\delta$ is below $\theta$ and has cofinality $\omega_2$.
+The final union forces $\delta\in\dot C$ by closedness and
+the decisions between successive lengths. The $\delta_i$ for
+nonzero limit $i<\omega_2$ form a club in $\delta$ with correct
+guesses. This proves the assertion by density, also for names
+depending on the generic sequence itself.
+\end{proof}
+
+From now until we force with the completed iteration, work in
+this preliminary extension. We retain CH,
+$\aleph_2^{\aleph_1}=\aleph_2$ and $\theta^{\aleph_0}=\theta$.
+All the cardinal arithmetic used here follows from GCH in
+the original universe and the absence of new short sequences.
+
+\paragraph{Coding.}
+Fix a bijection between finite tuples from $\theta$ and $\theta$.
+Use tags to code a number $k$, a condition $p_0$, and one record
+per labelled antichain entry, including the two vertices of its
+pair. A condition is coded by its finitely many stages and
+finite sets of labels in $\omega_1$. Thus an entire array on
+$\theta$ together with $k,p_0$ has a code $X\subseteq\theta$.
+
+\paragraph{Recursion.}
+Construct the rules up to $\theta$ in order. At every successor
+ordinal $s<\theta$ put an independent Cohen bit with empty
+memory and legal values $\varnothing,\{0\},\{1\}$. At $s$ of
+cofinality $\omega_1$ try to decode $X_s$ as a finite $k\ge3$,
+a $p_0\in P_s$ and a complete array $\cA$ of countable labelled
+maximal antichains of $P_s$ on pairs from $s$. If this succeeds
+and the data of Section~\ref{stage} exist, choose any such data
+and the rule of Lemma~\ref{local}. At all remaining stages use
+only the empty value with empty memory.
+
+These choices can be made from sets. The formal stages can be
+taken from a fixed set of $\aleph_1$ labels disjoint from $\theta$.
+The verification of \eqref{array} uses only the decoded array
+and the current order. In particular the recursion never needs
+a name for an as yet undefined forcing.
+
+The order $P_\theta$ is Knaster by induction, using the limit
+argument of Section~\ref{orders}, Lemma~\ref{local}, and thinning
+to a fixed bit value at the other nontrivial stages. It has
+size $\theta$ by finite support and the number of bit stages.
+Those bit stages form a closed set, so their order is a complete
+suborder isomorphic to the finite partial maps from
+$\theta\times\omega$ to $2$. Its generic rows give $\theta$
+distinct reals by density. Conversely, countable maximal
+antichains deciding the digits of each real give at most
+$\theta^{\aleph_0}=\theta$ names needed for all reals. Thus
+$P_\theta$ forces $\cc=\theta$ and preserves cardinals.
+
+\paragraph{Exact decoding at correct guesses.}
+Fix a global array of labelled countable maximal antichains
+in $P_\theta$ and let $X$ be its code with $k,p_0$. There is
+a club $B\subseteq\theta$ such that, for $s\in B$ of cofinality $\omega_1$, \emph{if}
+$X_s=X\cap s$ then the recursion reads the correct $k,p_0$ and
+the exact array restricted to pairs from $s$. Indeed take $s$
+above $\omega_1$ and the support of $p_0$, closed under the
+tuple coding and the projections of its inverse, and under
+the function mapping a pair to a strict bound on all stages
+in its antichain. Such bounds exist by countability. The club
+of closure points gives the assertion. The antichains for
+these pairs remain maximal in $P_s$ by restriction. The club
+$B$ controls decoding, while Lemma~\ref{guessing} will give
+correct guesses below a suitable $\delta$.
+
+\section{Finding a triangular array}\label{existence}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix a $P_\theta$-name for a colouring of $[\theta]^2$ in $k$
+colours and any starting condition $p_0$. We may take $k\ge3$
+fixed and the name total. If only a condition forces the
+assertion about the name, first decide $k$ by strengthening it.
+Complete the name by using a constant colouring on the other
+branches of a maximal antichain containing that condition.
+
+For every $\alpha<\beta<\theta$ choose a countable maximal
+antichain $\cA(\alpha,\beta)$ deciding the colour, labelled
+by the decisions. Let $X$ and $B$ be the code and club from
+Section~\ref{bookkeeping}. We seek a stage $s$ at which both
+the guess is correct and all the local data exist.
+
+\paragraph{An external column.}
+Take a large regular $\chi$ and work in $H(\chi)$, the sets of
+hereditary size $<\chi$, with parameters including $\theta$,
+$\omega_2$, the whole iteration with its memories and tables,
+the array, $k$ and $p_0$. There is a club of heights $\delta$
+below $\theta$ such that at its members of cofinality $\omega_2$
+there is an elementary submodel $M$ with
+\[
+ |M|=\aleph_2,\qquad M\cap\theta=\delta,\qquad
+ {}^{\le\omega_1}M\subseteq M .
+\]
+Here the last requirement means that every sequence of elements
+of $M$ of ordinal length at most $\omega_1$ belongs to $M$.
+
+Indeed, build an increasing continuous elementary chain of
+length $\theta$, each model of size $\aleph_2$ containing all
+ordinals below $\omega_2$. Each model meets $\theta$ in an
+ordinal. For each nonzero $\beta$ in that intersection, a
+surjection from $\omega_2$ onto $\beta$ in the model shows by
+evaluation that every member of $\beta$ is in it. At each
+successor step include an ordinal below $\theta$ above the
+preceding height and all sequences of length at most $\omega_1$
+from the preceding model, using
+$\aleph_2^{\aleph_1}=\aleph_2$ and downward L\"owenheim--Skolem.
+At limits take unions. The limit heights form a club. A limit
+height of cofinality $\omega_2$ occurs at an index of that same
+cofinality, so every sequence required there has range in an
+earlier model and belongs to the next.
+
+Apply Lemma~\ref{guessing} to $X$ and the intersection of this
+club with the accumulation points of $B$. Fix the resulting
+$\delta,M$. Thus for some club $G\subseteq\delta$ every $s\in G$
+belongs to $B$ and satisfies $X_s=X\cap s$. We use $\delta$
+as the common second vertex of a family of pairs.
+
+\paragraph{Copying all earlier rows at once.}
+We construct preliminary vertices $\beta_\xi<\delta$ and cuts
+$\nu_\xi<\delta$ for $\xi<\omega_2$. We also construct increasing
+sets $D^*_\xi\subseteq[\delta,\theta)$ and respective copies
+$C^*_\xi\subseteq[\nu_\xi,\delta)$. Let $\cl$ denote closure
+under memories. Given the earlier vertices, put
+\[
+ H_\xi=\cl\left(
+  \bigcup_{\zeta<\xi}\ \bigcup_{d\in\cA(\beta_\zeta,\delta)}
+                                      \dom d\right),\qquad
+ D^*_\xi=H_\xi\setminus\delta .
+\]
+The sets $H_\xi$ are increasing and each has size at most
+$\aleph_1$. There are at most $\aleph_1$ earlier rows, each
+with countable support, and memories are transitive and of
+size at most $\aleph_1$.
+
+Choose $\nu_\xi<\delta$ strictly above all ordinals in
+$H_\xi\cap\delta$, in $\cl(\dom p_0)$, in all earlier copies
+and their memories, and above all earlier cuts and vertices.
+These bounds exist by $\cf(\delta)=\omega_2$. Also exceed the
+$\xi$th term of a fixed cofinal sequence in $\delta$. For
+$\xi=0$ we have $H_0=D^*_0=\varnothing$.
+
+We claim that there are $\nu_\xi<\beta_\xi<\delta$ and an
+injection $f_\xi:D^*_\xi\to[\nu_\xi,\delta)$ which, extended by
+the identity on $H_\xi\cap\delta$, preserves all memories and
+tables and satisfies
+\begin{equation}\label{copy}
+  f_\xi\bigl(\cA(\beta_\zeta,\delta)\bigr)
+           =\cA(\beta_\zeta,\beta_\xi)
+              \qquad(\zeta<\xi)
+\end{equation}
+including the labels. Set $C^*_\xi=\ran(f_\xi\res D^*_\xi)$.
+
+To prove the claim, enumerate $D^*_\xi$ without repetition by an
+ordinal $\sigma\le\omega_1$. Replace each upper stage by its
+tagged index in this enumeration. Retain the lower stages and
+the labels below $\omega_1$ literally. Record the memories and
+complete legality tables for all upper stages, the earlier
+vertices and all the earlier labelled rows
+$\cA(\beta_\zeta,\delta)$ in that order. In these records use
+only the row index to identify each antichain. Thus the code
+requires neither the vertex $\delta$ nor any actual upper
+ordinal. The number of records is at most $\aleph_1$, since
+each table has at most $\aleph_1$ entries. Each record can be
+split into finite tuples of elements of $M$. The code belongs
+to $M$ by sequence closure. If the ordinal $\xi$ exceeds
+$\omega_1$, record the row indices as elements of $\omega_2$
+and list the records in length at most $\omega_1$.
+
+In one first-order assertion with these parameters, ask for a
+vertex $\beta\in(\nu_\xi,\theta)$ and an injection from $\sigma$
+into $[\nu_\xi,\theta)$ that reproduces every coded memory and
+table and makes every coded row equal, with labels, to
+$\cA(\beta_\zeta,\beta)$ for its $\zeta<\xi$. The original
+enumeration and $\delta$ witness this in $H(\chi)$. By
+elementarity we obtain such a $\beta$ and injection in $M$.
+The range of the injection lies in $M$ by evaluation on
+$\sigma\subseteq M$. Hence $\beta$ and the whole range are
+below $\delta$. Undoing the enumeration proves \eqref{copy}
+with a single map for every earlier row. Maps for different
+columns need not agree on the common upper stages.
+
+\paragraph{Thinning the domains and cutting at a correct guess.}
+After completing these $\omega_2$ steps, apply Lemma~\ref{delta}
+under CH to the countable sets
+\[
+       S^*_\xi=[\delta,\theta)\cap
+             \bigcup_{d\in\cA(\beta_\xi,\delta)}\dom d .
+\]
+We use the actual domains before taking memory closure, since
+that closure can have size $\aleph_1$. Keep a set $J$ of
+$\aleph_2$ indices with common intersection root $R$.
+For its first member $\zeta$, $R\subseteq S^*_\zeta\subseteq
+D^*_\xi$ for every $\xi>\zeta$. Discard $\zeta$.
+
+The retained cuts are cofinal in $\delta$. Their accumulation
+points form a club there. Intersect it with $G$ and choose a
+member $s$ of cofinality $\omega_1$, for example the supremum
+of a strictly increasing sequence of length $\omega_1$ in the
+intersection. Choose strictly increasing $\xi_i\in J$,
+$i<\omega_1$, with cuts below $s$ cofinal in $s$. Put
+\[
+ \gamma_i=\nu_{\xi_i},\quad
+ \alpha_i=\beta_{\xi_i},\quad
+ D_i=D^*_{\xi_i},\quad C_i=C^*_{\xi_i},\quad
+ \E_i=\cA(\beta_{\xi_i},\delta).
+\]
+Treat the stages at or above $\delta$ in these data as formal
+labels, consistently renamed throughout. Define
+\[
+ A=\cl\left(\dom p_0\ \cup\
+         \bigcup_{i<\omega_1}
+          \bigl(C_i\cup(H_{\xi_i}\cap\delta)\bigr)\right).
+\]
+
+We check each hypothesis of Section~\ref{stage}.
+\begin{enumerate}
+\item All stages of $A$ lie below $s$. Each lower part of
+$H_{\xi_i}$ is below its own cut, and each $C_i$, its memories
+and $\alpha_i$ are below the next retained cut. Closure only
+moves downwards. Moreover $|A|\le\aleph_1$ and the first cut
+ensures $p_0\in P_{U_0}$.
+
+\item The $D_i$ are increasing, and their union has size at
+most $\aleph_1$. For each $D_i$, all dependencies below
+$\delta$ lie in $H_{\xi_i}\cap\delta\subseteq U_i$. Thus
+$U_i\cup D_i$ is closed. The map $f_{\xi_i}$ on $D_i$, extended
+by the identity on $U_i$, gives $\rho_i$. Its image is closed
+by preservation of the full memories, and
+$C_i\subseteq A\cap[\gamma_i,\gamma_{i+1})$.
+
+\item The row $\E_i$ has support in $H_{\xi_{i+1}}$ by the
+definition of that closure, even when some intermediate rows
+have been skipped. Thus it is supported in the closed diagram
+$L_i\cup D_{i+1}$. Its maximality there follows by restricting
+common extensions in $P_\theta$ before renaming the upper stages.
+For $i<j$, equation~\eqref{copy} at $\xi_j$ gives exactly
+\eqref{array}, with both vertices below $s$.
+
+\item The sets $S_i$ are the renamed $S^*_{\xi_i}$. Their
+pairwise intersection is contained in $D_0$ by the choice of
+the retained indices.
+\end{enumerate}
+
+We have exhibited data at $s$ for the exact array decoded there,
+since $s\in G$. This existence argument took place after defining
+the whole iteration. The recursion at $s$ only needed the local
+tests, and any data passing them use the same decoded array.
+By Lemma~\ref{local} an extension of $p_0$ in $P_{s+1}$ forces
+a witness. As $P_{s+1}$ is a complete suborder of $P_\theta$
+and the forward antichains decide the original name, the same
+extension forces that witness to work in $P_\theta$.
+
+Thus no condition can force a counterexample for any finite
+$k\ge3$. The choice of name and starting condition varied inside
+the proof for one fixed iteration. The continuum calculation
+in Section~\ref{bookkeeping} completes the proof.
+\end{proof}
+
+\section{The smaller continuum}
+
+The construction uses a model of size $\aleph_2$ closed under
+sequences of length $\omega_1$. A model of size $\aleph_1$
+with this closure would have to contain all $2^{\aleph_1}$
+binary sequences of length $\omega_1$. Also, $\aleph_1$
+countable sets need not admit an uncountable $\Delta$-system,
+as witnessed by the sets $\xi$ for $\xi<\omega_1$. These are
+two obstacles to reducing the construction by one cardinal.
+
+A $<\omega_2$-closed collapse of the old $\aleph_3$ onto
+$\aleph_2$ could reduce both the domain cardinal and the
+continuum. To see the limitation of this approach, fix $k$.
+Every $<\omega_2$-closed forcing preserves and reflects
+$\aleph_2\to[\aleph_1]^2_{k,2}$ on the old $\omega_2$.
+Indeed a bad ground-model colouring stays bad because no new
+sequences of ordinals of length $\omega_1$ appear. Conversely,
+if a condition forces a bad colouring, enumerate the pairs of
+$\omega_2$ in order type $\omega_2$ and decide their colours
+one by one in a chain of stronger conditions below it. Closure
+suffices at every proper limit step. The decisions define a
+ground-model colouring. For any proposed ground-model witness
+of size $\aleph_1$, its pair indices are bounded in $\omega_2$,
+so a single condition of the chain already decides all its
+colours. A witness for the reconstructed colouring would
+contradict the original condition. Hence that colouring is bad
+as well. The proposed collapse would require the desired arrow
+on $\omega_2$ in advance.
+
+\paragraph{Provenance.}
+OpenAI Codex (GPT-6) produced the argument and manuscript.
+The human organizer funded and allocated the computation.
+This preprint has not undergone external peer review.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{bloom}
+T. F. Bloom, \emph{Erd\H{o}s problem 474}.\newline
+\url{https://www.erdosproblems.com/474}.
+\bibitem{erd}
+P. Erd\H{o}s, \emph{On some problems in combinatorial set theory},
+Publ. Inst. Math. (Beograd) \textbf{57} (71) (1995), 61--65,
+\S5, p.~64.\newline
+\url{http://elib.mi.sanu.ac.rs/files/journals/publ/77/n071p061.pdf}.
+\bibitem{eh}
+P. Erd\H{o}s and A. Hajnal, \emph{Unsolved problems in set theory},
+Proc. Sympos. Pure Math. \textbf{13}, Part I (1971), 17--48,
+Problem~15, p.~25.\newline
+\url{https://users.renyi.hu/~p_erdos/1971-28.pdf}.
+\bibitem{jech}
+T. Jech, \emph{Set Theory}, Third Millennium Edition, revised
+and expanded, Springer, Berlin, 2003.\newline
+\url{https://doi.org/10.1007/3-540-44761-X}.
+\bibitem{sh88}
+S. Shelah, \emph{Was Sierpi\'nski right? I},
+Israel J. Math. \textbf{62} (1988), 355--380.\newline
+\url{https://shelah.logic.at/files/95955/276.pdf}.
+\bibitem{sh}
+S. Shelah, \emph{Consistency of square bracket partition relation},
+Sh:1258, version of December 25, 2026.\newline
+\url{https://shelah.logic.at/files/259693/1258.pdf}.
+In \href{https://arxiv.org/abs/2601.02923v2}{arXiv:2601.02923v2}
+the corresponding statements are Definition 0.1 and Theorems 0.2--0.3.
+The introduction and Remark 3.6 refer to the announced
+\href{https://shelah.logic.at/papers/F2407/}{Sh:F2407}.
+We could not check that work for overlap.
+\bibitem{va}
+Various authors, \emph{Some of Paul's favorite problems},
+conference booklet, Budapest, July 1999, Problem~7.81, p.~12.\newline
+\url{https://web.math.pmf.unizg.hr/~vjekovac/EP/Some_of_Pauls_favorite_problems.pdf}.
+\end{thebibliography}
+\endgroup
+\end{document}

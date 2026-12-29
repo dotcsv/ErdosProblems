@@ -1,0 +1,4 @@
+'SparseConvolution.flat_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseConvolution.flat_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseConvolution.parabola_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseConvolution.order_two_example' depends on axioms: [propext, Classical.choice, Quot.sound]
