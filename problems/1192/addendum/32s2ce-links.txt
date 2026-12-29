@@ -1,0 +1,6 @@
+https://users.renyi.hu/~p_erdos/1980-03.pdf#page=11
+https://www.erdosproblems.com/1192
+https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/signed/
+https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/signed-review/
+https://github.com/1337isnot1337/solved-conjectures/blob/98d50f2adf8efea92fd6b48e3e868e08827f21cc/research/erdos-1192-square-mean-bases/VECTOR-TRANSFERS.md
+https://arxiv.org/html/math/0405302v1

@@ -30,13 +30,13 @@ The colours describe [Erdős Problem a Day](https://erdosproblemaday.com/submiss
 | [#243 · Reciprocal sums](problems/243/) | 🟢 1 🟡 1 ⚪ 1 | [Addendum on the one-sided bound](problems/243/addendum/). Earlier work covers the fixed-rate result. |
 | [#261 · Many ways to write a number](problems/261/) | 🟡 1 | Block complexity was checked. The branching argument in Theorem 4 still needs review. |
 | [#400 · Factorial divisibility](problems/400/) | 🟡 1 🔴 1 | Proof of the 1.28 bound withdrawn. The separate growing-factor result has a partial review. |
-| [#460 · Greedy coprime choices](problems/460/) | 🟡 1 ⚪ 2 | The support construction was checked. The sieve estimates and the density arguments need further review. |
+| [#460 · Greedy coprime choices](problems/460/) | 🟡 1 ⚪ 2 | [Density proof guide](problems/460/addendum/) and [uniform tail lemma](problems/460/addendum/tails.pdf). The original reviews cover only some steps. |
 | [#461 · Small prime factors](problems/461/) | ⚪ 1 | The key variance estimate in equation (2) remains unchecked. |
 | [#691 · Covering integers with multiples](problems/691/) | 🟡 2 | Henriksson published an earlier general answer. We withdrew the priority claim. |
-| [#1094 · Prime divisors of binomial coefficients](problems/1094/) | ⚪ 3 | Three restrictions on possible exceptions. The classification input and the projection estimates need checking. |
+| [#1094 · Prime divisors of binomial coefficients](problems/1094/) | ⚪ 3 | [One addendum for the three bounds](problems/1094/addendum/) with a guide to the 1988 classification. Finiteness is open. |
 | [#1175 · Colouring without triangles](problems/1175/) | 🟡 1 | The one-stage construction was checked. The iteration for arbitrary uncountable targets is pending. |
 | [#195 · Progressions in a list](problems/195/) | — | [Paper and certificate](problems/195/rays/). A four-free ray forces quadratically many inversions in both directions at a common dyadic split. |
-| [#1192 · Additive bases](problems/1192/) | ⚪ 1 | [Convolutions and digits](problems/1192/convolution/). The verdict covers separate work on algebraic constructions. |
+| [#1192 · Additive bases](problems/1192/) | ⚪ 1 | [Convolutions and digits](problems/1192/convolution/) and a separate [addendum on finite tori](problems/1192/addendum/). |
 | [#1210 · Coprime numbers near a target](problems/1210/) | 🟡 1 ⚪ 1 | [Expanded proof of lemma (8)](problems/1210/addendum/) in mean. The pointwise bound is open here. |
 
 ## Reproduce the results

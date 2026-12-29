@@ -10,6 +10,8 @@ Elige un conjunto de números tal que todo entero suficientemente grande sea sum
 
 La restricción propuesta afecta a una familia de construcciones algebraicas. Falta revisar la geometría de las secciones 4 a 6.
 
+**29 de diciembre.** La [adenda de 32s2ce](addendum/) compara simultáneamente todas las preimágenes, construye el giro de Frobenius y cuenta los valores que quedan fuera bajo hipótesis precisas sobre las secciones coordenadas. Dos cónicas permiten comprobar ejemplos pequeños.
+
 ### Intentos y revisiones
 
 | Revisión | Envío | Dictamen EPAD |

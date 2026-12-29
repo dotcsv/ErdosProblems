@@ -1,0 +1,1 @@
+Counter({'triples': 433058, 'different_or_empty': 203952, 'common_seed': 145052, 'same_incoming': 84054, 'systems': 32768})

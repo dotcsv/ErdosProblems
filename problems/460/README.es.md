@@ -8,6 +8,8 @@ Cuenta hacia atrás desde n. Conserva cada entero positivo que no comparta facto
 
 Se revisó la construcción de los valores posibles. Faltan estimaciones de criba y pruebas de densidad.
 
+**29 de diciembre.** La [guía de las pruebas](addendum/) desarrolla el recuento de caminos, los cambios de residuos y la comparación de los dos suavizados. La densidad conjunta en el plano daría también una densidad para la diferencia entre las sumas. El [lema de las colas](addendum/tails.pdf) sirve para cualquier prefijo fijado en la prueba independiente de los valores alcanzables.
+
 ### Intentos y revisiones
 
 | Revisión | Envío | Dictamen EPAD |

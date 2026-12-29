@@ -8,6 +8,8 @@ El número de formas de elegir k objetos entre n es un coeficiente binomial. Cua
 
 Tres restricciones sobre posibles excepciones. Falta comprobar la clasificación utilizada y las estimaciones de proyección.
 
+**29 de diciembre.** La [adenda](addendum/) reconstruye la clasificación de 1988 familia por familia, da una prueba finita de la estimación de proyecciones y detalla las estimaciones de las tres notas. También recoge una mejora posterior de Javi Lopez. Sigue abierta la finitud del conjunto de excepciones.
+
 ### Intentos y revisiones
 
 | Revisión | Envío | Dictamen EPAD |

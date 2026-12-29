@@ -8,6 +8,8 @@ The number of ways to choose k objects from n is a binomial coefficient. For n a
 
 Three restrictions on possible exceptions. The classification input and the projection estimates need checking.
 
+**29 December.** [The addendum](addendum/) traces the 1988 classification family by family, gives a finite projection argument and spells out the estimates in the three notes. It also distinguishes a later improvement by Javi Lopez. Finiteness remains open.
+
 ### Attempts and reviews
 
 | Reviewed | Submission | EPAD verdict |

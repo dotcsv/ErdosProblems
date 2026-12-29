@@ -1,0 +1,1 @@
+14 30030 Counter({'changes': 1051050, 'cuts': 111514, 'paths': 58498, 'diagonal': 42528, 'isolation': 21600})

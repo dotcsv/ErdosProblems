@@ -8,6 +8,8 @@ Count down from n. Keep a number if it shares no prime factor with any number al
 
 The support construction was checked. The sieve estimates and the density arguments need further review.
 
+**29 December.** [The proof guide](addendum/) expands the path count, resampling argument and comparison of the two Gaussian scales. The proposed density in the plane would also give a density for the difference between the sums. The [uniform tail lemma](addendum/tails.pdf) applies to any prescribed prefix in the separate proof of support.
+
 ### Attempts and reviews
 
 | Reviewed | Submission | EPAD verdict |

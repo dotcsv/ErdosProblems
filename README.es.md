@@ -30,13 +30,13 @@ Cada color resume la revisión por IA de **un envío** en [Erdős Problem a Day]
 | [#243 · Sumas de recíprocos](problems/243/README.es.md) | 🟢 1 🟡 1 ⚪ 1 | [Adenda sobre la cota unilateral](problems/243/addendum/). El resultado de tasa fija ya tenía antecedente. |
 | [#261 · Muchas formas de escribir un número](problems/261/README.es.md) | 🟡 1 | Se comprobó la complejidad de bloques. Falta revisar la ramificación del teorema 4. |
 | [#400 · Divisibilidad de factoriales](problems/400/README.es.md) | 🟡 1 🔴 1 | Retiramos la prueba de la cota 1,28. El trabajo con un número creciente de factores recibió una revisión parcial. |
-| [#460 · Elegir números coprimos](problems/460/README.es.md) | 🟡 1 ⚪ 2 | Se revisó la construcción de los valores posibles. Faltan estimaciones de criba y pruebas de densidad. |
+| [#460 · Elegir números coprimos](problems/460/README.es.md) | 🟡 1 ⚪ 2 | [Guía de las densidades](problems/460/addendum/) y [lema de las colas](problems/460/addendum/tails.pdf). La revisión previa cubre algunos pasos. |
 | [#461 · Factores primos pequeños](problems/461/README.es.md) | ⚪ 1 | Falta comprobar la cota de la varianza de la ecuación (2). |
 | [#691 · Cubrir enteros con múltiplos](problems/691/README.es.md) | 🟡 2 | Henriksson publicó antes una respuesta general. Retiramos la atribución de prioridad. |
-| [#1094 · Primos en coeficientes binomiales](problems/1094/README.es.md) | ⚪ 3 | Tres restricciones sobre posibles excepciones. Falta comprobar la clasificación utilizada y las estimaciones de proyección. |
+| [#1094 · Primos en coeficientes binomiales](problems/1094/README.es.md) | ⚪ 3 | [Una adenda para las tres cotas](problems/1094/addendum/) con guía de la clasificación de 1988. Sigue abierta la finitud. |
 | [#1175 · Colorear sin triángulos](problems/1175/README.es.md) | 🟡 1 | Se comprobó la construcción de una etapa. Falta revisar la iteración para cualquier objetivo no numerable. |
 | [#195 · Progresiones en una lista](problems/195/README.es.md) | — | [Artículo y certificado](problems/195/rays/). Evitar progresiones de cuatro en un semieje fuerza muchos cruces en los dos sentidos en una misma división. |
-| [#1192 · Bases aditivas](problems/1192/README.es.md) | ⚪ 1 | [Convoluciones y dígitos](problems/1192/convolution/RESUMEN.md). El dictamen cubre otro trabajo sobre construcciones algebraicas. |
+| [#1192 · Bases aditivas](problems/1192/README.es.md) | ⚪ 1 | [Convoluciones y dígitos](problems/1192/convolution/RESUMEN.md) y una [adenda independiente sobre toros finitos](problems/1192/addendum/). |
 | [#1210 · Coprimos cerca de un objetivo](problems/1210/README.es.md) | 🟡 1 ⚪ 1 | [Nueva prueba del lema (8)](problems/1210/addendum/) en media. Sigue abierta la desigualdad puntual. |
 
 ## Reproducir los resultados

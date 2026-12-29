@@ -1,0 +1,6 @@
+https://users.renyi.hu/~p_erdos/1977-27.pdf#page=22
+https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=87
+https://www.erdosproblems.com/460
+https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/460.lean
+https://github.com/Svyable/erdos-460/tree/01ee4f8194dbc16fc765d1f32b6b61180f316997
+https://www.numdam.org/article/ASNSP_1984_4_11_4_529_0.pdf#page=2

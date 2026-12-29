@@ -10,6 +10,8 @@ Choose a set of numbers so every sufficiently large integer is a sum of two memb
 
 The proposed obstruction concerns a class of algebraic constructions. The geometric steps in §§4–6 need review.
 
+**29 December.** [The addendum to 32s2ce](addendum/) compares all preimages at once, constructs the Frobenius twist and counts missed targets under explicit hypotheses on the coordinate sections. Two small conics provide a reproducible check.
+
 ### Attempts and reviews
 
 | Reviewed | Submission | EPAD verdict |
